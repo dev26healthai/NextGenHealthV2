@@ -21,7 +21,7 @@
 | PR-15 | P0-AI | `intelligence/forecasting` | `T15` | G4, G-AI, G-DCR, G5 | `PENDING` | `intelligence/forecasting/forecast_engine/model.py:ConformalForecastModel` |
 | PR-16 | P0-AI | `ai-platform/llm-orchestration` | `T16` | G-AI, G5 | `PENDING` | `ai-platform/llm-orchestration/companion/orchestrator.py:GroundedCompanion` |
 | PR-17 | P0 | `intelligence/continuous-learning` | `T17` | G-AI, G5 | `PENDING` | `intelligence/recommendation-engine/action_ranker/ranker.py:ActionRanker.record_feedback` |
-| PR-18 | P1 | `connectors/sdk` | `T18` | G-DCR, G5 | `PENDING` | `platform/regional-routing/regional_api/app.py:create_connection,run_sync_job` |
+| PR-18 | P1 | `connectors/sdk` | `T18` | G-DCR, G5 | `PENDING` | `platform/regional-routing/regional_api/app.py:create_connection,run_sync_job;apps/mobile/src/api/client.mjs;apps/watchos-companion;apps/wearos-companion` |
 | PR-19 | P2 | `interoperability/fhir-gateway` | `T19` | G-GHP | `PENDING` | `interoperability/fhir-gateway/fhir_service/exporter.py:FhirIpsExporter` |
 | PR-20 | P2 | `intelligence/relationship-discovery` | `T20` | G-AI | `PENDING` | `intelligence/relationship-discovery/relationship_engine/model.py:RelationshipDiscoveryModel` |
 | PR-21 | P3 | `ai-platform/training` | `T21` | G-AI | `PENDING` | `ai-platform/training/research_guard/flags.py:ResearchFlagGuard` |
@@ -119,7 +119,7 @@
 | ARC-13 | P0-ARC | `platform/event-platform` | `TARC13` | G-ARC, G5 | `PENDING` | `platform/event-platform/event_bus/bus.py:EventBus` |
 | ARC-14 | P0-ARC | `platform/security` | `TARC14` | G-ARC, G5 | `PENDING` | `platform/security/security_controls/controls.py:CircuitBreaker` |
 | ARC-15 | P0-ARC | `infrastructure/monitoring` | `TARC15` | G-ARC, G5 | `PENDING` | `infrastructure/monitoring/observability/telemetry.py:TelemetryRedactor` |
-| ARC-16 | P0-ARC | `infrastructure/environments` | `TARC16` | G-ARC, G5 | `PENDING` | `infrastructure/regional-cells` |
+| ARC-16 | P0-ARC | `infrastructure/environments` | `TARC16` | G-ARC, G5 | `PENDING` | `infrastructure/regional-cells;infrastructure/terraform/modules/regional-cell;infrastructure/data-residency/residency_verifier/policy.py:ResidencyPolicyVerifier` |
 | ARC-17 | P0-ARC | `platform/security` | `TARC17` | G-ARC, G5 | `PENDING` | `pyproject.toml,.github/workflows/ci.yml` |
 | ARC-18 | P0-ARC | `tests/load` | `TARC18` | G-ARC, G5 | `PENDING` | `tests/load/test_synthetic_load_slo.py` |
 | ARC-19 | P0-ARC | `packages/api-contracts` | `TARC19` | G-ARC, G5 | `PENDING` | `packages/api-contracts/api_contracts/schemas.py;checks/sync_openapi.py;tests/contract/test_openapi_schema_conformance.py` |
@@ -128,7 +128,7 @@
 | I18N-02 | P0 | `globalization/locale-registry` | `TI18N02` | G-I18N, G5 | `PENDING` | `globalization/global-context:TrustedContext` |
 | I18N-03 | P0 | `localization/translation-validation` | `TI18N03` | G-I18N, G5 | `PENDING` | `localization/source-messages/base_messages.json` |
 | I18N-04 | P0 | `release-platform/language-manifests` | `TI18N04` | G-I18N, G5 | `PENDING` | `localization/locale-packs/*.json` |
-| I18N-05 | P0 | `apps/mobile` | `TI18N05` | G-I18N, G5 | `PENDING` | `localization/locale-packs/ar-AE.json` |
+| I18N-05 | P0 | `apps/mobile` | `TI18N05` | G-I18N, G5 | `PENDING` | `localization/locale-packs/ar-AE.json;packages/design-system/index.mjs;apps/mobile/src/screens/*.tsx;tests/accessibility/test_wcag_and_clients.py` |
 | I18N-06 | P0 | `globalization/terminology` | `TI18N06` | G-I18N, G5 | `PENDING` | `globalization/terminology/locale_format/formatter.py:LocaleFormatter` |
 | I18N-07 | P0 | `ai-platform/multilingual-orchestrator` | `TI18N07` | G-I18N, G5 | `PENDING` | `ai-platform/model-router/model_router/router.py:DeviceModelRouter` |
 | I18N-08 | P0 | `ai-platform/multilingual-evaluation` | `TI18N08` | G-I18N, G5 | `PENDING` | `clinical/independent-safety/safety_guard/guard.py:ClinicalSafetyGuard` |
@@ -141,7 +141,7 @@
 | REG-05 | P0 | `clinical/regional-knowledge` | `TREG05` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:clinical_knowledge_revision` |
 | REG-06 | P0 | `ai-platform/evaluation` | `TREG06` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:model_population_approval` |
 | REG-07 | P0 | `platform/consent` | `TREG07` | G-REG, G5 | `PENDING` | `health-data/time-series/pg_repo/repository.py:PostgresRlsRepository.insert_consent_event` |
-| REG-08 | P0 | `globalization/regional-emergency-resources` | `TREG08` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:regional_emergency_resource` |
+| REG-08 | P0 | `globalization/regional-emergency-resources` | `TREG08` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:regional_emergency_resource;infrastructure/terraform/environments/synthetic/main.tf` |
 | REG-09 | P0 | `globalization/travel-intelligence` | `TREG09` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:travel_context_event` |
 | REG-10 | P0 | `release-platform/market-manifests` | `TREG10` | G-REG, G5 | `PENDING` | `markets/*/manifest.json` |
 | GCO-01 | P0 | `commercial/regional-catalog` | `TGCO01` | G-GCO, G5 | `PENDING` | `contracts/global_v16.sql:regional_plan_version` |

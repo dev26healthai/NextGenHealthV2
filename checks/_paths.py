@@ -58,6 +58,7 @@ PACKAGE_PARENT_DIRS = [
     REPO_ROOT / "globalization" / "timezone-engine",
     REPO_ROOT / "infrastructure" / "disaster-recovery",
     REPO_ROOT / "infrastructure" / "monitoring",
+    REPO_ROOT / "infrastructure" / "data-residency",
     REPO_ROOT / "infrastructure" / "environments",
     REPO_ROOT / "checks",
 ]

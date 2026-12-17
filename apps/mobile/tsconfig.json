@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "allowJs": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "paths": {
+      "@design-system/*": ["../../packages/design-system/*"]
+    }
+  },
+  "include": ["src/**/*", "../../packages/design-system/index.d.ts"]
+}

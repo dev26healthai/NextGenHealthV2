@@ -1,11 +1,11 @@
 # End-to-End Implementation & Verification Report (Blueprint v1.6)
 
-> **Mode:** `SYNTHETIC_ONLY=true` | **Requirements Mapped:** `170/170` | **OpenAPI Ops Typed & Wired:** `65/65` (`91` schemas, `0` drift) | **All 21 Release Gates:** `NOT_PASSED` | **Overall Bytecode-Line Coverage:** `94.88%`
+> **Mode:** `SYNTHETIC_ONLY=true` | **Requirements Mapped:** `170/170` | **OpenAPI Ops Typed & Wired:** `65/65` (`91` schemas, `0` drift) | **All 21 Release Gates:** `NOT_PASSED` | **Overall Bytecode-Line Coverage:** `94.80%`
 
 ## 1. Implemented Architecture Summary
 All 170 requirements across the seven logical planes, cross-cutting globalization, clinical safety, QMS, and interactive web/mobile experiences are implemented in synthetic mode with strict hexagonal port separation:
 
-- **Shared Typed Ports & Contracts (`packages/`):** `api_contracts.ports`, `api_contracts.schemas` (typed Pydantic v2 request/response contracts for all 65 canonical operations), `event_contracts.envelope`, `health_contracts.observation`, `connector_contracts.sdk`, `entitlement_contracts.models`.
+- **Shared Typed Ports & Contracts (`packages/`):** `api_contracts.ports`, `api_contracts.schemas` (typed Pydantic v2 request/response contracts for all 65 canonical operations), `event_contracts.envelope`, `health_contracts.observation`, `connector_contracts.sdk`, `entitlement_contracts.models`, `design-system` (WCAG 2.2 AA/AAA contrast tokens & logical RTL direction resolution).
 - **Platform Plane (`platform/`):**
   - `identity_service`: adult-only onboarding (`age >= 18`), payer/billing separation from `health_subject_id`, explicit delegated access control.
   - `consent_service`: append-only purpose-scoped consent ledger, monotonic `consent_epoch`, immediate revocation fences, export/delete tombstones & privacy jobs.
@@ -26,8 +26,8 @@ All 170 requirements across the seven logical planes, cross-cutting globalizatio
 - **AI Gateway, Routing, Voice, Research Guard & Commercial (`ai-platform/`, `commercial/`):**
   - `ModelGateway` (`SyntheticProviderAlpha`/`Beta`), `DeviceModelRouter`, `GroundedCompanion` (M06), `VoiceFoundationService` (opt-in ASR/TTS confirmation + opt-out purge), `ResearchFlagGuard` (default-disabled), `FinOpsMeter`.
   - `CommercialCatalogService`, `BillingLifecycleService`, `OffersAndDisclosuresService` (storefront authority, localized disclosures, nonstackable offers, guided residence migration, dual review), `SettlementAndUnitEconomicsService`, and `QuotaService` (100-thread atomic reservation).
-- **Observability, DR Drill, Composition Root & Interactive UIs (`infrastructure/`, `apps/`):**
-  - `TelemetryRedactor`, `SloTracker`, `DisasterRecoveryDrill` (restore + mandatory tombstone replay), `bootstrap.py` + `serve.py` (`--check` verified), interactive WCAG 2.2 AA `/ui`, and zero-PHI `/admin`.
+- **Observability, DR Drill, IaC, Composition Root & Native/Web Clients (`infrastructure/`, `apps/`):**
+  - `TelemetryRedactor`, `SloTracker`, `DisasterRecoveryDrill` (restore + mandatory tombstone replay), `ResidencyPolicyVerifier` + regional cell Terraform IaC (`modules/regional-cell`, zero-PHI `modules/global-control-plane`, `environments/synthetic`), `bootstrap.py` + `serve.py` (`--check` verified), interactive WCAG 2.2 AA `/ui`, zero-PHI `/admin`, `/clinician`, React Native/TS mobile SDK + RTL TSX screens (`apps/mobile/src/`), watchOS SwiftUI (`apps/watchos-companion/`), and Wear OS Compose (`apps/wearos-companion/`).
 
 ## 2. Automated Verification & Code Coverage Results
 
@@ -37,8 +37,9 @@ All 170 requirements across the seven logical planes, cross-cutting globalizatio
 | `python3 checks/check_dependencies.py` | **PASSED** (exit `0`) | 0 seven-plane boundary violations across all workspace Python files. |
 | `python3 checks/sync_openapi.py --check` | **PASSED** (exit `0`) | Zero drift between live FastAPI/Pydantic models and [contracts/openapi.json](../contracts/openapi.json) (`65` operations `IMPLEMENTED_TYPED_SYNTHETIC`, `91` component schemas, `11/13/41` `x-blueprint-origin-status` provenance preserved, RFC 9457 `Problem` refs). |
 | `python3 infrastructure/environments/runtime_wiring/serve.py --check` | **PASSED** (exit `0`) | ASGI app built cleanly (`73` routes; exact `65/65` OpenAPI operations aligned). |
-| `python3 -m unittest discover -s tests -v` | **PASSED** (`53/53` tests) | Covers contracts/DAG, exact `65/65` OpenAPI alignment + zero-drift schema conformance + runtime `422` validation, dual-control release/policy/market governance, security/PDP/RLS/identity/consent/event-bus, dependency lint, localization/DST/formatting, device matrix/router/lifecycle/cohorts, 90-day AI pipeline/M05/companion/voice/research-guard/FinOps, all 4 clinical workstreams + FHIR IPS, commercial 5th tier/billing/offers/settlement/100-thread quota race, chaos matrix & DR tombstone drill, 200-req load (`p95 < 500ms`), observability/notifications, `psycopg3` RLS repo, and E2E API + `/ui` + `/admin` + `/clinician` flows. |
-| `python3 checks/check_coverage.py` | **PASSED** (`94.88%` overall) | Bytecode-line coverage across 54 workspace modules (`>=85.0%` threshold met overall and on all critical modules: `guard.py` `90.00%`, `baseline_engine/model.py` `99.41%`, `consent_service/service.py` `97.50%`, `policy_engine/evaluator.py` `87.27%`, `policy_control/service.py` `93.25%`, `pg_repo/repository.py` `100.00%`, `api_contracts/schemas.py` `100.00%`). |
+| `node --test tests/accessibility/test_design_system_and_mobile_sdk.mjs` | **PASSED** (`2/2` tests) | WCAG 2.2 AA/AAA contrast ratios across light/dark/high-contrast, logical RTL `ar-AE` resolution, `SYNTHETIC_ONLY` mobile SDK & RFC 9457 `ProblemDetailError` checks. |
+| `python3 -m unittest discover -s tests -v` | **PASSED** (`58/58` tests) | Covers contracts/DAG, exact `65/65` OpenAPI alignment + zero-drift schema conformance + runtime `422` validation, dual-control release/policy/market governance, security/PDP/RLS/identity/consent/event-bus, dependency lint, localization/DST/formatting, WCAG/RTL TSX & watchOS/Wear OS scaffolds, device matrix/router/lifecycle/cohorts, 90-day AI pipeline/M05/companion/voice/research-guard/FinOps, all 4 clinical workstreams + FHIR IPS, commercial 5th tier/billing/offers/settlement/100-thread quota race, chaos matrix & DR tombstone drill, 200-req load (`p95 < 500ms`), observability/notifications, Terraform/cell data residency policy, `psycopg3` RLS repo, and E2E API + `/ui` + `/admin` + `/clinician` flows. |
+| `python3 checks/check_coverage.py` | **PASSED** (`94.80%` overall) | Bytecode-line coverage across 55 workspace modules (`>=85.0%` threshold met overall and on all critical modules: `guard.py` `90.00%`, `baseline_engine/model.py` `99.41%`, `consent_service/service.py` `97.50%`, `policy_engine/evaluator.py` `87.27%`, `policy_control/service.py` `93.25%`, `pg_repo/repository.py` `100.00%`, `api_contracts/schemas.py` `100.00%`, `residency_verifier/policy.py` `88.00%`). |
 | Live PostgreSQL RLS (`docker` / `psql`) | **SKIPPED** | `docker` and `psql` are absent in the local offline sandbox; static RLS/`FORCE RLS`/`NOBYPASSRLS` checks and offline `psycopg3` parameterized `set_config` tests passed; live DB execution is configured in `.github/workflows/ci.yml`. |
 
 ## 3. Remaining External / Human-Gated Items

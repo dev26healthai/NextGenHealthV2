@@ -1,0 +1,13 @@
+{
+  "name": "@health-intelligence/mobile",
+  "version": "0.1.0-synthetic",
+  "private": true,
+  "type": "module",
+  "description": "Synthetic-only React Native client & typed API SDK for Health Intelligence Platform (Blueprint v1.6).",
+  "exports": {
+    "./api": "./src/api/client.mjs"
+  },
+  "scripts": {
+    "test": "node --test ../../tests/accessibility/test_design_system_and_mobile_sdk.mjs"
+  }
+}

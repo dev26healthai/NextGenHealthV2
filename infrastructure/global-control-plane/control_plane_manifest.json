@@ -1,0 +1,12 @@
+{
+  "control_plane_id": "hip-global-control-plane-synthetic",
+  "synthetic_only": true,
+  "phi_allowed": false,
+  "gate_registry_ref": "contracts/gates.json",
+  "markets": ["IN", "US", "GB", "DE", "JP", "AE"],
+  "signed_locale_packs": ["en-IN", "hi-IN", "ar-AE", "ja-JP", "de-DE", "en-XA"],
+  "cells": [
+    "infrastructure/regional-cells/cell-in-synthetic/cell.json",
+    "infrastructure/regional-cells/cell-eu-synthetic/cell.json"
+  ]
+}
