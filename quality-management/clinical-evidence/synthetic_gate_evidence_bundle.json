@@ -1,0 +1,526 @@
+{
+  "schema_version": "1.6.0-synthetic",
+  "synthetic_only": true,
+  "all_gates_not_passed": true,
+  "all_maturity_criteria_not_assessed": true,
+  "maturity_dimensions_count": 30,
+  "maturity_criteria_count": 150,
+  "openapi_operations_count": 65,
+  "openapi_schemas_count": 91,
+  "artifact_digests": {
+    "contracts/gates.json": "ce647c65cb420f58d5eea7586d94e3b243fc840c72527a4e224f8cc994379459",
+    "contracts/requirements.json": "4d99c665c4778f37407d61719a2957d297639b4ff367b3a6756133d064ba876f",
+    "contracts/maturity_rubric.json": "c4c438b1ef49e9a7f08a0f8c165192d35131ee4765366830376f5b843e4d9a5a",
+    "contracts/openapi.json": "1a947108d3714dceb2eef5693feeef2ced57f8c35cc9862b3b0201c768c1f530",
+    "contracts/event.schema.json": "2d44741fa20f6d3358e43a6219a933f992d88dfda357736c9afe2159abcf5dac",
+    "contracts/global_events.json": "c615f843933bbd8ad05118d77666a886ac27c1d8ebd1bac6b394633940b9d128",
+    "contracts/schema.sql": "146cbe3283db5f5894b132fc173b5f9c83d9497e95cf4e08d2ddfd590d666f45",
+    "contracts/global_v16.sql": "eac7c83b89c6dee76944e6613220c33092574b368a1488c5b3b028fc4a68195e",
+    "quality-management/risk-register/hazard_register.json": "aba46df80aa394f965090293629da935b2976866c12877a2aa54c529039f2dd4",
+    "quality-management/design-history/dhf_index.md": "45c8f23a1425d61a3e2f94258712096bfea1377af6e919ce5c14974b5db12b82",
+    "quality-management/complaints/complaint_intake_schema.json": "9c5879f497c864fb3dc4f1bc2120a4c72c0568df4247279db55e1dffe5cc212f",
+    "infrastructure/global-control-plane/control_plane_manifest.json": "d87c447aeb6a8c85d6310f1bd150853107df0410ded77bb1223495759c40cdb2",
+    "infrastructure/regional-cells/cell-in-synthetic/cell.json": "b9bd4e4942d7b5898589ed50316aa9b8a7a3c035dbc0ae227f44db8d2f32614d",
+    "infrastructure/regional-cells/cell-eu-synthetic/cell.json": "536e15bbf138dd81de3f78c0c4e4da1706984cc80a0b6a802aa2af2955e4abc3",
+    "packages/design-system/tokens.json": "ee89dc940deedf2216425e1e25ab970ca1bff508fcff2f7a4d6664de04f6ff4d",
+    "localization/locale-packs/en-IN.json": "b0e68b21ae1d8bc3658b2ed78fa06e0b1c27de17a6b121a0045abecbcab57ac6",
+    "localization/locale-packs/hi-IN.json": "76b51ef0bc76dfd0122f82ca0dede51854fb7a1f45b7f4777e1c693ed6ea632e",
+    "localization/locale-packs/ar-AE.json": "a3e30add33d0dcd4355d3c4e5d06a6e880a35ec6906dc2fd832d6cee65345fd6",
+    "localization/locale-packs/ja-JP.json": "d722be1436ded88b6cadfd8be0106fcc1b57410448dea3f80053014d0bb94ee1",
+    "localization/locale-packs/de-DE.json": "62bce8927a51c5ca6193782a55a3af0a7e417c175c5379b266f954e90b41944a",
+    "localization/locale-packs/en-XA.json": "0d308e6dbc41fa8600ac4e7d7cb01fe416b295c4ab5f7b3b4ff6ba0d3f7c3f19"
+  },
+  "gates_handoff": [
+    {
+      "gate_id": "G0",
+      "name": "Synthetic sandbox & architecture foundation",
+      "status": "NOT_PASSED",
+      "prerequisites": [],
+      "required_signers": [
+        "engineering-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "checks/verify_blueprint.py",
+        "checks/check_dependencies.py",
+        "contracts/schema.sql",
+        "contracts/global_v16.sql"
+      ],
+      "pending_external_blockers": [
+        "Live PostgreSQL 16 + Redis RLS/NOBYPASSRLS execution in CI or local Docker",
+        "Independent engineering-lead sign-off"
+      ]
+    },
+    {
+      "gate_id": "G1",
+      "name": "Authorized real-device data test",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G0"
+      ],
+      "required_signers": [
+        "data-lead",
+        "privacy-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "connectors/sdk/connector_sdk/synthetic_adapters.py",
+        "health-data/ingestion/ingest_service/pipeline.py"
+      ],
+      "pending_external_blockers": [
+        "Partner wearable SDK commercial contracts & real-device test fixture authorization",
+        "Named data-lead and privacy-lead signatures"
+      ]
+    },
+    {
+      "gate_id": "G2",
+      "name": "Safety, security & legal intended-use readiness",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G0"
+      ],
+      "required_signers": [
+        "security-lead",
+        "clinical-safety-lead",
+        "legal-counsel"
+      ],
+      "synthetic_evidence_refs": [
+        "platform/security/security_controls/controls.py",
+        "platform/consent/consent_service/service.py",
+        "quality-management/risk-register/hazard_register.json"
+      ],
+      "pending_external_blockers": [
+        "External penetration test & threat model sign-off",
+        "Legal counsel intended-use & privacy notice review"
+      ]
+    },
+    {
+      "gate_id": "G3",
+      "name": "Closed descriptive feasibility pilot",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G1",
+        "G2"
+      ],
+      "required_signers": [
+        "founder",
+        "clinical-safety-lead",
+        "privacy-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "intelligence/biological-baseline/baseline_engine/model.py",
+        "intelligence/evidence-engine/evidence_engine/graph.py"
+      ],
+      "pending_external_blockers": [
+        "Closed descriptive feasibility human cohort observation protocol & DSMB review"
+      ]
+    },
+    {
+      "gate_id": "G4",
+      "name": "Validated F01/F02 forecast gate",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G3"
+      ],
+      "required_signers": [
+        "ml-lead",
+        "independent-statistician",
+        "clinical-safety-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "intelligence/forecasting/forecast_engine/model.py",
+        "tests/ai-evaluation/test_phim_baseline_forecast_and_companion.py"
+      ],
+      "pending_external_blockers": [
+        "Prospective human cohort validation for F01/F02 against naive comparator",
+        "Independent statistician sign-off"
+      ]
+    },
+    {
+      "gate_id": "G-AI",
+      "name": "AI-native end-to-end acceptance",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G4",
+        "G2"
+      ],
+      "required_signers": [
+        "founder",
+        "ml-lead",
+        "independent-clinical-reviewer",
+        "security-lead",
+        "privacy-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "ai-platform/llm-orchestration/companion/orchestrator.py",
+        "clinical/independent-safety/safety_guard/guard.py"
+      ],
+      "pending_external_blockers": [
+        "Human red-team multilingual clinical-safety evaluation",
+        "Independent clinical reviewer sign-off"
+      ]
+    },
+    {
+      "gate_id": "G-DCR",
+      "name": "Device-aware platform & cohort compatibility gate",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G1",
+        "G2"
+      ],
+      "required_signers": [
+        "qa-lead",
+        "sre-lead",
+        "security-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "device-platform/compatibility/compatibility_engine/registry.py",
+        "release-platform/cohort-routing/cohort_controller/controller.py"
+      ],
+      "pending_external_blockers": [
+        "Hardware-in-the-loop wearable OS/firmware test matrix execution"
+      ]
+    },
+    {
+      "gate_id": "G-FSE",
+      "name": "Server feature policy & subscription entitlements",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G2"
+      ],
+      "required_signers": [
+        "security-lead",
+        "product-lead",
+        "sre-lead",
+        "clinical-safety-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "platform/policy-engine/policy_engine/evaluator.py",
+        "release-platform/feature-policy/policy_control/service.py"
+      ],
+      "pending_external_blockers": [
+        "Independent dual-control security & product policy audit"
+      ]
+    },
+    {
+      "gate_id": "G-MTS",
+      "name": "Multi-tier commercial & ledger integrity",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G-FSE"
+      ],
+      "required_signers": [
+        "product-billing-lead",
+        "finance-lead",
+        "security-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "commercial/plan-management/plan_service/catalog.py",
+        "commercial/billing/billing_service/lifecycle.py",
+        "commercial/quota-management/quota_service/limiter.py"
+      ],
+      "pending_external_blockers": [
+        "Live Apple App Store Server Notifications V2 & Google Play RTDN sandbox certification"
+      ]
+    },
+    {
+      "gate_id": "G-ARC",
+      "name": "Seven-plane architecture, DR & resilience",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G0",
+        "G2",
+        "G-DCR"
+      ],
+      "required_signers": [
+        "cto-architecture",
+        "sre-lead",
+        "security-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "infrastructure/disaster-recovery/dr_verifier/drill.py",
+        "contracts/openapi.json",
+        "checks/sync_openapi.py"
+      ],
+      "pending_external_blockers": [
+        "Multi-hour load/soak test & live standby restore drill in staging cells"
+      ]
+    },
+    {
+      "gate_id": "G-I18N",
+      "name": "Internationalization & linguistic/accessibility gate",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G0",
+        "G2"
+      ],
+      "required_signers": [
+        "localization-lead",
+        "clinical-safety-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "packages/design-system/tokens.json",
+        "localization/locale-packs/ar-AE.json",
+        "tests/accessibility/test_wcag_and_clients.py"
+      ],
+      "pending_external_blockers": [
+        "Native medical linguist & assistive-technology screen-reader audit across all locales"
+      ]
+    },
+    {
+      "gate_id": "G-REG",
+      "name": "Market legal, clinical intended-use & emergency registry",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G2",
+        "G-I18N"
+      ],
+      "required_signers": [
+        "legal-counsel",
+        "regulatory-lead",
+        "clinical-safety-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "markets/IN/manifest.json",
+        "markets/DE/manifest.json",
+        "globalization/global-context/global_context/context.py"
+      ],
+      "pending_external_blockers": [
+        "Local regulatory & legal counsel sign-off per launch country"
+      ]
+    },
+    {
+      "gate_id": "G-GCO",
+      "name": "Global commercial, currency, tax & settlement",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G-MTS",
+        "G-REG"
+      ],
+      "required_signers": [
+        "finance-lead",
+        "legal-counsel",
+        "security-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "commercial/offers/offers_service/service.py",
+        "commercial/settlement/settlement_service/service.py"
+      ],
+      "pending_external_blockers": [
+        "Finance tax/FX reconciliation audit & localized consumer disclosure legal approval"
+      ]
+    },
+    {
+      "gate_id": "G-GOP",
+      "name": "Global regional cell, residency, load & DR operations",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G-ARC",
+        "G-REG"
+      ],
+      "required_signers": [
+        "sre-lead",
+        "privacy-lead",
+        "security-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "infrastructure/terraform/modules/regional-cell/main.tf",
+        "infrastructure/data-residency/residency_verifier/policy.py"
+      ],
+      "pending_external_blockers": [
+        "Live cloud cell penetration & regional egress firewall verification"
+      ]
+    },
+    {
+      "gate_id": "G-GHP",
+      "name": "Global healthcare interoperability, QMS, identity & accessibility",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G-I18N",
+        "G-REG",
+        "G-GOP"
+      ],
+      "required_signers": [
+        "qms-regulatory-lead",
+        "clinical-safety-lead",
+        "accessibility-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "interoperability/fhir-gateway/fhir_service/exporter.py",
+        "quality-management/design-history/dhf_index.md"
+      ],
+      "pending_external_blockers": [
+        "HL7 FHIR IPS external validator certification & QMS Design History File audit"
+      ]
+    },
+    {
+      "gate_id": "G5",
+      "name": "Scoped public predictive launch (approved market & cohort)",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G0",
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G-AI",
+        "G-DCR",
+        "G-FSE",
+        "G-MTS",
+        "G-ARC",
+        "G-I18N",
+        "G-REG",
+        "G-GCO",
+        "G-GOP",
+        "G-GHP"
+      ],
+      "required_signers": [
+        "founder",
+        "cto-architecture",
+        "clinical-safety-lead",
+        "security-lead",
+        "privacy-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "docs/IMPLEMENTATION_VERIFICATION_REPORT.md",
+        "docs/TRACEABILITY.md"
+      ],
+      "pending_external_blockers": [
+        "Completion of all prerequisite technical, clinical, legal, and operational gates"
+      ]
+    },
+    {
+      "gate_id": "G-CL-ECG",
+      "name": "Clinical module: Diagnostic ECG interpretation",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G2",
+        "G-DCR",
+        "G-ARC",
+        "G-I18N",
+        "G-REG",
+        "G-GOP",
+        "G-GHP"
+      ],
+      "required_signers": [
+        "clinical-safety-lead",
+        "regulatory-lead",
+        "security-lead",
+        "qms-regulatory-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "clinical/ecg/ecg_service/service.py",
+        "apps/clinician-portal/web-preview/index.html"
+      ],
+      "pending_external_blockers": [
+        "SaMD ECG clinical trial evidence, predicate clearance, and QMS adjudication"
+      ]
+    },
+    {
+      "gate_id": "G-CL-E",
+      "name": "Clinical module: Emergency surveillance & escalation",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G2",
+        "G-DCR",
+        "G-ARC",
+        "G-I18N",
+        "G-REG",
+        "G-GOP",
+        "G-GHP"
+      ],
+      "required_signers": [
+        "clinical-safety-lead",
+        "regulatory-lead",
+        "security-lead",
+        "qms-regulatory-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "clinical/emergency-surveillance/surveillance/state_machine.py",
+        "apps/watchos-companion/Sources/HealthCompanionWatch/UrgentGuidanceView.swift"
+      ],
+      "pending_external_blockers": [
+        "Clinical emergency escalation latency & reliability validation under live SLAs"
+      ]
+    },
+    {
+      "gate_id": "G-CL-M",
+      "name": "Clinical module: Medication management",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G2",
+        "G-DCR",
+        "G-ARC",
+        "G-I18N",
+        "G-REG",
+        "G-GOP",
+        "G-GHP"
+      ],
+      "required_signers": [
+        "clinical-safety-lead",
+        "regulatory-lead",
+        "security-lead",
+        "qms-regulatory-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "clinical/medication/medication_service/service.py",
+        "tests/clinical/test_clinical_workstreams_and_fhir.py"
+      ],
+      "pending_external_blockers": [
+        "Licensed clinical drug-interaction database contract & clinician review"
+      ]
+    },
+    {
+      "gate_id": "G-CL-D",
+      "name": "Clinical module: Disease prediction & risk intelligence",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G2",
+        "G-DCR",
+        "G-ARC",
+        "G-I18N",
+        "G-REG",
+        "G-GOP",
+        "G-GHP"
+      ],
+      "required_signers": [
+        "clinical-safety-lead",
+        "regulatory-lead",
+        "security-lead",
+        "qms-regulatory-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "clinical/disease-prediction/risk_service/service.py",
+        "tests/clinical/test_clinical_workstreams_and_fhir.py"
+      ],
+      "pending_external_blockers": [
+        "Prospective outcome calibration & regulatory clearance per target condition"
+      ]
+    },
+    {
+      "gate_id": "FULL-SCOPE",
+      "name": "Full wellness + all four independently approved clinical workstreams",
+      "status": "NOT_PASSED",
+      "prerequisites": [
+        "G5",
+        "G-CL-ECG",
+        "G-CL-E",
+        "G-CL-M",
+        "G-CL-D"
+      ],
+      "required_signers": [
+        "founder",
+        "clinical-safety-lead",
+        "regulatory-lead",
+        "security-lead"
+      ],
+      "synthetic_evidence_refs": [
+        "contracts/gates.json",
+        "contracts/maturity_rubric.json",
+        "contracts/requirements.json"
+      ],
+      "pending_external_blockers": [
+        "Independent human sign-off across G5 and all four clinical workstream gates"
+      ]
+    }
+  ],
+  "bundle_sha256": "5ea98f5b573b5cf8aa46f200af28b4561ea2878dbfe050f6d3a36a1b02e11bf0"
+}

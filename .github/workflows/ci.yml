@@ -38,6 +38,9 @@ jobs:
       - name: Verify OpenAPI 3.1.0 zero-drift schema conformance
         run: python3 checks/sync_openapi.py --check
 
+      - name: Verify tamper-evident QMS gate evidence bundle
+        run: python3 checks/build_evidence_bundle.py --check
+
       - name: Run Design System WCAG & Mobile SDK Node tests
         run: node --test tests/accessibility/test_design_system_and_mobile_sdk.mjs
 
