@@ -1,0 +1,3885 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Health Intelligence Platform API",
+    "version": "1.6.0-draft",
+    "description": "Blueprint v1.6 Ch. 53 canonical endpoint catalog (65 operations; ARC-19 backlog tracked explicitly)."
+  },
+  "paths": {
+    "/internal/gates/{gate_id}": {
+      "get": {
+        "summary": "Read scoped gate status",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GateStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/policy/evaluate": {
+      "post": {
+        "summary": "Evaluate feature grant and hard gates",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Decision"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/quota/reserve": {
+      "post": {
+        "summary": "Reserve optional usage",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Decision"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/plans": {
+      "post": {
+        "summary": "Draft immutable plan version",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/plans/{plan_id}/publish": {
+      "post": {
+        "summary": "Approve effective plan",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billing/restore": {
+      "post": {
+        "summary": "Restore verified ownership",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subscription"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billing/verify": {
+      "post": {
+        "summary": "Verify provider purchase",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subscription"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/capabilities": {
+      "get": {
+        "summary": "Effective feature decisions",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Manifest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/subscription": {
+      "get": {
+        "summary": "Current contracts and pending transitions",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Subscription"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plans": {
+      "get": {
+        "summary": "List approved regional catalog",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/state": {
+      "get": {
+        "summary": "Read authorized PHIM summary",
+        "x-contract-status": "INHERITED_TYPED_DRAFT",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/State"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/locales/{tag}/publish": {
+      "post": {
+        "summary": "Publish signed language pack",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenericOk"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/markets": {
+      "post": {
+        "summary": "Draft market registry entry",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/markets/{code}/publish": {
+      "post": {
+        "summary": "Publish approved market scope",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/markets/{code}/suspend": {
+      "post": {
+        "summary": "Suspend market activation",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketSummary"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/clinical/knowledge": {
+      "get": {
+        "summary": "Read approved regional clinical knowledge metadata",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClinicalKnowledge"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/emergency-resources": {
+      "get": {
+        "summary": "Read verified regional emergency resources",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmergencyResources"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/health-summary/export": {
+      "post": {
+        "summary": "Request IPS/FHIR health summary export",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobAccepted"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/locales": {
+      "get": {
+        "summary": "List supported locales",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocaleList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/localization/manifest": {
+      "get": {
+        "summary": "Read signed locale pack manifest",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalizationManifest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/markets/{code}/capabilities": {
+      "get": {
+        "summary": "Read market capability eligibility",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Manifest"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/global-context": {
+      "get": {
+        "summary": "Read trusted global context dimensions",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustedContext"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/preferences": {
+      "patch": {
+        "summary": "Update UI or conversation locale preferences",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustedContext"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/travel-context": {
+      "post": {
+        "summary": "Update temporary travel context",
+        "x-contract-status": "TYPED_DRAFT_NOT_IMPLEMENTED",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrustedContext"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/internal/kill-switch": {
+      "post": {
+        "summary": "Kill switch toggle",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/internal/model-approvals": {
+      "post": {
+        "summary": "Submit signed model approval",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/actions/today": {
+      "get": {
+        "summary": "Get today ranked actions",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/actions/{id}/feedback": {
+      "post": {
+        "summary": "Submit action feedback",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/approvals/{id}/revoke": {
+      "post": {
+        "summary": "Revoke approval",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/cohorts/{id}/promote": {
+      "post": {
+        "summary": "Promote cohort pointer",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/cohorts/{id}/rollback": {
+      "post": {
+        "summary": "Rollback cohort pointer",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/compatibility": {
+      "get": {
+        "summary": "List compatibility profiles",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/features/{key}": {
+      "patch": {
+        "summary": "Draft feature policy",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/features/{key}/kill": {
+      "post": {
+        "summary": "Emergency disable feature",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/policies/{id}/approve": {
+      "post": {
+        "summary": "Approve feature policy",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/policies/{id}/rollback": {
+      "post": {
+        "summary": "Rollback feature policy",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/releases": {
+      "post": {
+        "summary": "Register release artifact",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/admin/releases/{id}/approve": {
+      "post": {
+        "summary": "Approve release artifact",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/baselines/{metric}": {
+      "get": {
+        "summary": "Read metric baseline",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/clinical/ecg": {
+      "post": {
+        "summary": "Submit ECG recording",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/clinical/medications": {
+      "post": {
+        "summary": "Record or confirm medication",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/clinical/monitoring/sessions": {
+      "post": {
+        "summary": "Manage clinical monitoring session",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/clinical/risk/{target}": {
+      "get": {
+        "summary": "Read condition risk estimate",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/companion/history": {
+      "delete": {
+        "summary": "Purge companion conversation history",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/companion/messages": {
+      "post": {
+        "summary": "Send companion message",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/connections": {
+      "get": {
+        "summary": "List source connections",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      },
+      "post": {
+        "summary": "Create source connection",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/connections/{id}": {
+      "delete": {
+        "summary": "Disconnect and revoke source",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/consents": {
+      "post": {
+        "summary": "Record consent decision",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/devices/discover": {
+      "post": {
+        "summary": "Discover device capabilities",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/devices/{id}/capabilities": {
+      "get": {
+        "summary": "Read signed device capability manifest",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/feedback": {
+      "post": {
+        "summary": "Submit insight feedback",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/forecasts": {
+      "get": {
+        "summary": "Read eligible forecasts",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/forecasts/{id}/evidence": {
+      "get": {
+        "summary": "Read forecast evidence",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/insights/today": {
+      "get": {
+        "summary": "Read today grounded insight",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/insights/{id}/evidence": {
+      "get": {
+        "summary": "Read insight evidence",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/jobs/{id}": {
+      "get": {
+        "summary": "Poll async job status",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/observations": {
+      "get": {
+        "summary": "Query normalized observations",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/observations/batch": {
+      "post": {
+        "summary": "Ingest observation batch",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/privacy/delete": {
+      "post": {
+        "summary": "Request subject data deletion",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/privacy/export": {
+      "post": {
+        "summary": "Request subject data export",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/relationships": {
+      "get": {
+        "summary": "Read evaluated relationship edges",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/sync/jobs": {
+      "post": {
+        "summary": "Create pinned sync job",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/webhooks/apple": {
+      "post": {
+        "summary": "Apple App Store Server Notifications V2 webhook",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    },
+    "/v1/webhooks/google": {
+      "post": {
+        "summary": "Google Play RTDN Pub/Sub webhook",
+        "x-contract-status": "INVENTORY_ONLY_FIELD_MAPPING_PENDING",
+        "responses": {
+          "401": {
+            "description": "Unauthenticated",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Policy or scope denied",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Idempotency or revision conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Safe unavailable",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Pending field-level schema mapping"
+          }
+        },
+        "description": "INVENTORY_ONLY_FIELD_MAPPING_PENDING: carried from Blueprint Ch. 53; field-level payload mapping pending ARC-19."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Problem": {
+        "type": "object",
+        "required": [
+          "code",
+          "detail",
+          "request_id",
+          "retryable"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string"
+          },
+          "retryable": {
+            "type": "boolean"
+          }
+        }
+      },
+      "GateStatus": {
+        "type": "object",
+        "required": [
+          "gate_id",
+          "status",
+          "prerequisites",
+          "missing_prerequisites"
+        ],
+        "properties": {
+          "gate_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "missing_prerequisites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Decision": {
+        "type": "object",
+        "required": [
+          "allowed",
+          "reason_code",
+          "policy_revision",
+          "entitlement_revision",
+          "consent_epoch"
+        ],
+        "properties": {
+          "allowed": {
+            "type": "boolean"
+          },
+          "reason_code": {
+            "type": "string"
+          },
+          "policy_revision": {
+            "type": "integer"
+          },
+          "entitlement_revision": {
+            "type": "integer"
+          },
+          "consent_epoch": {
+            "type": "integer"
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "Plan": {
+        "type": "object",
+        "required": [
+          "plan_id",
+          "revision",
+          "status"
+        ],
+        "properties": {
+          "plan_id": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "Subscription": {
+        "type": "object",
+        "required": [
+          "contract_id",
+          "plan_id",
+          "status"
+        ],
+        "properties": {
+          "contract_id": {
+            "type": "string"
+          },
+          "plan_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "Manifest": {
+        "type": "object",
+        "required": [
+          "revision",
+          "entitlement_revision",
+          "features"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer"
+          },
+          "entitlement_revision": {
+            "type": "integer"
+          },
+          "features": {
+            "type": "object"
+          }
+        }
+      },
+      "Catalog": {
+        "type": "object",
+        "required": [
+          "revision",
+          "plans"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer"
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Plan"
+            }
+          }
+        }
+      },
+      "State": {
+        "type": "object",
+        "required": [
+          "state_version",
+          "cutoff",
+          "consent_epoch",
+          "status"
+        ],
+        "properties": {
+          "state_version": {
+            "type": "integer"
+          },
+          "cutoff": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "consent_epoch": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "TrustedContext": {
+        "type": "object",
+        "required": [
+          "ui_locale",
+          "conversation_locale",
+          "residence_country",
+          "current_country",
+          "storefront_country",
+          "currency",
+          "jurisdiction",
+          "data_home_cell",
+          "iana_timezone",
+          "context_revision"
+        ],
+        "properties": {
+          "ui_locale": {
+            "type": "string"
+          },
+          "conversation_locale": {
+            "type": "string"
+          },
+          "residence_country": {
+            "type": "string"
+          },
+          "current_country": {
+            "type": "string"
+          },
+          "storefront_country": {
+            "type": "string"
+          },
+          "currency": {
+            "type": "string"
+          },
+          "jurisdiction": {
+            "type": "string"
+          },
+          "data_home_cell": {
+            "type": "string"
+          },
+          "iana_timezone": {
+            "type": "string"
+          },
+          "context_revision": {
+            "type": "integer"
+          }
+        }
+      },
+      "GenericOk": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "MarketSummary": {
+        "type": "object",
+        "required": [
+          "market_code",
+          "status"
+        ],
+        "properties": {
+          "market_code": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "ClinicalKnowledge": {
+        "type": "object",
+        "required": [
+          "market_code",
+          "revision",
+          "status"
+        ],
+        "properties": {
+          "market_code": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "EmergencyResources": {
+        "type": "object",
+        "required": [
+          "market_code",
+          "resources"
+        ],
+        "properties": {
+          "market_code": {
+            "type": "string"
+          },
+          "resources": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "JobAccepted": {
+        "type": "object",
+        "required": [
+          "job_id",
+          "status"
+        ],
+        "properties": {
+          "job_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "LocaleList": {
+        "type": "object",
+        "required": [
+          "locales"
+        ],
+        "properties": {
+          "locales": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "LocalizationManifest": {
+        "type": "object",
+        "required": [
+          "locale",
+          "pack_version",
+          "content_sha256"
+        ],
+        "properties": {
+          "locale": {
+            "type": "string"
+          },
+          "pack_version": {
+            "type": "string"
+          },
+          "content_sha256": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

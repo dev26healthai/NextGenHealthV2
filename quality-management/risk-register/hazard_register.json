@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.6.0",
+  "qms_standard_candidates": ["ISO 14971", "ISO 13485", "IEC 62304", "IEC 62366-1"],
+  "all_hazards_pending_evidence": true,
+  "hazards": [
+    {"id": "H01", "name": "False reassurance", "control": "Never label healthy/safe; stale/missing data explicit; symptom triage independent", "verification": "T06, T09", "owner": "clinical", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H02", "name": "False alarm or anxiety", "control": "Persistence, cooldown, neutral wording, opt-out, alert burden review", "verification": "T08, T17", "owner": "clinical", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H03", "name": "Unsupported diagnosis", "control": "Deny disease outputs; registry allowlist; post-generation validator", "verification": "T07, T16", "owner": "clinical", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H04", "name": "Delayed urgent care", "control": "Explicit serious symptom inputs bypass LLM; advise local emergency services immediately", "verification": "T09", "owner": "clinical", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H05", "name": "Wrong source or units", "control": "Method partitions, validation, provenance, correction retraction", "verification": "T04, T12", "owner": "data", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H06", "name": "Unsafe action", "control": "Approved low-risk catalog; contraindication/context filter; abstain", "verification": "T08", "owner": "clinical", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H07", "name": "Bias or drift", "control": "Device/subgroup checks, kill switch, no unsupported cohort", "verification": "T15", "owner": "ml", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H08", "name": "Privacy harm", "control": "Consent epoch, tenant isolation, no ad SDK or raw model logs", "verification": "T10, T11", "owner": "security", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H09", "name": "Forecast interpreted as medical guarantee", "control": "Target and interval explicit, no disease claims, comprehension study", "verification": "TA04, TA10", "owner": "clinical", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H10", "name": "Abnormal state normalized by adaptation", "control": "Freeze/reference epochs, safety independent of learned range", "verification": "TA02", "owner": "ml", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H11", "name": "Learned pattern confounded or device shift", "control": "Independent dimensions, missingness and drift tests, no causal assertion", "verification": "TA03", "owner": "ml", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H12", "name": "Action optimizer encourages harmful behavior", "control": "Hard catalog filter, no risky exploration, no causal reinforcement", "verification": "TA06", "owner": "clinical", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H13", "name": "Companion fabricated or stale evidence", "control": "Verified refs, server numbers, fail-closed output, urgent bypass", "verification": "TA05, TA07", "owner": "clinical", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H14", "name": "Feedback poisoning or unsafe online updates", "control": "Bounded per-user adaptation, no automatic global promotion", "verification": "TA08, TA09", "owner": "ml", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H15", "name": "Prediction unavailable creates reassurance", "control": "Explicit abstention and no 'all clear' copy", "verification": "TA10", "owner": "clinical", "status": "OPEN_PENDING_EVIDENCE"},
+    {"id": "H16", "name": "Unsafe model rollback", "control": "Signed approved model only or abstain", "verification": "TA09, TA12", "owner": "sre", "status": "OPEN_PENDING_EVIDENCE"}
+  ]
+}

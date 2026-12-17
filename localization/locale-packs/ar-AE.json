@@ -1,0 +1,15 @@
+{
+  "bcp47_tag": "ar-AE",
+  "script": "Arab",
+  "direction": "rtl",
+  "pack_version": "0.1.0-synthetic",
+  "status": "SYNTHETIC_DRAFT",
+  "content_sha256": "77cf5b7e09175708500c1a41237e3c1bf827adc0681d2ad89d3c40f095f6ae34",
+  "messages": {
+    "app.title": "الذكاء الصحي",
+    "status.synthetic_notice": "وضع اصطناعي فقط — غير مخصص للاستخدام السريري.",
+    "insight.rhr_deviation": "معدل ضربات القلب أثناء الراحة هو {value} نبضة/دقيقة مقارنة بنطاقك الشخصي لمدة {days} يومًا حول {baseline} نبضة/دقيقة.",
+    "safety.urgent_guidance": "إذا كنت تعاني من أعراض طارئة، فاتصل بخدمات الطوارئ المحلية ({emergency_contact}) فورًا.",
+    "legal.consent_required": "الموافقة الصريحة مطلوبة لغرض {purpose} قبل معالجة أي بيانات صحية."
+  }
+}

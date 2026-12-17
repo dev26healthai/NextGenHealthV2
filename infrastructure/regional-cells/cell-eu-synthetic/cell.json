@@ -1,0 +1,15 @@
+{
+  "cell_id": "cell-eu-synthetic",
+  "region": "eu-central-1-synthetic",
+  "jurisdiction": "EU",
+  "synthetic_only": true,
+  "storage_isolation": true,
+  "cross_region_failover_allowed": false,
+  "cross_region_replication_allowed": false,
+  "kms_key_alias": "alias/hip-synthetic-eu-kms",
+  "egress_allowlist": [
+    "https://synthetic-eu-llm.invalid",
+    "https://synthetic-eu-ocr.invalid"
+  ],
+  "approved_markets": ["DE"]
+}

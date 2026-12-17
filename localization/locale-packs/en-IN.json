@@ -1,0 +1,15 @@
+{
+  "bcp47_tag": "en-IN",
+  "script": "Latn",
+  "direction": "ltr",
+  "pack_version": "0.1.0-synthetic",
+  "status": "SYNTHETIC_DRAFT",
+  "content_sha256": "16c0cd599d867acb6252f84120ff311bc14f77bfaeba3748653b330bebe58703",
+  "messages": {
+    "app.title": "Health Intelligence",
+    "status.synthetic_notice": "Synthetic mode only — not for clinical use.",
+    "insight.rhr_deviation": "Your resting heart rate is {value} bpm compared to your {days}-day personal range around {baseline} bpm.",
+    "safety.urgent_guidance": "If you are experiencing urgent symptoms, contact local emergency services ({emergency_contact}) immediately.",
+    "legal.consent_required": "Explicit consent is required for {purpose} before any health data can be processed."
+  }
+}

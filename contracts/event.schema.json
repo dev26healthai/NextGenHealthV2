@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://health-intelligence.internal/contracts/event.schema.json",
+  "title": "Canonical Event Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "schema_version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "tenant_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subject_ref": {
+      "type": ["string", "null"]
+    },
+    "aggregate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aggregate_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "available_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trace_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "causation_id": {
+      "type": ["string", "null"]
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1
+    },
+    "consent_epoch": {
+      "type": ["integer", "null"],
+      "minimum": 0
+    },
+    "region": {
+      "type": "string",
+      "minLength": 1
+    },
+    "payload_ref": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "schema_version",
+    "tenant_ref",
+    "subject_ref",
+    "aggregate_id",
+    "aggregate_revision",
+    "occurred_at",
+    "available_at",
+    "trace_id",
+    "causation_id",
+    "purpose",
+    "consent_epoch",
+    "region",
+    "payload_ref"
+  ]
+}

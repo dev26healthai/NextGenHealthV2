@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.6.0",
+  "source_locale": "en-IN",
+  "messages": {
+    "app.title": {
+      "risk_class": "ui",
+      "placeholders": [],
+      "text": "Health Intelligence"
+    },
+    "status.synthetic_notice": {
+      "risk_class": "ui",
+      "placeholders": [],
+      "text": "Synthetic mode only \u2014 not for clinical use."
+    },
+    "insight.rhr_deviation": {
+      "risk_class": "clinical",
+      "placeholders": [
+        "value",
+        "baseline",
+        "days"
+      ],
+      "text": "Your resting heart rate is {value} bpm compared to your {days}-day personal range around {baseline} bpm."
+    },
+    "safety.urgent_guidance": {
+      "risk_class": "safety",
+      "placeholders": [
+        "emergency_contact"
+      ],
+      "text": "If you are experiencing urgent symptoms, contact local emergency services ({emergency_contact}) immediately."
+    },
+    "legal.consent_required": {
+      "risk_class": "legal",
+      "placeholders": [
+        "purpose"
+      ],
+      "text": "Explicit consent is required for {purpose} before any health data can be processed."
+    }
+  }
+}

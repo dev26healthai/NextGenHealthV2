@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+
+# Node / Mobile
+node_modules/
+.expo/
+dist-ssr/
+
+# Secrets & Local Env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.mobileprovision
+
+# Local DB / Logs / Artifacts
+*.sqlite
+*.db
+*.log
+tmp/
+.DS_Store

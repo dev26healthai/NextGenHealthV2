@@ -1,0 +1,75 @@
+name: Blueprint v1.6 Structural, Dependency & Synthetic Contract CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  structural-and-unit-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install runtime dependencies
+        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+
+      - name: Verify Blueprint v1.6 structure and contracts
+        run: python3 checks/verify_blueprint.py
+
+      - name: Run AST 7-plane dependency boundary lint
+        run: python3 checks/check_dependencies.py
+
+      - name: Run synthetic unit, contract, security, and localization suites
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Run ruff lint check
+        run: ruff check checks packages platform release-platform globalization tests
+
+  postgres-rls-migration-dry-run:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: health_intel_synthetic
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: synthetic_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Apply schema.sql and global_v16.sql
+        env:
+          PGPASSWORD: synthetic_ci_password
+        run: |
+          psql -h localhost -U postgres -d health_intel_synthetic -v ON_ERROR_STOP=1 -f contracts/schema.sql
+          psql -h localhost -U postgres -d health_intel_synthetic -v ON_ERROR_STOP=1 -f contracts/global_v16.sql
+
+      - name: Verify RLS enabled and NOBYPASSRLS runtime role
+        env:
+          PGPASSWORD: synthetic_ci_password
+        run: |
+          psql -h localhost -U postgres -d health_intel_synthetic -v ON_ERROR_STOP=1 -c "
+            SELECT rolname, rolsuper, rolbypassrls FROM pg_roles WHERE rolname = 'app_runtime';
+            SELECT schemaname, tablename, rowsecurity FROM pg_tables
+            WHERE schemaname IN ('public', 'commercial_v15', 'global_v16')
+            ORDER BY schemaname, tablename;
+          "

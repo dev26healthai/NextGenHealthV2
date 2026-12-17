@@ -1,0 +1,31 @@
+# Synthetic-only local sandbox infrastructure (no real PHI, no external network dependencies)
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hip_synthetic_postgres
+    environment:
+      POSTGRES_DB: health_intel_synthetic
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: synthetic_admin_change_me
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./contracts/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./contracts/global_v16.sql:/docker-entrypoint-initdb.d/02_global_v16.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d health_intel_synthetic"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: hip_synthetic_redis
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

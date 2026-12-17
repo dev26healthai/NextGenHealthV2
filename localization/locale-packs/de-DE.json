@@ -1,0 +1,15 @@
+{
+  "bcp47_tag": "de-DE",
+  "script": "Latn",
+  "direction": "ltr",
+  "pack_version": "0.1.0-synthetic",
+  "status": "SYNTHETIC_DRAFT",
+  "content_sha256": "6da5df7a6d3fc674d306a228ca3ec2569e5fdacf120fd40bfe9bbd5334b290fc",
+  "messages": {
+    "app.title": "Gesundheitsintelligenz",
+    "status.synthetic_notice": "Nur synthetischer Testmodus — nicht für klinische Zwecke.",
+    "insight.rhr_deviation": "Ihr Ruhepuls beträgt {value} bpm im Vergleich zu Ihrem persönlichen {days}-Tage-Bereich um {baseline} bpm.",
+    "safety.urgent_guidance": "Bei akuten Beschwerden kontaktieren Sie umgehend den lokalen Notruf ({emergency_contact}).",
+    "legal.consent_required": "Für {purpose} ist vor der Verarbeitung von Gesundheitsdaten eine ausdrückliche Einwilligung erforderlich."
+  }
+}

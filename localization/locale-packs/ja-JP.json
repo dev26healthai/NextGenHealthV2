@@ -1,0 +1,15 @@
+{
+  "bcp47_tag": "ja-JP",
+  "script": "Jpan",
+  "direction": "ltr",
+  "pack_version": "0.1.0-synthetic",
+  "status": "SYNTHETIC_DRAFT",
+  "content_sha256": "d6ff7f04f538060d6b0acb6b99cf317a569f2d8888dd40a572370371a595c4b1",
+  "messages": {
+    "app.title": "ヘルスインテリジェンス",
+    "status.synthetic_notice": "合成テストモードのみ — 臨床使用不可。",
+    "insight.rhr_deviation": "安静時心拍数は {value} bpm で、{days}日間の個人範囲（{baseline} bpm 前後）との比較です。",
+    "safety.urgent_guidance": "緊急の症状がある場合は、直ちに地域の緊急サービス（{emergency_contact}）へ連絡してください。",
+    "legal.consent_required": "健康データを処理する前に、{purpose} に対する明示的な同意が必要です。"
+  }
+}

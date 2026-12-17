@@ -1,0 +1,1507 @@
+{
+  "schema_version": "1.6.0",
+  "target_score_per_dimension": 98,
+  "all_not_assessed": true,
+  "total_dimensions": 30,
+  "total_criteria": 150,
+  "dimensions": [
+    {
+      "dimension_id": "01",
+      "name": "AI-native architecture",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "AI-01..12",
+        "07",
+        "09",
+        "10",
+        "33"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-01-01",
+          "description": "PHIM and learned multivariate path specified",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-01-02",
+          "description": "Numerical forecast comparator and interval contract",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-01-03",
+          "description": "Grounded companion with evidence and abstention",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-01-04",
+          "description": "Independent safety and model lineage",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-01-05",
+          "description": "Synthetic vertical slice and G-AI protocol",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "02",
+      "name": "Personal Health Intelligence Model",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "AI-01",
+        "AI-02",
+        "AI-08",
+        "ARC-06",
+        "08",
+        "33",
+        "45"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-02-01",
+          "description": "Eight typed state dimensions",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-02-02",
+          "description": "As-of snapshots with version and consent lineage",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-02-03",
+          "description": "Device/firmware epoch and drift freeze",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-02-04",
+          "description": "Travel and time-zone context without reset",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-02-05",
+          "description": "Correction/deletion/replay and outcome tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "03",
+      "name": "Device-specific parallel releases",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "DCR-01..20",
+        "21..29",
+        "51"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-03-01",
+          "description": "Versioned SDK and compatibility matrix",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-03-02",
+          "description": "Independent server artifacts and native binary constraints",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-03-03",
+          "description": "Cohort routing and signed manifests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-03-04",
+          "description": "Hardware/firmware negative and regression tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-03-05",
+          "description": "Independent rollback and compatibility recheck",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "04",
+      "name": "Multi-tier subscription architecture",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "FSE-01..16",
+        "MTS-01..15",
+        "GCO-01..10",
+        "30",
+        "31",
+        "43"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-04-01",
+          "description": "Arbitrary explicit grants and plan revisions",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-04-02",
+          "description": "Provider-effective transitions and purchase verification",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-04-03",
+          "description": "Cross-device restoration and payer/subject separation",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-04-04",
+          "description": "Regional price/tax/settlement and quota ledger",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-04-05",
+          "description": "Revocation and safety override tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "05",
+      "name": "Clinical safety architecture",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "CL-workstreams",
+        "ARC-10",
+        "REG-05",
+        "REG-08",
+        "15",
+        "20",
+        "42",
+        "48"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-05-01",
+          "description": "Four intended-use clinical workstreams retained",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-05-02",
+          "description": "Independent critical telemetry and emergency path",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-05-03",
+          "description": "Device/population/language-specific approval",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-05-04",
+          "description": "Hazard, abstention and human oversight controls",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-05-05",
+          "description": "Clinical evidence and post-market withdrawal procedure",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "06",
+      "name": "Internationalization and localization",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "I18N-01..06",
+        "I18N-09..10",
+        "39"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-06-01",
+          "description": "Locale and script contracts with ICU placeholders",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-06-02",
+          "description": "Complete required message inventory and review workflow",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-06-03",
+          "description": "Content-only signed release and rollback",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-06-04",
+          "description": "RTL, large text and complex-script test plan",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-06-05",
+          "description": "Localized legal, report and notification coverage",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "07",
+      "name": "Multilingual health AI",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "I18N-07..09",
+        "GHP-08",
+        "40"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-07-01",
+          "description": "Language/task/region approval routing",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-07-02",
+          "description": "Code switching and negation benchmarks",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-07-03",
+          "description": "Numeric and evidence fidelity tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-07-04",
+          "description": "Consent-based voice and processor constraints",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-07-05",
+          "description": "Independent clinical linguistic evaluation and fallback",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "08",
+      "name": "Regional clinical intelligence",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "REG-05..06",
+        "REG-08..09",
+        "42"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-08-01",
+          "description": "Versioned local knowledge and expiry",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-08-02",
+          "description": "Population-specific prospective validation",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-08-03",
+          "description": "Medication and lab terminology verification",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-08-04",
+          "description": "Location-aware emergency resources",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-08-05",
+          "description": "Cross-border clinical denial and review tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "09",
+      "name": "Country regulatory governance",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "REG-01..10",
+        "GHP-09..10",
+        "41",
+        "48",
+        "51"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-09-01",
+          "description": "Jurisdiction and intended-use assessment template",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-09-02",
+          "description": "Signed market policy, entity and consent records",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-09-03",
+          "description": "Country-specific approvals and reporting owners",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-09-04",
+          "description": "Change control and regulatory withdrawal",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-09-05",
+          "description": "Market admission negative tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "10",
+      "name": "Global infrastructure architecture",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "GOP-01..04",
+        "GOP-07",
+        "44"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-10-01",
+          "description": "Cell topology and data boundary contracts",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-10-02",
+          "description": "Authoritative data-home and migration",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-10-03",
+          "description": "Approved processor and egress enforcement",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-10-04",
+          "description": "Regional restore/failover restriction",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-10-05",
+          "description": "Capacity, latency and isolation evidence plan",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "11",
+      "name": "International payments and taxation",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "GCO-01..10",
+        "43"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-11-01",
+          "description": "Storefront authority and monetary precision",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-11-02",
+          "description": "Merchant/tax responsibility policy",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-11-03",
+          "description": "Localized offers/disclosures and cancellation",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-11-04",
+          "description": "Settlement, refunds and FX reconciliation",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-11-05",
+          "description": "Regional unit economics and fraud tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "12",
+      "name": "Cross-border user mobility",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "REG-09",
+        "GOP-02",
+        "GOP-06",
+        "GHP-07",
+        "45"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-12-01",
+          "description": "Separate residence/current location/storefront/home",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-12-02",
+          "description": "Timezone fold/gap/date-line semantics",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-12-03",
+          "description": "PHIM context preservation and abstention",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-12-04",
+          "description": "Travel clinical and emergency eligibility",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-12-05",
+          "description": "No automatic repricing, transfer or medication adjustment",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "13",
+      "name": "Healthcare interoperability",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "GHP-01..03",
+        "46"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-13-01",
+          "description": "Version-pinned FHIR/IPS and adapter boundary",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-13-02",
+          "description": "Patient identity and consent checks",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-13-03",
+          "description": "Original units/codes/assay provenance",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-13-04",
+          "description": "Bilingual summary and profile validation",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-13-05",
+          "description": "Partner access and correction/export controls",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "14",
+      "name": "Global accessibility and inclusion",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "I18N-05",
+        "GHP-04..06",
+        "GHP-08",
+        "47"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-14-01",
+          "description": "Native screen reader and large text coverage",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-14-02",
+          "description": "RTL, contrast and chart alternatives",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-14-03",
+          "description": "Low literacy and voice fallback",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-14-04",
+          "description": "Offline freshness and low-bandwidth path",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-14-05",
+          "description": "Critical task and adult eligibility tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "15",
+      "name": "International operational readiness",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "GOP-05",
+        "GOP-08..10",
+        "GHP-10",
+        "44",
+        "48",
+        "49"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-15-01",
+          "description": "Named regional owners and support coverage",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-15-02",
+          "description": "Market/locale independent release runbook",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-15-03",
+          "description": "Incident clocks and complaint escalation",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-15-04",
+          "description": "Load/restore/withdrawal drills",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-15-05",
+          "description": "Scoped signed admission evidence",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "16",
+      "name": "Cybersecurity and threat modeling",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "PR-11",
+        "ARC-17",
+        "FSE-12",
+        "16",
+        "34",
+        "44"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-16-01",
+          "description": "Trust-boundary threat model including mobile/AI",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-16-02",
+          "description": "Least privilege and resource authorization",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-16-03",
+          "description": "Replay, abuse and prompt-injection controls",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-16-04",
+          "description": "Independent penetration and supply-chain plan",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-16-05",
+          "description": "Incident, key rotation and remediation acceptance",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "17",
+      "name": "Data privacy and sovereignty",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "PR-10",
+        "AI-12",
+        "GOP-02..04",
+        "16",
+        "44"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-17-01",
+          "description": "Purpose-based consent and data inventory",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-17-02",
+          "description": "Data-home/transfer and processor control",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-17-03",
+          "description": "Deletion/revocation including derivatives/backups",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-17-04",
+          "description": "Minimized telemetry and separate commercial identity",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-17-05",
+          "description": "Cross-tenant and unauthorized egress tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "18",
+      "name": "AI governance and responsible AI",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "AI-09..12",
+        "ARC-08",
+        "REG-06",
+        "17",
+        "40",
+        "42"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-18-01",
+          "description": "Intended use and model approval registry",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-18-02",
+          "description": "Independent safety and explainability",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-18-03",
+          "description": "Representative cohorts and fairness review",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-18-04",
+          "description": "Drift, withdrawal and human oversight",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-18-05",
+          "description": "No unauthorized learning or tier-based diagnostic accuracy",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "19",
+      "name": "AI model accuracy and evaluation",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "PR-15",
+        "AI-03..05",
+        "REG-06",
+        "09",
+        "17",
+        "42"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-19-01",
+          "description": "Locked F01/F02 comparator and leakage control",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-19-02",
+          "description": "Preregistered outcomes and sample size",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-19-03",
+          "description": "Calibration, intervals and abstention",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-19-04",
+          "description": "Subgroup/device/language evaluations",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-19-05",
+          "description": "Independent prospective approval and no fabricated scores",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "20",
+      "name": "Performance and scalability design",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "ARC-04..05",
+        "ARC-18",
+        "GOP-10",
+        "33",
+        "44"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-20-01",
+          "description": "Per-workload capacity assumptions and peaks",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-20-02",
+          "description": "Partitioned time series and waveform sizing",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-20-03",
+          "description": "Backpressure and bounded backfill",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-20-04",
+          "description": "Latency/error and cost thresholds",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-20-05",
+          "description": "Load and noisy-neighbor test plan",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "21",
+      "name": "Disaster recovery and business continuity",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "ARC-11..14",
+        "GOP-07",
+        "34",
+        "44"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-21-01",
+          "description": "Workload-specific recovery objectives",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-21-02",
+          "description": "Approved-region backup and restore",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-21-03",
+          "description": "Clinical coverage loss and safe fallback",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-21-04",
+          "description": "Ledger integrity and failover tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-21-05",
+          "description": "Named incident command and recovery drills",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "22",
+      "name": "API and database design",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "ARC-19",
+        "PR-04",
+        "DCR-06",
+        "12",
+        "13",
+        "37",
+        "53"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-22-01",
+          "description": "Single endpoint inventory with contracts",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-22-02",
+          "description": "Typed global schemas and revision fields",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-22-03",
+          "description": "Tenant keys and transactional boundaries",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-22-04",
+          "description": "Backward compatibility, migration and rollback plans",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-22-05",
+          "description": "Semantic validation and executable migration evidence plan",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "23",
+      "name": "Automated testing architecture",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "ARC-14",
+        "ARC-18",
+        "DCR-13",
+        "18",
+        "26",
+        "49",
+        "50"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-23-01",
+          "description": "170 requirement/test mappings",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-23-02",
+          "description": "Fixtures and risk-based matrix",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-23-03",
+          "description": "Negative and failure-path suites",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-23-04",
+          "description": "Actual evidence log schema and gate dependency check",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-23-05",
+          "description": "CI test ownership and independent review",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "24",
+      "name": "DevSecOps and release management",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "DCR-07..08",
+        "ARC-17",
+        "GOP-05",
+        "24",
+        "32",
+        "51"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-24-01",
+          "description": "Authoritative tree and dependency impact",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-24-02",
+          "description": "Signed build/SBOM and policy artifacts",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-24-03",
+          "description": "Device, locale and market canary",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-24-04",
+          "description": "Scoped rollback and revoke checks",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-24-05",
+          "description": "No self-approved gate or mobile executable bypass",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "25",
+      "name": "AI FinOps and commercial sustainability",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "ARC-09",
+        "MTS-11",
+        "GCO-09",
+        "33",
+        "43"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-25-01",
+          "description": "Token/compute cost by feature and locale",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-25-02",
+          "description": "Quota reservations and optional workload limits",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-25-03",
+          "description": "Provider fallback constrained by approval",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-25-04",
+          "description": "Regional revenue and fully loaded contribution model",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-25-05",
+          "description": "Budget alerts without limiting safety",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "26",
+      "name": "Medical device quality management",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "GHP-09..10",
+        "CL-workstreams",
+        "48"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-26-01",
+          "description": "Controlled intended use and design history",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-26-02",
+          "description": "Hazard/risk controls and residual signoff",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-26-03",
+          "description": "Supplier and change control",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-26-04",
+          "description": "Complaint/adverse-event/CAPA workflow",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-26-05",
+          "description": "Post-market evidence and withdrawal review",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "27",
+      "name": "Mobile security and offline capabilities",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "PR-13",
+        "FSE-14",
+        "GHP-05",
+        "14",
+        "16",
+        "47"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-27-01",
+          "description": "Secure storage and session/recovery",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-27-02",
+          "description": "Revocation-aware cache and stale states",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-27-03",
+          "description": "No offline unsupported clinical result",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-27-04",
+          "description": "Resumable sync and no PHI push",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-27-05",
+          "description": "Device/OS regression and offline safety tests",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "28",
+      "name": "Observability and incident management",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "ARC-15",
+        "GOP-08..09",
+        "34",
+        "44",
+        "48"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-28-01",
+          "description": "Redacted metrics and trace IDs",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-28-02",
+          "description": "Per-cell SLO/error and coverage signals",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-28-03",
+          "description": "Clinical alert and acknowledgement monitoring",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-28-04",
+          "description": "Local reporting deadlines and on-call ownership",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-28-05",
+          "description": "Incident drills, postmortem and CAPA evidence",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "29",
+      "name": "Code maintainability and extensibility",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "ARC-01..02",
+        "DCR-01",
+        "MTS-01",
+        "32",
+        "38"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-29-01",
+          "description": "Single authoritative repository extension",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-29-02",
+          "description": "Typed domain ports and dependency lint",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-29-03",
+          "description": "No country/device forks or hardcoded plan names",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-29-04",
+          "description": "Versioned adapters and compatibility lifecycle",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-29-05",
+          "description": "Ownership, review and contract test discipline",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    },
+    {
+      "dimension_id": "30",
+      "name": "Vendor independence and portability",
+      "target_score": 98,
+      "current_status": "NOT_ASSESSED",
+      "controlling_references": [
+        "AI-11",
+        "DCR-01",
+        "ARC-16",
+        "10",
+        "22",
+        "32",
+        "44"
+      ],
+      "criteria": [
+        {
+          "criterion_id": "MAT-30-01",
+          "description": "Provider-neutral canonical and AI contracts",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-30-02",
+          "description": "Portable artifact and feature lineage",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-30-03",
+          "description": "Approved alternate provider evaluation",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-30-04",
+          "description": "Export and restore with processor boundaries",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        },
+        {
+          "criterion_id": "MAT-30-05",
+          "description": "Vendor exit/credential revocation and fallback drill",
+          "weight": 20,
+          "score": null,
+          "status": "NOT_ASSESSED"
+        }
+      ]
+    }
+  ]
+}

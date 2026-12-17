@@ -1,0 +1,15 @@
+{
+  "bcp47_tag": "en-XA",
+  "script": "Latn",
+  "direction": "ltr",
+  "pack_version": "0.1.0-synthetic",
+  "status": "SYNTHETIC_DRAFT",
+  "content_sha256": "04cfa61960e19b3c0dee4d5c15b877e400ca69889f6e7506127d3c6ba2c8d604",
+  "messages": {
+    "app.title": "[Ħḗȧŀŧħ Īƞŧḗŀŀīɠḗƞƈḗ]",
+    "status.synthetic_notice": "[Şẏƞŧħḗŧīƈ ḿǿḓḗ ǿƞŀẏ — ƞǿŧ ƒǿř ƈŀīƞīƈȧŀ ŭşḗ.]",
+    "insight.rhr_deviation": "[Ŷǿŭř řḗşŧīƞɠ ħḗȧřŧ řȧŧḗ īş {value} ƀƥḿ ƈǿḿƥȧřḗḓ ŧǿ ẏǿŭř {days}-ḓȧẏ ƥḗřşǿƞȧŀ řȧƞɠḗ ȧřǿŭƞḓ {baseline} ƀƥḿ.]",
+    "safety.urgent_guidance": "[Īƒ ẏǿŭ ȧřḗ ḗẋƥḗřīḗƞƈīƞɠ ŭřɠḗƞŧ şẏḿƥŧǿḿş, ƈǿƞŧȧƈŧ ŀǿƈȧŀ ḗḿḗřɠḗƞƈẏ şḗřṽīƈḗş ({emergency_contact}) īḿḿḗḓīȧŧḗŀẏ.]",
+    "legal.consent_required": "[Ḗẋƥŀīƈīŧ ƈǿƞşḗƞŧ īş řḗɋŭīřḗḓ ƒǿř {purpose} ƀḗƒǿřḗ ȧƞẏ ħḗȧŀŧħ ḓȧŧȧ ƈȧƞ ƀḗ ƥřǿƈḗşşḗḓ.]"
+  }
+}

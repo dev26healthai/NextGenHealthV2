@@ -1,0 +1,18 @@
+{
+  "market_code": "GB",
+  "status": "DRAFT",
+  "synthetic_only": true,
+  "clinical_enabled": false,
+  "commercial_enabled": false,
+  "default_data_home_cell": "cell-eu-synthetic",
+  "supported_locales": ["en-IN"],
+  "currency": "GBP",
+  "minor_unit_exponent": 2,
+  "adult_minimum_age": 18,
+  "emergency_resource": {
+    "service_type": "general_emergency",
+    "contact_number": "TEST-ONLY-UNVERIFIED-EMERGENCY",
+    "verified": false
+  },
+  "required_gates": ["G2", "G-I18N", "G-REG", "G-GCO", "G-GOP", "G-GHP", "G5"]
+}

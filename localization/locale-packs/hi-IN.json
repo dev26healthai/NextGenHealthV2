@@ -1,0 +1,15 @@
+{
+  "bcp47_tag": "hi-IN",
+  "script": "Deva",
+  "direction": "ltr",
+  "pack_version": "0.1.0-synthetic",
+  "status": "SYNTHETIC_DRAFT",
+  "content_sha256": "0f64a2404e2fa3de70ff881fe1c78e90b7289eee1b404e87980f4a07bb7498bc",
+  "messages": {
+    "app.title": "हेल्थ इंटेलिजेंस",
+    "status.synthetic_notice": "केवल सिंथेटिक परीक्षण — नैदानिक उपयोग के लिए नहीं।",
+    "insight.rhr_deviation": "आपकी विश्राम हृदय गति {value} bpm है, जो आपकी {days}-दिन की व्यक्तिगत सीमा ({baseline} bpm के आसपास) की तुलना में है।",
+    "safety.urgent_guidance": "यदि आप गंभीर लक्षण अनुभव कर रहे हैं, तो तुरंत स्थानीय आपातकालीन सेवाओं ({emergency_contact}) से संपर्क करें।",
+    "legal.consent_required": "किसी भी स्वास्थ्य डेटा को संसाधित करने से पहले {purpose} के लिए स्पष्ट सहमति आवश्यक है।"
+  }
+}

@@ -1,0 +1,29 @@
+# Authoritative CODEOWNERS mapped to Blueprint v1.6 Seven-Plane Architecture (Ch. 32 + 38)
+*                                   @cto-architecture
+/AGENTS.md                          @cto-architecture @clinical-safety-lead @privacy-security-lead
+/CLAUDE.md                          @cto-architecture
+/contracts/                         @cto-architecture @release-platform-lead @security-lead
+/checks/                            @cto-architecture @release-platform-lead
+
+/apps/                              @mobile-web-lead
+/platform/                          @platform-security-lead
+/platform/consent/                  @privacy-security-lead @platform-security-lead
+/platform/policy-engine/            @platform-security-lead @clinical-safety-lead
+/commercial/                        @product-billing-lead
+/device-platform/                   @integration-sre-lead
+/connectors/                        @integration-sre-lead
+/health-data/                       @data-engineering-lead
+/intelligence/                      @ml-lead
+/ai-platform/                       @ml-lead @ai-finops-lead
+/clinical/                          @clinical-safety-lead @ml-lead
+/clinical/independent-safety/       @clinical-safety-lead @security-lead
+/release-platform/                  @release-platform-lead @sre-lead
+/release-platform/clinical-approvals/ @clinical-safety-lead @regulatory-lead
+/globalization/                     @globalization-lead @legal-counsel
+/localization/                      @localization-lead @clinical-safety-lead
+/markets/                           @regulatory-lead @legal-counsel
+/interoperability/                  @interoperability-lead @clinical-safety-lead
+/quality-management/                @qms-regulatory-lead @clinical-safety-lead
+/packages/                          @cto-architecture @platform-security-lead
+/infrastructure/                    @sre-lead @security-lead
+/tests/                             @qa-lead @security-lead

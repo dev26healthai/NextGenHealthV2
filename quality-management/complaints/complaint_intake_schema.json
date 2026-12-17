@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Regional Complaint & Adverse Event Intake Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "market_code",
+    "locale_tag",
+    "severity",
+    "reported_at",
+    "reporter_role",
+    "summary",
+    "affected_component",
+    "immediate_safety_action_taken"
+  ],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "market_code": {"type": "string", "minLength": 2, "maxLength": 2},
+    "locale_tag": {"type": "string", "minLength": 2},
+    "severity": {"type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"]},
+    "reported_at": {"type": "string", "format": "date-time"},
+    "reporter_role": {"type": "string", "enum": ["user", "clinician", "support", "internal"]},
+    "summary": {"type": "string", "minLength": 1},
+    "affected_component": {"type": "string", "minLength": 1},
+    "immediate_safety_action_taken": {"type": "boolean"}
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "schema_version": "1.6.0",
+  "controlling_authority": "Chapter 51 & contracts/gates.json",
+  "all_gates_not_passed": true,
+  "gates": [
+    {
+      "gate_id": "G0",
+      "name": "Synthetic sandbox & architecture foundation",
+      "prerequisites": [],
+      "required_signers": ["engineering-lead"],
+      "status": "NOT_PASSED",
+      "scope": "synthetic-only",
+      "approval": null
+    },
+    {
+      "gate_id": "G1",
+      "name": "Authorized real-device data test",
+      "prerequisites": ["G0"],
+      "required_signers": ["data-lead", "privacy-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G2",
+      "name": "Safety, security & legal intended-use readiness",
+      "prerequisites": ["G0"],
+      "required_signers": ["security-lead", "clinical-safety-lead", "legal-counsel"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G3",
+      "name": "Closed descriptive feasibility pilot",
+      "prerequisites": ["G1", "G2"],
+      "required_signers": ["founder", "clinical-safety-lead", "privacy-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G4",
+      "name": "Validated F01/F02 forecast gate",
+      "prerequisites": ["G3"],
+      "required_signers": ["ml-lead", "independent-statistician", "clinical-safety-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-AI",
+      "name": "AI-native end-to-end acceptance",
+      "prerequisites": ["G4", "G2"],
+      "required_signers": ["founder", "ml-lead", "independent-clinical-reviewer", "security-lead", "privacy-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-DCR",
+      "name": "Device-aware platform & cohort compatibility gate",
+      "prerequisites": ["G1", "G2"],
+      "required_signers": ["qa-lead", "sre-lead", "security-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-FSE",
+      "name": "Server feature policy & subscription entitlements",
+      "prerequisites": ["G2"],
+      "required_signers": ["security-lead", "product-lead", "sre-lead", "clinical-safety-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-MTS",
+      "name": "Multi-tier commercial & ledger integrity",
+      "prerequisites": ["G-FSE"],
+      "required_signers": ["product-billing-lead", "finance-lead", "security-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-ARC",
+      "name": "Seven-plane architecture, DR & resilience",
+      "prerequisites": ["G0", "G2", "G-DCR"],
+      "required_signers": ["cto-architecture", "sre-lead", "security-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-I18N",
+      "name": "Internationalization & linguistic/accessibility gate",
+      "prerequisites": ["G0", "G2"],
+      "required_signers": ["localization-lead", "clinical-safety-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-REG",
+      "name": "Market legal, clinical intended-use & emergency registry",
+      "prerequisites": ["G2", "G-I18N"],
+      "required_signers": ["legal-counsel", "regulatory-lead", "clinical-safety-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-GCO",
+      "name": "Global commercial, currency, tax & settlement",
+      "prerequisites": ["G-MTS", "G-REG"],
+      "required_signers": ["finance-lead", "legal-counsel", "security-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-GOP",
+      "name": "Global regional cell, residency, load & DR operations",
+      "prerequisites": ["G-ARC", "G-REG"],
+      "required_signers": ["sre-lead", "privacy-lead", "security-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-GHP",
+      "name": "Global healthcare interoperability, QMS, identity & accessibility",
+      "prerequisites": ["G-I18N", "G-REG", "G-GOP"],
+      "required_signers": ["qms-regulatory-lead", "clinical-safety-lead", "accessibility-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G5",
+      "name": "Scoped public predictive launch (approved market & cohort)",
+      "prerequisites": [
+        "G0", "G1", "G2", "G3", "G4", "G-AI", "G-DCR", "G-FSE",
+        "G-MTS", "G-ARC", "G-I18N", "G-REG", "G-GCO", "G-GOP", "G-GHP"
+      ],
+      "required_signers": ["founder", "cto-architecture", "clinical-safety-lead", "security-lead", "privacy-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-CL-ECG",
+      "name": "Clinical module: Diagnostic ECG interpretation",
+      "prerequisites": ["G2", "G-DCR", "G-ARC", "G-I18N", "G-REG", "G-GOP", "G-GHP"],
+      "required_signers": ["clinical-safety-lead", "regulatory-lead", "security-lead", "qms-regulatory-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-CL-E",
+      "name": "Clinical module: Emergency surveillance & escalation",
+      "prerequisites": ["G2", "G-DCR", "G-ARC", "G-I18N", "G-REG", "G-GOP", "G-GHP"],
+      "required_signers": ["clinical-safety-lead", "regulatory-lead", "security-lead", "qms-regulatory-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-CL-M",
+      "name": "Clinical module: Medication management",
+      "prerequisites": ["G2", "G-DCR", "G-ARC", "G-I18N", "G-REG", "G-GOP", "G-GHP"],
+      "required_signers": ["clinical-safety-lead", "regulatory-lead", "security-lead", "qms-regulatory-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "G-CL-D",
+      "name": "Clinical module: Disease prediction & risk intelligence",
+      "prerequisites": ["G2", "G-DCR", "G-ARC", "G-I18N", "G-REG", "G-GOP", "G-GHP"],
+      "required_signers": ["clinical-safety-lead", "regulatory-lead", "security-lead", "qms-regulatory-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    },
+    {
+      "gate_id": "FULL-SCOPE",
+      "name": "Full wellness + all four independently approved clinical workstreams",
+      "prerequisites": ["G5", "G-CL-ECG", "G-CL-E", "G-CL-M", "G-CL-D"],
+      "required_signers": ["founder", "clinical-safety-lead", "regulatory-lead", "security-lead"],
+      "status": "NOT_PASSED",
+      "scope": null,
+      "approval": null
+    }
+  ]
+}

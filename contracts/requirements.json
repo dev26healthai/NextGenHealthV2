@@ -1,0 +1,3106 @@
+{
+  "schema_version": "1.6.0",
+  "total_requirements": 170,
+  "all_evidence_pending": true,
+  "requirements": [
+    {
+      "id": "PR-01",
+      "priority": "P0",
+      "title": "Adult onboarding; reject under-18, explicit purpose consent before ingestion",
+      "component": "platform/consent",
+      "design_chapters": [
+        "12",
+        "16"
+      ],
+      "test_id": "T01",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:subject,consent_event"
+    },
+    {
+      "id": "PR-02",
+      "priority": "P0",
+      "title": "Connect HealthKit and Health Connect with granular read permissions",
+      "component": "connectors/sdk",
+      "design_chapters": [
+        "06",
+        "12"
+      ],
+      "test_id": "T02",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "packages/connector-contracts:Connector"
+    },
+    {
+      "id": "PR-03",
+      "priority": "P0",
+      "title": "Backfill and incremental sync; checkpoint only after durable write",
+      "component": "health-data/ingestion",
+      "design_chapters": [
+        "06",
+        "12",
+        "13"
+      ],
+      "test_id": "T03",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "packages/connector-contracts:PinnedSyncRequest"
+    },
+    {
+      "id": "PR-04",
+      "priority": "P0",
+      "title": "Normalize units and preserve source, method, timestamp, revision",
+      "component": "health-data/normalization",
+      "design_chapters": [
+        "05",
+        "13"
+      ],
+      "test_id": "T04",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "packages/health-contracts:CanonicalObservation"
+    },
+    {
+      "id": "PR-05",
+      "priority": "P0",
+      "title": "Baseline per user/metric/method/source/context; immature or stale abstains",
+      "component": "intelligence/biological-baseline",
+      "design_chapters": [
+        "08"
+      ],
+      "test_id": "T05",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:baseline"
+    },
+    {
+      "id": "PR-06",
+      "priority": "P0",
+      "title": "Show deviation with observed value, baseline interval, coverage, evidence IDs",
+      "component": "intelligence/evidence-engine",
+      "design_chapters": [
+        "08",
+        "15"
+      ],
+      "test_id": "T06",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_2"
+    },
+    {
+      "id": "PR-07",
+      "priority": "P0",
+      "title": "Daily briefing combines only eligible signals; numeric claims match evidence",
+      "component": "intelligence/evidence-engine",
+      "design_chapters": [
+        "10",
+        "14"
+      ],
+      "test_id": "T07",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_3"
+    },
+    {
+      "id": "PR-08",
+      "priority": "P0",
+      "title": "Recommendation from approved catalog only with opt-out and limitations",
+      "component": "intelligence/recommendation-engine",
+      "design_chapters": [
+        "15"
+      ],
+      "test_id": "T08",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_3"
+    },
+    {
+      "id": "PR-09",
+      "priority": "P0",
+      "title": "Safety policy intercepts red-flag symptom inputs; bypasses LLM",
+      "component": "clinical/independent-safety",
+      "design_chapters": [
+        "15"
+      ],
+      "test_id": "T09",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "PR-10",
+      "priority": "P0",
+      "title": "User can revoke each source/purpose, halt jobs, export and delete data",
+      "component": "platform/consent",
+      "design_chapters": [
+        "16"
+      ],
+      "test_id": "T10",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "PR-11",
+      "priority": "P0",
+      "title": "Tenant isolation, encryption, redacted telemetry, negative authorization tests",
+      "component": "platform/security",
+      "design_chapters": [
+        "11",
+        "16"
+      ],
+      "test_id": "T11",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:RLS"
+    },
+    {
+      "id": "PR-12",
+      "priority": "P0",
+      "title": "Insight history shows corrected/retracted status and version",
+      "component": "health-data/provenance",
+      "design_chapters": [
+        "12",
+        "13"
+      ],
+      "test_id": "T12",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_2"
+    },
+    {
+      "id": "PR-13",
+      "priority": "P0",
+      "title": "Accessible interface, loading/offline/stale/empty/error states",
+      "component": "apps/mobile",
+      "design_chapters": [
+        "14"
+      ],
+      "test_id": "T13",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "PR-14",
+      "priority": "P0",
+      "title": "Operational safety: kill switch, audit, model rollback, incident playbook",
+      "component": "release-platform/rollback",
+      "design_chapters": [
+        "15",
+        "16",
+        "17"
+      ],
+      "test_id": "T14",
+      "gates": [
+        "G2",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "PR-15",
+      "priority": "P0-AI",
+      "title": "At least one F01/F02 calibrated forecast with comparator after G4",
+      "component": "intelligence/forecasting",
+      "design_chapters": [
+        "09",
+        "17"
+      ],
+      "test_id": "T15",
+      "gates": [
+        "G4",
+        "G-AI",
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "docs/EVIDENCE_REGISTER.md:F01/F02"
+    },
+    {
+      "id": "PR-16",
+      "priority": "P0-AI",
+      "title": "Companion retrieves authorized evidence, refuses unsupported questions",
+      "component": "ai-platform/llm-orchestration",
+      "design_chapters": [
+        "10"
+      ],
+      "test_id": "T16",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "PR-17",
+      "priority": "P0",
+      "title": "Voluntary feedback and outcome follow-up without causal claims",
+      "component": "intelligence/continuous-learning",
+      "design_chapters": [
+        "14",
+        "17"
+      ],
+      "test_id": "T17",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "PR-18",
+      "priority": "P1",
+      "title": "Direct Google Health/Oura/WHOOP connectors after partner verification",
+      "component": "connectors/sdk",
+      "design_chapters": [
+        "06"
+      ],
+      "test_id": "T18",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "PR-19",
+      "priority": "P2",
+      "title": "Clinician-ready export, FHIR mapping, user review and explicit share",
+      "component": "interoperability/fhir-gateway",
+      "design_chapters": [
+        "05",
+        "13"
+      ],
+      "test_id": "T19",
+      "gates": [
+        "G-GHP"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:interoperability_consent"
+    },
+    {
+      "id": "PR-20",
+      "priority": "P2",
+      "title": "Association explorer and scenario research (observational only)",
+      "component": "intelligence/relationship-discovery",
+      "design_chapters": [
+        "09"
+      ],
+      "test_id": "T20",
+      "gates": [
+        "G-AI"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_6"
+    },
+    {
+      "id": "PR-21",
+      "priority": "P3",
+      "title": "Biological simulation and foundation-model research flags",
+      "component": "ai-platform/training",
+      "design_chapters": [
+        "04",
+        "09",
+        "10"
+      ],
+      "test_id": "T21",
+      "gates": [
+        "G-AI"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_FUTURE"
+    },
+    {
+      "id": "AI-01",
+      "priority": "P0-AI",
+      "title": "Versioned PHIM computational state",
+      "component": "intelligence/phim",
+      "design_chapters": [
+        "07",
+        "12",
+        "13"
+      ],
+      "test_id": "TA01",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:phim_state"
+    },
+    {
+      "id": "AI-02",
+      "priority": "P0-AI",
+      "title": "Adaptive biological baseline",
+      "component": "intelligence/biological-baseline",
+      "design_chapters": [
+        "08"
+      ],
+      "test_id": "TA02",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:baseline"
+    },
+    {
+      "id": "AI-03",
+      "priority": "P0-AI",
+      "title": "Learned multivariate intelligence",
+      "component": "intelligence/multivariate-analysis",
+      "design_chapters": [
+        "07",
+        "09"
+      ],
+      "test_id": "TA03",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_3"
+    },
+    {
+      "id": "AI-04",
+      "priority": "P0-AI",
+      "title": "Forward calibrated forecast",
+      "component": "intelligence/forecasting",
+      "design_chapters": [
+        "09",
+        "17"
+      ],
+      "test_id": "TA04",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_3"
+    },
+    {
+      "id": "AI-05",
+      "priority": "P0-AI",
+      "title": "Evidence-grounded explanation",
+      "component": "intelligence/evidence-engine",
+      "design_chapters": [
+        "10",
+        "12",
+        "14"
+      ],
+      "test_id": "TA05",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "AI-06",
+      "priority": "P0-AI",
+      "title": "Personalized action selection",
+      "component": "intelligence/recommendation-engine",
+      "design_chapters": [
+        "07",
+        "15"
+      ],
+      "test_id": "TA06",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "AI-07",
+      "priority": "P0-AI",
+      "title": "Grounded companion with bounded read-only tools",
+      "component": "ai-platform/llm-orchestration",
+      "design_chapters": [
+        "10",
+        "12",
+        "14"
+      ],
+      "test_id": "TA07",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "AI-08",
+      "priority": "P0-AI",
+      "title": "Continuous bounded personalization",
+      "component": "intelligence/continuous-learning",
+      "design_chapters": [
+        "07",
+        "13"
+      ],
+      "test_id": "TA08",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "AI-09",
+      "priority": "P0-AI",
+      "title": "Signed reproducible model lifecycle",
+      "component": "ai-platform/model-registry",
+      "design_chapters": [
+        "07",
+        "17"
+      ],
+      "test_id": "TA09",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:model_registry"
+    },
+    {
+      "id": "AI-10",
+      "priority": "P0-AI",
+      "title": "AI-led Today, Outlook, Ask AI experience",
+      "component": "apps/mobile",
+      "design_chapters": [
+        "14"
+      ],
+      "test_id": "TA10",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "AI-11",
+      "priority": "P0-AI",
+      "title": "Proprietary core and LLM provider portability",
+      "component": "ai-platform/model-gateway",
+      "design_chapters": [
+        "10",
+        "11"
+      ],
+      "test_id": "TA11",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "AI-12",
+      "priority": "P0-AI",
+      "title": "Independent AI safety and privacy enforcement",
+      "component": "clinical/independent-safety",
+      "design_chapters": [
+        "15",
+        "16"
+      ],
+      "test_id": "TA12",
+      "gates": [
+        "G-AI",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "CL-ECG01",
+      "priority": "P0-CLIN",
+      "title": "Ingest ECG waveform with lead/rate/calibration/consent provenance",
+      "component": "clinical/ecg",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-ECG01",
+      "gates": [
+        "G-CL-ECG",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-ECG02",
+      "priority": "P0-CLIN",
+      "title": "ECG quality & artifact rejection (inconclusive explicit)",
+      "component": "clinical/ecg",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-ECG02",
+      "gates": [
+        "G-CL-ECG",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-ECG03",
+      "priority": "P0-CLIN",
+      "title": "Adjudicated rhythm classifier (AF vs non-AF/inconclusive)",
+      "component": "clinical/ecg",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-ECG03",
+      "gates": [
+        "G-CL-ECG",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-ECG04",
+      "priority": "P0-CLIN",
+      "title": "Signed evidence-linked ECG result + urgent red-flag bypass",
+      "component": "clinical/ecg",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-ECG04",
+      "gates": [
+        "G-CL-ECG",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-E01",
+      "priority": "P0-CLIN",
+      "title": "Live emergency monitoring only for contracted uptime/latency sources",
+      "component": "clinical/emergency-surveillance",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-E01",
+      "gates": [
+        "G-CL-E",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-E02",
+      "priority": "P0-CLIN",
+      "title": "Event-specific model and clinician-approved safety policy",
+      "component": "clinical/emergency-surveillance",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-E02",
+      "gates": [
+        "G-CL-E",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-E03",
+      "priority": "P0-CLIN",
+      "title": "Consent-based recipient routing, idempotent alerts & acknowledgment",
+      "component": "clinical/emergency-surveillance",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-E03",
+      "gates": [
+        "G-CL-E",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-E04",
+      "priority": "P0-CLIN",
+      "title": "End-to-end emergency latency, kill switch & failure drills",
+      "component": "clinical/emergency-surveillance",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-E04",
+      "gates": [
+        "G-CL-E",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-M01",
+      "priority": "P0-CLIN",
+      "title": "Verified medication record with source confirmation",
+      "component": "clinical/medication",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-M01",
+      "gates": [
+        "G-CL-M",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-M02",
+      "priority": "P0-CLIN",
+      "title": "Deterministic timezone/DST medication reminders & adherence log",
+      "component": "clinical/medication",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-M02",
+      "gates": [
+        "G-CL-M",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-M03",
+      "priority": "P0-CLIN",
+      "title": "Licensed drug knowledge deterministic interaction/duplication review",
+      "component": "clinical/medication",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-M03",
+      "gates": [
+        "G-CL-M",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-M04",
+      "priority": "P0-CLIN",
+      "title": "Medication-linked observational insights without autonomous changes",
+      "component": "clinical/medication",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-M04",
+      "gates": [
+        "G-CL-M",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-D01",
+      "priority": "P0-CLIN",
+      "title": "Condition registry with endpoint, horizon, exclusions & signed protocol",
+      "component": "clinical/disease-prediction",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-D01",
+      "gates": [
+        "G-CL-D",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-D02",
+      "priority": "P0-CLIN",
+      "title": "Target-specific adjudicated outcome model calibration & evaluation",
+      "component": "clinical/disease-prediction",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-D02",
+      "gates": [
+        "G-CL-D",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-D03",
+      "priority": "P0-CLIN",
+      "title": "Approved cohort risk estimate with uncertainty & abstention",
+      "component": "clinical/disease-prediction",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-D03",
+      "gates": [
+        "G-CL-D",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "CL-D04",
+      "priority": "P0-CLIN",
+      "title": "Clinical benefit/harm, drift monitoring & auto-disable on expiry",
+      "component": "clinical/disease-prediction",
+      "design_chapters": [
+        "20"
+      ],
+      "test_id": "TC-D04",
+      "gates": [
+        "G-CL-D",
+        "G-DCR"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+    },
+    {
+      "id": "DCR-01",
+      "priority": "P0-DCR",
+      "title": "Connector contract",
+      "component": "packages/connector-contracts",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR01",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "packages/connector-contracts:Connector"
+    },
+    {
+      "id": "DCR-02",
+      "priority": "P0-DCR",
+      "title": "Hardware identity",
+      "component": "device-platform/registry",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR02",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "packages/connector-contracts:DeviceContext"
+    },
+    {
+      "id": "DCR-03",
+      "priority": "P0-DCR",
+      "title": "Compatibility registry",
+      "component": "device-platform/compatibility",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR03",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:compatibility_profile"
+    },
+    {
+      "id": "DCR-04",
+      "priority": "P0-DCR",
+      "title": "Independent connector versioning",
+      "component": "connectors/sdk",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR04",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_1"
+    },
+    {
+      "id": "DCR-05",
+      "priority": "P0-DCR",
+      "title": "Device-aware routing",
+      "component": "device-platform/connector-routing",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR05",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_1"
+    },
+    {
+      "id": "DCR-06",
+      "priority": "P0-DCR",
+      "title": "Backward compatibility contracts",
+      "component": "packages/api-contracts",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR06",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/openapi.json"
+    },
+    {
+      "id": "DCR-07",
+      "priority": "P0-DCR",
+      "title": "Parallel release orchestration",
+      "component": "release-platform/deployment-manifests",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR07",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:release_artifact"
+    },
+    {
+      "id": "DCR-08",
+      "priority": "P0-DCR",
+      "title": "Independent CI/CD",
+      "component": "release-platform/deployment-manifests",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR08",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": ".github/workflows/ci.yml"
+    },
+    {
+      "id": "DCR-09",
+      "priority": "P0-DCR",
+      "title": "Device feature flags",
+      "component": "release-platform/feature-policy",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR09",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "DCR-10",
+      "priority": "P0-DCR",
+      "title": "Dynamic mobile UI capability renderer",
+      "component": "apps/mobile",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR10",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "DCR-11",
+      "priority": "P0-DCR",
+      "title": "Device-aware AI routing",
+      "component": "ai-platform/model-router",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR11",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_3"
+    },
+    {
+      "id": "DCR-12",
+      "priority": "P0-DCR",
+      "title": "Firmware and baseline epochs",
+      "component": "device-platform/source-epochs",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR12",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_2"
+    },
+    {
+      "id": "DCR-13",
+      "priority": "P0-DCR",
+      "title": "Hardware/OS regression matrix",
+      "component": "tests/device-matrix",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR13",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "DCR-14",
+      "priority": "P0-DCR",
+      "title": "Cohort canary rollout controller",
+      "component": "release-platform/cohort-routing",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR14",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:cohort_pointer"
+    },
+    {
+      "id": "DCR-15",
+      "priority": "P0-DCR",
+      "title": "Atomic rollback and kill controller",
+      "component": "release-platform/rollback",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR15",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "DCR-16",
+      "priority": "P0-DCR",
+      "title": "Inference lineage and provenance",
+      "component": "health-data/provenance",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR16",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:observation"
+    },
+    {
+      "id": "DCR-17",
+      "priority": "P0-DCR",
+      "title": "Device clinical approval",
+      "component": "release-platform/clinical-approvals",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR17",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "DCR-18",
+      "priority": "P0-DCR",
+      "title": "Per-cohort observability and isolation",
+      "component": "infrastructure/monitoring",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR18",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "DCR-19",
+      "priority": "P0-DCR",
+      "title": "Unsupported hardware eligibility restriction",
+      "component": "device-platform/compatibility",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR19",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "packages/connector-contracts:ObservedVersion"
+    },
+    {
+      "id": "DCR-20",
+      "priority": "P0-DCR",
+      "title": "Device support lifecycle",
+      "component": "device-platform/registry",
+      "design_chapters": [
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27",
+        "28",
+        "29"
+      ],
+      "test_id": "TDCR20",
+      "gates": [
+        "G-DCR",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "FSE-01",
+      "priority": "P0-FSE",
+      "title": "Server feature catalog",
+      "component": "release-platform/feature-policy",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE01",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:product_feature"
+    },
+    {
+      "id": "FSE-02",
+      "priority": "P0-FSE",
+      "title": "Administrative control plane",
+      "component": "apps/admin-portal",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE02",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "FSE-03",
+      "priority": "P0-FSE",
+      "title": "Independent safety precedence",
+      "component": "platform/policy-engine",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE03",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "FSE-04",
+      "priority": "P0-FSE",
+      "title": "Plan and entitlement catalog",
+      "component": "commercial/plan-management",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE04",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:plan_version"
+    },
+    {
+      "id": "FSE-05",
+      "priority": "P0-FSE",
+      "title": "Verified purchase binding",
+      "component": "commercial/billing",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE05",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:subscription_contract"
+    },
+    {
+      "id": "FSE-06",
+      "priority": "P0-FSE",
+      "title": "Subscription lifecycle",
+      "component": "commercial/subscription-lifecycle",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE06",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:subscription_contract"
+    },
+    {
+      "id": "FSE-07",
+      "priority": "P0-FSE",
+      "title": "Provider events and reconciliation",
+      "component": "commercial/billing",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE07",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:billing_event"
+    },
+    {
+      "id": "FSE-08",
+      "priority": "P0-FSE",
+      "title": "Profile and cross-device access",
+      "component": "commercial/entitlements",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE08",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:entitlement_grant"
+    },
+    {
+      "id": "FSE-09",
+      "priority": "P0-FSE",
+      "title": "Enforce all access paths",
+      "component": "platform/policy-engine",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE09",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "FSE-10",
+      "priority": "P0-FSE",
+      "title": "Dynamic app experience",
+      "component": "apps/mobile",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE10",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "FSE-11",
+      "priority": "P0-FSE",
+      "title": "Controlled rollout and rollback",
+      "component": "release-platform/feature-policy",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE11",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:policy_revision"
+    },
+    {
+      "id": "FSE-12",
+      "priority": "P0-FSE",
+      "title": "Billing security and privacy separation",
+      "component": "platform/security",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE12",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:account_ref,health_subject_ref"
+    },
+    {
+      "id": "FSE-13",
+      "priority": "P0-FSE",
+      "title": "Usage limits and cost governance",
+      "component": "commercial/quota-management",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE13",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:usage_counter,usage_ledger"
+    },
+    {
+      "id": "FSE-14",
+      "priority": "P0-FSE",
+      "title": "Resilience and revocation fences",
+      "component": "platform/policy-engine",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE14",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "FSE-15",
+      "priority": "P0-FSE",
+      "title": "Subscription UX and consumer controls",
+      "component": "apps/mobile",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE15",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "FSE-16",
+      "priority": "P0-FSE",
+      "title": "Operational readiness",
+      "component": "infrastructure/monitoring",
+      "design_chapters": [
+        "30"
+      ],
+      "test_id": "TFSE16",
+      "gates": [
+        "G-FSE",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "MTS-01",
+      "priority": "P0-MTS",
+      "title": "Configurable multi-tier product catalog",
+      "component": "commercial/product-catalog",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS01",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:subscription_plan"
+    },
+    {
+      "id": "MTS-02",
+      "priority": "P0-MTS",
+      "title": "Versioned plan and feature configuration",
+      "component": "commercial/plan-management",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS02",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:plan_version"
+    },
+    {
+      "id": "MTS-03",
+      "priority": "P0-MTS",
+      "title": "Feature-level entitlement enforcement",
+      "component": "commercial/entitlements",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS03",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "MTS-04",
+      "priority": "P0-MTS",
+      "title": "Provider-specific billing mapping",
+      "component": "commercial/billing",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS04",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:provider_billing_product"
+    },
+    {
+      "id": "MTS-05",
+      "priority": "P0-MTS",
+      "title": "Upgrade, downgrade and crossgrade",
+      "component": "commercial/subscription-lifecycle",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS05",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:subscription_contract"
+    },
+    {
+      "id": "MTS-06",
+      "priority": "P0-MTS",
+      "title": "Scheduled plan transitions",
+      "component": "commercial/subscription-lifecycle",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS06",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:subscription_transition"
+    },
+    {
+      "id": "MTS-07",
+      "priority": "P0-MTS",
+      "title": "Add-ons and promotional foundation",
+      "component": "commercial/offers",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS07",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:commercial_offer"
+    },
+    {
+      "id": "MTS-08",
+      "priority": "P0-MTS",
+      "title": "Grandfathering",
+      "component": "commercial/plan-management",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS08",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:plan_version"
+    },
+    {
+      "id": "MTS-09",
+      "priority": "P0-MTS",
+      "title": "Cross-provider reconciliation",
+      "component": "commercial/billing",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS09",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:billing_event"
+    },
+    {
+      "id": "MTS-10",
+      "priority": "P0-MTS",
+      "title": "Account billing customer health subject separation",
+      "component": "platform/identity",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS10",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:account_ref,health_subject_ref"
+    },
+    {
+      "id": "MTS-11",
+      "priority": "P0-MTS",
+      "title": "Configurable atomic quotas",
+      "component": "commercial/quota-management",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS11",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:usage_counter,usage_ledger"
+    },
+    {
+      "id": "MTS-12",
+      "priority": "P0-MTS",
+      "title": "Membership and seat foundation",
+      "component": "commercial/memberships",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS12",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:membership_seat"
+    },
+    {
+      "id": "MTS-13",
+      "priority": "P0-MTS",
+      "title": "Dynamic plan comparison and UI",
+      "component": "apps/mobile",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS13",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "MTS-14",
+      "priority": "P0-MTS",
+      "title": "Independent commercial configuration deployment",
+      "component": "release-platform/feature-policy",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS14",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:policy_revision"
+    },
+    {
+      "id": "MTS-15",
+      "priority": "P0-MTS",
+      "title": "Subscription audit and revenue reconciliation",
+      "component": "commercial/billing",
+      "design_chapters": [
+        "31",
+        "35",
+        "36"
+      ],
+      "test_id": "TMTS15",
+      "gates": [
+        "G-MTS",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "ARC-01",
+      "priority": "P0-ARC",
+      "title": "Authoritative repository structure & dependency lint",
+      "component": "platform/security",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC01",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "checks/check_dependencies.py"
+    },
+    {
+      "id": "ARC-02",
+      "priority": "P0-ARC",
+      "title": "Seven-plane logical architecture",
+      "component": "platform/security",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC02",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "checks/verify_blueprint.py"
+    },
+    {
+      "id": "ARC-03",
+      "priority": "P0-ARC",
+      "title": "Distributed policy enforcement & monotonic fences",
+      "component": "platform/policy-engine",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC03",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "ARC-04",
+      "priority": "P0-ARC",
+      "title": "Workload-specific capacity",
+      "component": "health-data/ingestion",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC04",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "ARC-05",
+      "priority": "P0-ARC",
+      "title": "Tiered health data storage",
+      "component": "health-data/time-series",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC05",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_2"
+    },
+    {
+      "id": "ARC-06",
+      "priority": "P0-ARC",
+      "title": "Versioned PHIM computational state",
+      "component": "intelligence/phim",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC06",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/schema.sql:phim_state"
+    },
+    {
+      "id": "ARC-07",
+      "priority": "P0-ARC",
+      "title": "Event-triggered AI intelligence",
+      "component": "intelligence/continuous-learning",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC07",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_events.json"
+    },
+    {
+      "id": "ARC-08",
+      "priority": "P0-ARC",
+      "title": "AI model gateway",
+      "component": "ai-platform/model-gateway",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC08",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "ARC-09",
+      "priority": "P0-ARC",
+      "title": "AI FinOps metering",
+      "component": "ai-platform/ai-finops",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC09",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "ARC-10",
+      "priority": "P0-ARC",
+      "title": "Clinical critical-path isolation",
+      "component": "clinical/emergency-surveillance",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC10",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "checks/check_dependencies.py"
+    },
+    {
+      "id": "ARC-11",
+      "priority": "P0-ARC",
+      "title": "Workload-specific availability",
+      "component": "infrastructure/monitoring",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC11",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "ARC-12",
+      "priority": "P0-ARC",
+      "title": "Disaster recovery verification",
+      "component": "infrastructure/disaster-recovery",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC12",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "ARC-13",
+      "priority": "P0-ARC",
+      "title": "Standard event contracts & outbox",
+      "component": "platform/event-platform",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC13",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "packages/event-contracts:EventEnvelope"
+    },
+    {
+      "id": "ARC-14",
+      "priority": "P0-ARC",
+      "title": "Fault containment and resilience",
+      "component": "platform/security",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC14",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "ARC-15",
+      "priority": "P0-ARC",
+      "title": "Distributed observability without PHI",
+      "component": "infrastructure/monitoring",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC15",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "ARC-16",
+      "priority": "P0-ARC",
+      "title": "Regional deployment and residency",
+      "component": "infrastructure/environments",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC16",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "infrastructure/regional-cells"
+    },
+    {
+      "id": "ARC-17",
+      "priority": "P0-ARC",
+      "title": "Supply-chain hardening",
+      "component": "platform/security",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC17",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "pyproject.toml,.github/workflows/ci.yml"
+    },
+    {
+      "id": "ARC-18",
+      "priority": "P0-ARC",
+      "title": "Performance and load acceptance",
+      "component": "tests/load",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC18",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_6"
+    },
+    {
+      "id": "ARC-19",
+      "priority": "P0-ARC",
+      "title": "Executable API and schema contracts",
+      "component": "packages/api-contracts",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC19",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/openapi.json"
+    },
+    {
+      "id": "ARC-20",
+      "priority": "P0-ARC",
+      "title": "Independent architecture governance DAG",
+      "component": "release-platform/deployment-manifests",
+      "design_chapters": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36"
+      ],
+      "test_id": "TARC20",
+      "gates": [
+        "G-ARC",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "release-platform/deployment-manifests:GateRegistry"
+    },
+    {
+      "id": "I18N-01",
+      "priority": "P0",
+      "title": "Unicode and locale-aware foundation (BCP 47, ICU/CLDR)",
+      "component": "localization/source-messages",
+      "design_chapters": [
+        "39",
+        "50"
+      ],
+      "test_id": "TI18N01",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "localization/source-messages/base_messages.json"
+    },
+    {
+      "id": "I18N-02",
+      "priority": "P0",
+      "title": "Language registry and preference isolation",
+      "component": "globalization/locale-registry",
+      "design_chapters": [
+        "38",
+        "39",
+        "50"
+      ],
+      "test_id": "TI18N02",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "globalization/global-context:TrustedContext"
+    },
+    {
+      "id": "I18N-03",
+      "priority": "P0",
+      "title": "Risk-classified translation workflow",
+      "component": "localization/translation-validation",
+      "design_chapters": [
+        "39",
+        "50"
+      ],
+      "test_id": "TI18N03",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "localization/source-messages/base_messages.json"
+    },
+    {
+      "id": "I18N-04",
+      "priority": "P0",
+      "title": "Versioned signed language packs",
+      "component": "release-platform/language-manifests",
+      "design_chapters": [
+        "39",
+        "50",
+        "51"
+      ],
+      "test_id": "TI18N04",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "localization/locale-packs/*.json"
+    },
+    {
+      "id": "I18N-05",
+      "priority": "P0",
+      "title": "RTL and complex scripts rendering",
+      "component": "apps/mobile",
+      "design_chapters": [
+        "39",
+        "47",
+        "50"
+      ],
+      "test_id": "TI18N05",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "localization/locale-packs/ar-AE.json"
+    },
+    {
+      "id": "I18N-06",
+      "priority": "P0",
+      "title": "Locale formatting preserving canonical numeric values",
+      "component": "globalization/terminology",
+      "design_chapters": [
+        "39",
+        "46",
+        "50"
+      ],
+      "test_id": "TI18N06",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_2"
+    },
+    {
+      "id": "I18N-07",
+      "priority": "P0",
+      "title": "Multilingual model routing",
+      "component": "ai-platform/multilingual-orchestrator",
+      "design_chapters": [
+        "40",
+        "50"
+      ],
+      "test_id": "TI18N07",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "I18N-08",
+      "priority": "P0",
+      "title": "Medical intent and safety evaluation across languages",
+      "component": "ai-platform/multilingual-evaluation",
+      "design_chapters": [
+        "40",
+        "42",
+        "50"
+      ],
+      "test_id": "TI18N08",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "I18N-09",
+      "priority": "P0",
+      "title": "Medical translations and terminology governance",
+      "component": "clinical/clinical-terminology",
+      "design_chapters": [
+        "39",
+        "42",
+        "46",
+        "50"
+      ],
+      "test_id": "TI18N09",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:terminology_mapping"
+    },
+    {
+      "id": "I18N-10",
+      "priority": "P0",
+      "title": "Localized communication across channels",
+      "component": "localization/clinical-content",
+      "design_chapters": [
+        "39",
+        "47",
+        "50"
+      ],
+      "test_id": "TI18N10",
+      "gates": [
+        "G-I18N",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "REG-01",
+      "priority": "P0",
+      "title": "Global Context Engine separating dimensions",
+      "component": "globalization/global-context",
+      "design_chapters": [
+        "38",
+        "50"
+      ],
+      "test_id": "TREG01",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "globalization/global-context:TrustedContext"
+    },
+    {
+      "id": "REG-02",
+      "priority": "P0",
+      "title": "Market and jurisdiction registry (DRAFT by default)",
+      "component": "globalization/market-registry",
+      "design_chapters": [
+        "41",
+        "50"
+      ],
+      "test_id": "TREG02",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "markets/*/manifest.json"
+    },
+    {
+      "id": "REG-03",
+      "priority": "P0",
+      "title": "Regulatory applicability assessment",
+      "component": "globalization/jurisdiction-policy",
+      "design_chapters": [
+        "41",
+        "48",
+        "50"
+      ],
+      "test_id": "TREG03",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:jurisdiction_requirement"
+    },
+    {
+      "id": "REG-04",
+      "priority": "P0",
+      "title": "Country-specific eligibility intersection",
+      "component": "platform/policy-engine",
+      "design_chapters": [
+        "38",
+        "41",
+        "50",
+        "51"
+      ],
+      "test_id": "TREG04",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+    },
+    {
+      "id": "REG-05",
+      "priority": "P0",
+      "title": "Regional clinical knowledge versioning",
+      "component": "clinical/regional-knowledge",
+      "design_chapters": [
+        "42",
+        "50"
+      ],
+      "test_id": "TREG05",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:clinical_knowledge_revision"
+    },
+    {
+      "id": "REG-06",
+      "priority": "P0",
+      "title": "Population-aware model validation",
+      "component": "ai-platform/evaluation",
+      "design_chapters": [
+        "40",
+        "42",
+        "50"
+      ],
+      "test_id": "TREG06",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:model_population_approval"
+    },
+    {
+      "id": "REG-07",
+      "priority": "P0",
+      "title": "Regional consent and legal content versioning",
+      "component": "platform/consent",
+      "design_chapters": [
+        "39",
+        "41",
+        "50"
+      ],
+      "test_id": "TREG07",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_2"
+    },
+    {
+      "id": "REG-08",
+      "priority": "P0",
+      "title": "Verified regional emergency resource registry",
+      "component": "globalization/regional-emergency-resources",
+      "design_chapters": [
+        "42",
+        "50"
+      ],
+      "test_id": "TREG08",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:regional_emergency_resource"
+    },
+    {
+      "id": "REG-09",
+      "priority": "P0",
+      "title": "Cross-border clinical eligibility on travel",
+      "component": "globalization/travel-intelligence",
+      "design_chapters": [
+        "41",
+        "45",
+        "50"
+      ],
+      "test_id": "TREG09",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:travel_context_event"
+    },
+    {
+      "id": "REG-10",
+      "priority": "P0",
+      "title": "Regional launch and withdrawal enforcement",
+      "component": "release-platform/market-manifests",
+      "design_chapters": [
+        "41",
+        "50",
+        "51"
+      ],
+      "test_id": "TREG10",
+      "gates": [
+        "G-REG",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "markets/*/manifest.json"
+    },
+    {
+      "id": "GCO-01",
+      "priority": "P0",
+      "title": "Regional subscription catalogs",
+      "component": "commercial/regional-catalog",
+      "design_chapters": [
+        "43",
+        "50"
+      ],
+      "test_id": "TGCO01",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:regional_plan_version"
+    },
+    {
+      "id": "GCO-02",
+      "priority": "P0",
+      "title": "Multi-currency integer minor-unit precision",
+      "component": "commercial/currency",
+      "design_chapters": [
+        "43",
+        "50"
+      ],
+      "test_id": "TGCO02",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:currency_rate_snapshot"
+    },
+    {
+      "id": "GCO-03",
+      "priority": "P0",
+      "title": "Regional storefront policies",
+      "component": "commercial/billing",
+      "design_chapters": [
+        "43",
+        "50"
+      ],
+      "test_id": "TGCO03",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "GCO-04",
+      "priority": "P0",
+      "title": "Tax and financial reporting",
+      "component": "commercial/taxes",
+      "design_chapters": [
+        "43",
+        "50"
+      ],
+      "test_id": "TGCO04",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:tax_policy_revision"
+    },
+    {
+      "id": "GCO-05",
+      "priority": "P0",
+      "title": "Regional consumer disclosures",
+      "component": "commercial/plan-management",
+      "design_chapters": [
+        "39",
+        "43",
+        "50"
+      ],
+      "test_id": "TGCO05",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "GCO-06",
+      "priority": "P0",
+      "title": "Regional promotions and grandfathering",
+      "component": "commercial/offers",
+      "design_chapters": [
+        "31",
+        "43",
+        "50"
+      ],
+      "test_id": "TGCO06",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "GCO-07",
+      "priority": "P0",
+      "title": "Cross-border subscription transitions",
+      "component": "commercial/subscription-lifecycle",
+      "design_chapters": [
+        "43",
+        "45",
+        "50"
+      ],
+      "test_id": "TGCO07",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "GCO-08",
+      "priority": "P0",
+      "title": "Settlement reconciliation",
+      "component": "commercial/settlement",
+      "design_chapters": [
+        "43",
+        "50"
+      ],
+      "test_id": "TGCO08",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "GCO-09",
+      "priority": "P0",
+      "title": "Regional unit economics & FinOps",
+      "component": "ai-platform/ai-finops",
+      "design_chapters": [
+        "33",
+        "43",
+        "44",
+        "50"
+      ],
+      "test_id": "TGCO09",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "GCO-10",
+      "priority": "P0",
+      "title": "Commercial configuration governance",
+      "component": "release-platform/feature-policy",
+      "design_chapters": [
+        "43",
+        "50",
+        "51"
+      ],
+      "test_id": "TGCO10",
+      "gates": [
+        "G-GCO",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "GOP-01",
+      "priority": "P0",
+      "title": "Regional deployment cells isolation",
+      "component": "infrastructure/regional-cells",
+      "design_chapters": [
+        "38",
+        "44",
+        "50"
+      ],
+      "test_id": "TGOP01",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "infrastructure/regional-cells/cell-*-synthetic/cell.json"
+    },
+    {
+      "id": "GOP-02",
+      "priority": "P0",
+      "title": "Subject data-home assignment",
+      "component": "platform/regional-routing",
+      "design_chapters": [
+        "38",
+        "44",
+        "50"
+      ],
+      "test_id": "TGOP02",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:data_home_assignment"
+    },
+    {
+      "id": "GOP-03",
+      "priority": "P0",
+      "title": "Cross-border transfer enforcement",
+      "component": "infrastructure/data-residency",
+      "design_chapters": [
+        "44",
+        "50"
+      ],
+      "test_id": "TGOP03",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:data_transfer_approval"
+    },
+    {
+      "id": "GOP-04",
+      "priority": "P0",
+      "title": "Regional AI and processor routing",
+      "component": "ai-platform/regional-model-routing",
+      "design_chapters": [
+        "40",
+        "44",
+        "50"
+      ],
+      "test_id": "TGOP04",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "GOP-05",
+      "priority": "P0",
+      "title": "Country and locale parallel release trains",
+      "component": "release-platform/market-manifests",
+      "design_chapters": [
+        "38",
+        "39",
+        "50",
+        "51"
+      ],
+      "test_id": "TGOP05",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "markets/*/manifest.json"
+    },
+    {
+      "id": "GOP-06",
+      "priority": "P0",
+      "title": "Temporal integrity across UTC/IANA/DST/travel",
+      "component": "globalization/timezone-engine",
+      "design_chapters": [
+        "45",
+        "50"
+      ],
+      "test_id": "TGOP06",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_2"
+    },
+    {
+      "id": "GOP-07",
+      "priority": "P0",
+      "title": "Authorized DR and regional resilience",
+      "component": "infrastructure/disaster-recovery",
+      "design_chapters": [
+        "44",
+        "50"
+      ],
+      "test_id": "TGOP07",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "GOP-08",
+      "priority": "P0",
+      "title": "Worldwide observability and incident response",
+      "component": "infrastructure/monitoring",
+      "design_chapters": [
+        "44",
+        "48",
+        "50"
+      ],
+      "test_id": "TGOP08",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "GOP-09",
+      "priority": "P0",
+      "title": "Global support readiness",
+      "component": "platform/notifications",
+      "design_chapters": [
+        "39",
+        "44",
+        "48",
+        "50"
+      ],
+      "test_id": "TGOP09",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "GOP-10",
+      "priority": "P0",
+      "title": "International load acceptance",
+      "component": "tests/load",
+      "design_chapters": [
+        "44",
+        "49",
+        "50"
+      ],
+      "test_id": "TGOP10",
+      "gates": [
+        "G-GOP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_6"
+    },
+    {
+      "id": "GHP-01",
+      "priority": "P0",
+      "title": "Healthcare interoperability FHIR R4 foundation",
+      "component": "interoperability/fhir-gateway",
+      "design_chapters": [
+        "46",
+        "50"
+      ],
+      "test_id": "TGHP01",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:interoperability_consent"
+    },
+    {
+      "id": "GHP-02",
+      "priority": "P0",
+      "title": "Terminology and unit mappings (UCUM/LOINC/SNOMED)",
+      "component": "clinical/clinical-terminology",
+      "design_chapters": [
+        "46",
+        "50"
+      ],
+      "test_id": "TGHP02",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "contracts/global_v16.sql:terminology_mapping"
+    },
+    {
+      "id": "GHP-03",
+      "priority": "P0",
+      "title": "International Patient Summary (IPS) export",
+      "component": "interoperability/patient-summary",
+      "design_chapters": [
+        "46",
+        "50"
+      ],
+      "test_id": "TGHP03",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "GHP-04",
+      "priority": "P0",
+      "title": "Inclusive WCAG 2.2 AA accessibility",
+      "component": "apps/mobile",
+      "design_chapters": [
+        "47",
+        "50"
+      ],
+      "test_id": "TGHP04",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "GHP-05",
+      "priority": "P0",
+      "title": "Low-bandwidth resumable sync and offline safety",
+      "component": "apps/mobile",
+      "design_chapters": [
+        "47",
+        "50"
+      ],
+      "test_id": "TGHP05",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_4"
+    },
+    {
+      "id": "GHP-06",
+      "priority": "P0",
+      "title": "International identity and adult eligibility",
+      "component": "platform/identity",
+      "design_chapters": [
+        "47",
+        "50"
+      ],
+      "test_id": "TGHP06",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_2"
+    },
+    {
+      "id": "GHP-07",
+      "priority": "P0",
+      "title": "Travel-aware health intelligence preserving PHIM",
+      "component": "intelligence/phim",
+      "design_chapters": [
+        "45",
+        "50"
+      ],
+      "test_id": "TGHP07",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_3"
+    },
+    {
+      "id": "GHP-08",
+      "priority": "P0",
+      "title": "Multilingual voice foundation (opt-in)",
+      "component": "ai-platform/speech",
+      "design_chapters": [
+        "40",
+        "47",
+        "50"
+      ],
+      "test_id": "TGHP08",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "PENDING_SPRINT_5"
+    },
+    {
+      "id": "GHP-09",
+      "priority": "P0",
+      "title": "Medical device QMS (ISO 13485/14971/62304 skeleton)",
+      "component": "quality-management/design-history",
+      "design_chapters": [
+        "48",
+        "50"
+      ],
+      "test_id": "TGHP09",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "quality-management/design-history/dhf_index.md"
+    },
+    {
+      "id": "GHP-10",
+      "priority": "P0",
+      "title": "Regional safety surveillance and CAPA",
+      "component": "quality-management/capa",
+      "design_chapters": [
+        "48",
+        "50"
+      ],
+      "test_id": "TGHP10",
+      "gates": [
+        "G-GHP",
+        "G5"
+      ],
+      "evidence_status": "PENDING",
+      "sprint_0_symbol": "quality-management/capa/capa_template.md"
+    }
+  ]
+}
