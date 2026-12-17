@@ -1,6 +1,6 @@
 # End-to-End Implementation & Verification Report (Blueprint v1.6)
 
-> **Mode:** `SYNTHETIC_ONLY=true` | **Requirements Mapped:** `170/170` | **All 21 Release Gates:** `NOT_PASSED` | **Overall Bytecode-Line Coverage:** `94.59%`
+> **Mode:** `SYNTHETIC_ONLY=true` | **Requirements Mapped:** `170/170` | **OpenAPI Ops Wired:** `65/65` | **All 21 Release Gates:** `NOT_PASSED` | **Overall Bytecode-Line Coverage:** `94.46%`
 
 ## 1. Implemented Architecture Summary
 All 170 requirements across the seven logical planes, cross-cutting globalization, clinical safety, QMS, and interactive web/mobile experiences are implemented in synthetic mode with strict hexagonal port separation:
@@ -12,7 +12,7 @@ All 170 requirements across the seven logical planes, cross-cutting globalizatio
   - `event_bus`: 15-field `EventEnvelope` validation, PHI/secret payload guard, outbox/inbox deduplication, priority lanes, max 8 retries + DLQ.
   - `security_controls`: HMAC-SHA256 `WebhookSignatureVerifier` with replay deduplication, `CircuitBreaker`, and `verify_admin_headers` MFA + RBAC enforcement.
   - `notification_service`: opt-in/quiet-hours/48h-cooldown push engine with zero PHI in lock-screen payloads + market/locale support routing.
-  - `policy_engine` & `regional_api`: deterministic PDP + 100% OpenAPI-aligned FastAPI modular monolith (`58` ASGI routes + `/ui` + `/admin`).
+  - `policy_engine`, `release_control` (`ReleaseControlPlaneService` enforcing dual control `author != reviewer`, kill switches, policy/release/market/locale lifecycle), & `regional_api`: deterministic PDP + **65/65 OpenAPI-aligned** FastAPI modular monolith (`73` ASGI routes including `/ui`, `/admin`, and `/clinician` portals).
 - **Device & Release Control (`connectors/`, `device-platform/`, `release-platform/`):**
   - `SyntheticAdapterA` (v1/v2 coexistence) & `SyntheticAdapterB`, 90-day labeled generator, `CompatibilityRegistry`, `SourceEpochTracker`, `DeviceLifecycleRegistry` (`DISCOVERY..SUNSET/BLOCKED`), `GateRegistry` (21-gate fail-closed DAG), and `CohortReleaseController` (CAS promotion + independent cohort rollback).
 - **Health Data & Temporal Integrity (`health-data/`, `globalization/`):**
@@ -35,9 +35,9 @@ All 170 requirements across the seven logical planes, cross-cutting globalizatio
 | :--- | :--- | :--- |
 | `python3 checks/verify_blueprint.py` | **PASSED** (exit `0`) | 170 requirements, 21 `NOT_PASSED` gates, 150 `NOT_ASSESSED` maturity criteria, 65 OpenAPI ops, 25 `global_v16` tables, 6 locale packs, 16 hazards. |
 | `python3 checks/check_dependencies.py` | **PASSED** (exit `0`) | 0 seven-plane boundary violations across all workspace Python files. |
-| `python3 infrastructure/environments/runtime_wiring/serve.py --check` | **PASSED** (exit `0`) | ASGI app built cleanly (`58` routes). |
-| `python3 -m unittest discover -s tests -v` | **PASSED** (`48/48` tests) | Covers contracts/DAG, OpenAPI alignment, security/PDP/RLS/identity/consent/event-bus, dependency lint, localization/DST/formatting, device matrix/router/lifecycle/cohorts, 90-day AI pipeline/M05/companion/voice/research-guard/FinOps, all 4 clinical workstreams + FHIR IPS, commercial 5th tier/billing/offers/settlement/100-thread quota race, chaos matrix & DR tombstone drill, 200-req load (`p95 < 500ms`), observability/notifications, `psycopg3` RLS repo, and E2E API/UI flows. |
-| `python3 checks/check_coverage.py` | **PASSED** (`94.59%` overall) | Bytecode-line coverage across 52 workspace modules (`>=85.0%` threshold met overall and on all critical modules: `guard.py` `90.00%`, `baseline_engine/model.py` `99.41%`, `consent_service/service.py` `97.50%`, `policy_engine/evaluator.py` `87.27%`, `pg_repo/repository.py` `100.00%`, `telemetry.py` `100.00%`). |
+| `python3 infrastructure/environments/runtime_wiring/serve.py --check` | **PASSED** (exit `0`) | ASGI app built cleanly (`73` routes; exact `65/65` OpenAPI operations aligned). |
+| `python3 -m unittest discover -s tests -v` | **PASSED** (`50/50` tests) | Covers contracts/DAG, exact `65/65` OpenAPI alignment, dual-control release/policy/market governance, security/PDP/RLS/identity/consent/event-bus, dependency lint, localization/DST/formatting, device matrix/router/lifecycle/cohorts, 90-day AI pipeline/M05/companion/voice/research-guard/FinOps, all 4 clinical workstreams + FHIR IPS, commercial 5th tier/billing/offers/settlement/100-thread quota race, chaos matrix & DR tombstone drill, 200-req load (`p95 < 500ms`), observability/notifications, `psycopg3` RLS repo, and E2E API + `/ui` + `/admin` + `/clinician` flows. |
+| `python3 checks/check_coverage.py` | **PASSED** (`94.46%` overall) | Bytecode-line coverage across 53 workspace modules (`>=85.0%` threshold met overall and on all critical modules: `guard.py` `90.00%`, `baseline_engine/model.py` `99.41%`, `consent_service/service.py` `97.50%`, `policy_engine/evaluator.py` `87.27%`, `policy_control/service.py` `93.25%`, `pg_repo/repository.py` `100.00%`). |
 | Live PostgreSQL RLS (`docker` / `psql`) | **SKIPPED** | `docker` and `psql` are absent in the local offline sandbox; static RLS/`FORCE RLS`/`NOBYPASSRLS` checks and offline `psycopg3` parameterized `set_config` tests passed; live DB execution is configured in `.github/workflows/ci.yml`. |
 
 ## 3. Remaining External / Human-Gated Items

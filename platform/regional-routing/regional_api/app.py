@@ -32,6 +32,7 @@ from event_contracts.envelope import EventEnvelope
 from gate_registry.dag import GateRegistry, GateStatusResult
 from global_context.context import TrustedContext, with_locale_preference, with_travel_context
 from health_contracts.observation import CanonicalObservation
+from policy_control.service import ReleaseControlPlaneService
 from policy_engine.evaluator import PolicyEvaluator
 from security_controls.controls import WebhookSignatureVerifier, verify_admin_headers
 
@@ -52,6 +53,7 @@ class RegionalServices:
     commercial: CommercialPort
     interoperability: InteroperabilityPort
     webhook_verifier: WebhookSignatureVerifier = field(default_factory=WebhookSignatureVerifier)
+    release_control: ReleaseControlPlaneService = field(default_factory=ReleaseControlPlaneService)
 
 
 class ConsentWriteBody(BaseModel):
@@ -1045,6 +1047,332 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         except Exception as exc:
             return _problem(409, "STALE_PLAN_REVISION", str(exc), request)
 
+    # --- Remaining 14 OpenAPI Operations (65/65 Complete Coverage) ---
+    @app.get("/v1/forecasts/{id}/evidence", response_model=None)
+    def get_forecast_evidence(
+        id: str,
+        request: Request,
+        x_actor_tenant_id: str | None = Header(default=None),
+        x_actor_account_id: str | None = Header(default=None),
+        x_subject_id: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        auth = _auth_context(request, services, x_actor_tenant_id, x_actor_account_id, x_subject_id)
+        if isinstance(auth, JSONResponse):
+            return auth
+        t_id, _acc, s_id = auth
+        g4_ok = services.gate_registry.evaluate("G4").allowed
+        return services.intelligence.get_forecast_evidence(
+            tenant_id=t_id,
+            subject_id=s_id,
+            forecast_id=id,
+            cutoff=datetime.now(timezone.utc),
+            gate_g4_passed=g4_ok,
+        )
+
+    @app.post("/v1/feedback", response_model=None)
+    def post_insight_feedback(
+        payload: dict[str, Any],
+        request: Request,
+        x_actor_tenant_id: str | None = Header(default=None),
+        x_actor_account_id: str | None = Header(default=None),
+        x_subject_id: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        auth = _auth_context(request, services, x_actor_tenant_id, x_actor_account_id, x_subject_id)
+        if isinstance(auth, JSONResponse):
+            return auth
+        t_id, _acc, s_id = auth
+        return services.intelligence.record_insight_feedback(
+            tenant_id=t_id,
+            subject_id=s_id,
+            insight_id=str(payload.get("insight_id", "")),
+            useful=bool(payload.get("useful", True)),
+            action_status=str(payload.get("action_status", "acknowledged")),
+            cutoff=datetime.now(timezone.utc),
+        )
+
+    @app.post("/internal/kill-switch", response_model=None)
+    def internal_kill_switch(
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"safety_lead", "sre_admin", "release_operator"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and authorized role required.", request)
+        target_key = str(payload.get("target_key", ""))
+        killed = bool(payload.get("killed", True))
+        try:
+            res = services.release_control.toggle_global_kill_switch(
+                target_key=target_key,
+                killed=killed,
+                reason=str(payload.get("reason", "operational_safety")),
+            )
+            if killed:
+                killed_features.add(target_key)
+            else:
+                killed_features.discard(target_key)
+            return res
+        except PermissionError as exc:
+            return _problem(403, "SAFETY_EXEMPT_FEATURE", str(exc), request)
+
+    @app.post("/internal/model-approvals", response_model=None)
+    def internal_model_approvals(
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"ml_lead", "clinical_safety_lead", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and ML/Clinical reviewer role required.", request)
+        reviewer = x_admin_actor or str(payload.get("reviewer_id", ""))
+        try:
+            return services.release_control.submit_model_approval(
+                model_digest=str(payload["model_digest"]),
+                target=str(payload["target"]),
+                author_id=str(payload["author_id"]),
+                reviewer_id=reviewer,
+            )
+        except PermissionError as exc:
+            return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
+
+    @app.post("/v1/admin/approvals/{id}/revoke", response_model=None)
+    def admin_revoke_approval(
+        id: str,
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"safety_lead", "clinical_safety_lead", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and authorized role required.", request)
+        try:
+            return services.release_control.revoke_approval(
+                approval_id=id,
+                actor_id=x_admin_actor or "admin-actor",
+                reason=str(payload.get("reason", "safety_revocation")),
+            )
+        except KeyError as exc:
+            return _problem(404, "APPROVAL_NOT_FOUND", str(exc), request)
+
+    @app.patch("/v1/admin/features/{key}", response_model=None)
+    def admin_draft_feature_policy(
+        key: str,
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"product_admin", "release_operator", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and authorized role required.", request)
+        return services.release_control.draft_feature_policy(
+            feature_key=key,
+            author_id=x_admin_actor or str(payload.get("author_id", "author-1")),
+            rollout_pct=int(payload.get("rollout_pct", 10)),
+            market_scope=list(payload.get("market_scope", ["IN"])),
+        )
+
+    @app.post("/v1/admin/policies/{id}/approve", response_model=None)
+    def admin_approve_policy(
+        id: str,
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"release_operator", "safety_lead", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and authorized role required.", request)
+        try:
+            return services.release_control.approve_policy(policy_id=id, reviewer_id=x_admin_actor or "reviewer-1")
+        except KeyError as exc:
+            return _problem(404, "POLICY_NOT_FOUND", str(exc), request)
+        except PermissionError as exc:
+            return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
+
+    @app.post("/v1/admin/policies/{id}/rollback", response_model=None)
+    def admin_rollback_policy(
+        id: str,
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"release_operator", "safety_lead", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and authorized role required.", request)
+        try:
+            return services.release_control.rollback_policy(policy_id=id, actor_id=x_admin_actor or "operator-1")
+        except KeyError as exc:
+            return _problem(404, "POLICY_NOT_FOUND", str(exc), request)
+
+    @app.post("/v1/admin/releases", response_model=None)
+    def admin_register_release(
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"release_operator", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and release_operator role required.", request)
+        return services.release_control.register_release(
+            component=str(payload["component"]),
+            artifact_digest=str(payload["artifact_digest"]),
+            author_id=x_admin_actor or str(payload.get("author_id", "release-author")),
+        )
+
+    @app.post("/v1/admin/releases/{id}/approve", response_model=None)
+    def admin_approve_release(
+        id: str,
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"release_operator", "safety_lead", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and authorized role required.", request)
+        try:
+            return services.release_control.approve_release(release_id=id, reviewer_id=x_admin_actor or "release-reviewer")
+        except KeyError as exc:
+            return _problem(404, "RELEASE_NOT_FOUND", str(exc), request)
+        except PermissionError as exc:
+            return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
+
+    @app.post("/v1/admin/locales/{tag}/publish", response_model=None)
+    def admin_publish_locale(
+        tag: str,
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"localization_lead", "sre_admin", "release_operator"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and localization role required.", request)
+        try:
+            return services.release_control.publish_locale_pack(
+                locale_tag=tag,
+                pack_version=str(payload.get("pack_version", "0.1.0-synthetic")),
+                content_sha256=str(payload.get("content_sha256", "")),
+                author_id=str(payload.get("author_id", "translator-1")),
+                reviewer_id=x_admin_actor or "linguist-reviewer",
+            )
+        except PermissionError as exc:
+            return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
+
+    @app.post("/v1/admin/markets", response_model=None)
+    def admin_draft_market(
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"regulatory_lead", "sre_admin", "release_operator"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and regulatory/release role required.", request)
+        return services.release_control.draft_market(
+            market_code=str(payload["market_code"]),
+            author_id=x_admin_actor or str(payload.get("author_id", "market-author")),
+            default_cell=str(payload.get("default_cell", "cell-in-synthetic")),
+        )
+
+    @app.post("/v1/admin/markets/{code}/publish", response_model=None)
+    def admin_publish_market(
+        code: str,
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, status_code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"regulatory_lead", "sre_admin", "release_operator"},
+        )
+        if not ok:
+            return _problem(status_code, reason, "Admin MFA and regulatory/release role required.", request)
+        try:
+            return services.release_control.publish_market(
+                market_code=code, reviewer_id=x_admin_actor or "regulatory-reviewer"
+            )
+        except KeyError as exc:
+            return _problem(404, "MARKET_NOT_FOUND", str(exc), request)
+        except PermissionError as exc:
+            return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
+
+    @app.post("/v1/admin/markets/{code}/suspend", response_model=None)
+    def admin_suspend_market(
+        code: str,
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+        x_admin_actor: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, status_code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"regulatory_lead", "safety_lead", "sre_admin"},
+        )
+        if not ok:
+            return _problem(status_code, reason, "Admin MFA and authorized role required.", request)
+        return services.release_control.suspend_market(
+            market_code=code,
+            actor_id=x_admin_actor or "safety-lead",
+            reason=str(payload.get("reason", "regulatory_suspension")),
+        )
+
     ui_dir = services.repo_root / "apps" / "mobile" / "web-preview"
     if ui_dir.is_dir():
         app.mount("/ui", StaticFiles(directory=str(ui_dir), html=True), name="mobile_web_preview")
@@ -1052,5 +1380,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
     admin_dir = services.repo_root / "apps" / "admin-portal" / "web-preview"
     if admin_dir.is_dir():
         app.mount("/admin", StaticFiles(directory=str(admin_dir), html=True), name="admin_portal_preview")
+
+    clinician_dir = services.repo_root / "apps" / "clinician-portal" / "web-preview"
+    if clinician_dir.is_dir():
+        app.mount("/clinician", StaticFiles(directory=str(clinician_dir), html=True), name="clinician_portal_preview")
 
     return app

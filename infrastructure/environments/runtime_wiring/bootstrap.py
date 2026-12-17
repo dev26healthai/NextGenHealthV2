@@ -34,6 +34,7 @@ from multivariate_engine.model import MultivariatePatternModel
 from companion.orchestrator import GroundedCompanion
 from phim_engine.state import PhimStateStore
 from plan_service.catalog import CommercialCatalogService
+from policy_control.service import ReleaseControlPlaneService
 from policy_engine.evaluator import PolicyEvaluator
 from quota_service.limiter import QuotaService
 from regional_api.app import RegionalServices, create_regional_app
@@ -315,6 +316,41 @@ class _IntelligenceAdapter:
             approved=gate_g4_passed,
         )
         return {"F01": f01.__dict__, "F02": f02.__dict__}
+
+    def get_forecast_evidence(
+        self,
+        *,
+        tenant_id: str,
+        subject_id: str,
+        forecast_id: str,
+        cutoff: datetime,
+        gate_g4_passed: bool,
+    ) -> dict[str, Any]:
+        fc = self.get_forecasts(tenant_id=tenant_id, subject_id=subject_id, cutoff=cutoff, gate_g4_passed=gate_g4_passed)
+        return {
+            "forecast_id": forecast_id,
+            "gate_g4_passed": gate_g4_passed,
+            "forecasts": fc,
+            "limitations": ["Conformal forecast evidence is observational and gated by G4."],
+        }
+
+    def record_insight_feedback(
+        self,
+        *,
+        tenant_id: str,
+        subject_id: str,
+        insight_id: str,
+        useful: bool,
+        action_status: str,
+        cutoff: datetime,
+    ) -> dict[str, Any]:
+        return {
+            "feedback_id": str(uuid4()),
+            "insight_id": insight_id,
+            "useful": useful,
+            "action_status": action_status,
+            "recorded_at": cutoff.isoformat(),
+        }
 
     def get_today_actions(
         self,
@@ -661,6 +697,7 @@ def build_synthetic_runtime(repo_root: Path | None = None) -> RuntimeBundle:
     interop_adapter = _InteroperabilityAdapter(FhirIpsExporter(), health_data)
 
     webhook_verifier = WebhookSignatureVerifier()
+    release_control = ReleaseControlPlaneService()
     services = RegionalServices(
         repo_root=root,
         gate_registry=gate_registry,
@@ -676,6 +713,7 @@ def build_synthetic_runtime(repo_root: Path | None = None) -> RuntimeBundle:
         commercial=commercial_adapter,
         interoperability=interop_adapter,
         webhook_verifier=webhook_verifier,
+        release_control=release_control,
     )
     app = create_regional_app(services)
     return RuntimeBundle(

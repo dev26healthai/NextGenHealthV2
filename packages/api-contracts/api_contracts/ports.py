@@ -122,6 +122,25 @@ class IntelligencePort(Protocol):
         cutoff: datetime,
         gate_g4_passed: bool,
     ) -> dict[str, Any]: ...
+    def get_forecast_evidence(
+        self,
+        *,
+        tenant_id: str,
+        subject_id: str,
+        forecast_id: str,
+        cutoff: datetime,
+        gate_g4_passed: bool,
+    ) -> dict[str, Any]: ...
+    def record_insight_feedback(
+        self,
+        *,
+        tenant_id: str,
+        subject_id: str,
+        insight_id: str,
+        useful: bool,
+        action_status: str,
+        cutoff: datetime,
+    ) -> dict[str, Any]: ...
     def get_today_actions(
         self,
         *,

@@ -1,4 +1,4 @@
-"""OpenAPI Route Alignment Tests ensuring zero undocumented endpoints (ARC-19)."""
+"""OpenAPI Route Alignment Tests ensuring exact 65/65 bidirectional coverage (ARC-19)."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def _normalize_path(path: str) -> str:
 
 
 class TestOpenApiRouteAlignment(unittest.TestCase):
-    def test_every_registered_api_route_exists_in_openapi_contract(self) -> None:
+    def test_exact_65_of_65_bidirectional_openapi_alignment(self) -> None:
         openapi = json.loads((REPO_ROOT / "contracts" / "openapi.json").read_text(encoding="utf-8"))
         spec_ops: set[tuple[str, str]] = set()
         for path, methods in openapi["paths"].items():
@@ -31,7 +31,7 @@ class TestOpenApiRouteAlignment(unittest.TestCase):
                 spec_ops.add((method.upper(), _normalize_path(path)))
 
         app = create_asgi_app()
-        registered: list[tuple[str, str]] = []
+        registered: set[tuple[str, str]] = set()
         for route in app.routes:
             if not isinstance(route, APIRoute):
                 continue
@@ -40,11 +40,10 @@ class TestOpenApiRouteAlignment(unittest.TestCase):
             for method in route.methods or set():
                 if method in {"HEAD", "OPTIONS"}:
                     continue
-                registered.append((method.upper(), _normalize_path(route.path)))
+                registered.add((method.upper(), _normalize_path(route.path)))
 
-        self.assertGreater(len(registered), 30)
-        for op in registered:
-            self.assertIn(op, spec_ops, f"Undocumented API route outside contracts/openapi.json: {op}")
+        self.assertEqual(len(spec_ops), 65)
+        self.assertEqual(registered, spec_ops)
 
 
 if __name__ == "__main__":

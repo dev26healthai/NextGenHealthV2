@@ -51,6 +51,7 @@ PACKAGE_PARENT_DIRS = [
     REPO_ROOT / "commercial" / "quota-management",
     REPO_ROOT / "interoperability" / "fhir-gateway",
     REPO_ROOT / "release-platform" / "deployment-manifests",
+    REPO_ROOT / "release-platform" / "feature-policy",
     REPO_ROOT / "release-platform" / "cohort-routing",
     REPO_ROOT / "globalization" / "global-context",
     REPO_ROOT / "globalization" / "terminology",
