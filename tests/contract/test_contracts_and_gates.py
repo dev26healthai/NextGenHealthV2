@@ -143,16 +143,19 @@ class TestContractsAndGates(unittest.TestCase):
         with self.assertRaises(ValidationError):
             ObservedVersion(value="guessed-fw-1.0", origin=VersionOrigin.UNKNOWN, observed_at=now)
 
-    def test_openapi_has_65_operations_and_41_inventory_flagged(self) -> None:
+    def test_openapi_has_65_operations_and_typed_contracts(self) -> None:
         openapi = json.loads((REPO_ROOT / "contracts" / "openapi.json").read_text(encoding="utf-8"))
         statuses: list[str] = []
+        origins: list[str] = []
         for path_item in openapi["paths"].values():
             for op in path_item.values():
                 statuses.append(op["x-contract-status"])
+                origins.append(op["x-blueprint-origin-status"])
         self.assertEqual(len(statuses), 65)
-        self.assertEqual(statuses.count("INHERITED_TYPED_DRAFT"), 11)
-        self.assertEqual(statuses.count("TYPED_DRAFT_NOT_IMPLEMENTED"), 13)
-        self.assertEqual(statuses.count("INVENTORY_ONLY_FIELD_MAPPING_PENDING"), 41)
+        self.assertEqual(statuses.count("IMPLEMENTED_TYPED_SYNTHETIC"), 65)
+        self.assertEqual(origins.count("INHERITED_TYPED_DRAFT"), 11)
+        self.assertEqual(origins.count("TYPED_DRAFT_NOT_IMPLEMENTED"), 13)
+        self.assertEqual(origins.count("INVENTORY_ONLY_FIELD_MAPPING_PENDING"), 41)
 
 
 if __name__ == "__main__":

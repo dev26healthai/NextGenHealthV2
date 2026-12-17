@@ -122,7 +122,7 @@
 | ARC-16 | P0-ARC | `infrastructure/environments` | `TARC16` | G-ARC, G5 | `PENDING` | `infrastructure/regional-cells` |
 | ARC-17 | P0-ARC | `platform/security` | `TARC17` | G-ARC, G5 | `PENDING` | `pyproject.toml,.github/workflows/ci.yml` |
 | ARC-18 | P0-ARC | `tests/load` | `TARC18` | G-ARC, G5 | `PENDING` | `tests/load/test_synthetic_load_slo.py` |
-| ARC-19 | P0-ARC | `packages/api-contracts` | `TARC19` | G-ARC, G5 | `PENDING` | `tests/contract/test_openapi_route_alignment.py` |
+| ARC-19 | P0-ARC | `packages/api-contracts` | `TARC19` | G-ARC, G5 | `PENDING` | `packages/api-contracts/api_contracts/schemas.py;checks/sync_openapi.py;tests/contract/test_openapi_schema_conformance.py` |
 | ARC-20 | P0-ARC | `release-platform/deployment-manifests` | `TARC20` | G-ARC, G5 | `PENDING` | `release-platform/deployment-manifests:GateRegistry` |
 | I18N-01 | P0 | `localization/source-messages` | `TI18N01` | G-I18N, G5 | `PENDING` | `localization/source-messages/base_messages.json` |
 | I18N-02 | P0 | `globalization/locale-registry` | `TI18N02` | G-I18N, G5 | `PENDING` | `globalization/global-context:TrustedContext` |

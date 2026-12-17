@@ -30,6 +30,9 @@ jobs:
       - name: Run AST 7-plane dependency boundary lint
         run: python3 checks/check_dependencies.py
 
+      - name: Verify OpenAPI 3.1.0 zero-drift schema conformance
+        run: python3 checks/sync_openapi.py --check
+
       - name: Run synthetic unit, contract, security, and localization suites
         run: python3 -m unittest discover -s tests -v
 

@@ -12,7 +12,6 @@ from typing import Any
 from fastapi import FastAPI, Header, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
 
 from api_contracts.ports import (
     AiGatewayPort,
@@ -25,6 +24,80 @@ from api_contracts.ports import (
     IdentityPort,
     IntelligencePort,
     InteroperabilityPort,
+)
+from api_contracts.schemas import (
+    ActionFeedbackResponse,
+    ActionsTodayResponse,
+    AdminPlanCreateBody,
+    AdminPlanPublishBody,
+    ApprovalRevokeBody,
+    BaselineResponse,
+    BillingRestoreBody,
+    BillingRestoreResponse,
+    BillingVerifyBody,
+    CapabilitiesManifestResponse,
+    ClinicalEcgRequestBody,
+    ClinicalKnowledgeResponse,
+    ClinicalMedicationRequestBody,
+    ClinicalMonitoringSessionBody,
+    ClinicalWorkstreamResponse,
+    CohortPointerResponse,
+    CohortPromoteBody,
+    CompanionHistoryClearResponse,
+    CompanionMessageBody,
+    CompanionResponse,
+    CompatibilityProfilesResponse,
+    ConnectionCreateBody,
+    ConnectionDisconnectResponse,
+    ConnectionListResponse,
+    ConnectionResponse,
+    ConsentRecordResponse,
+    ConsentWriteBody,
+    DailyInsightResponse,
+    DeviceCapabilitiesResponse,
+    EmergencyResourcesResponse,
+    FeatureKillBody,
+    FeatureKillResponse,
+    FeaturePolicyDraftBody,
+    FeaturePolicyResponse,
+    FeedbackBody,
+    FhirIpsBundleResponse,
+    ForecastBundleResponse,
+    ForecastEvidenceResponse,
+    GlobalKillSwitchBody,
+    GlobalKillSwitchResponse,
+    InsightEvidenceResponse,
+    InsightFeedbackBody,
+    InsightFeedbackResponse,
+    LocaleListResponse,
+    LocalePublishBody,
+    LocalePublishResponse,
+    LocalizationManifestResponse,
+    MarketCapabilitiesResponse,
+    MarketDraftBody,
+    MarketLifecycleResponse,
+    MarketSuspendBody,
+    ModelApprovalBody,
+    ModelApprovalResponse,
+    ObservationBatchBody,
+    ObservationIngestResponse,
+    ObservationListResponse,
+    PhimStateResponse,
+    PlanCatalogResponse,
+    PlanPublishResponse,
+    PreferencesPatchBody,
+    PrivacyDeleteResponse,
+    PrivacyJobResponse,
+    PrivacyRequestBody,
+    QuotaReserveBody,
+    ReleaseRecordResponse,
+    ReleaseRegisterBody,
+    RelationshipsResponse,
+    SubscriptionResponse,
+    SyncJobCreateBody,
+    SyncJobResponse,
+    TravelContextBody,
+    WebhookReceiptResponse,
 )
 from connector_contracts.sdk import DeviceContext
 from entitlement_contracts.models import PolicyDecision, PolicyRequest, ProblemDetail
@@ -54,48 +127,6 @@ class RegionalServices:
     interoperability: InteroperabilityPort
     webhook_verifier: WebhookSignatureVerifier = field(default_factory=WebhookSignatureVerifier)
     release_control: ReleaseControlPlaneService = field(default_factory=ReleaseControlPlaneService)
-
-
-class ConsentWriteBody(BaseModel):
-    purpose: str = Field(min_length=1)
-    scopes: list[str] = Field(default_factory=list)
-    policy_version: str = "v1.6-synthetic"
-    granted: bool = True
-
-
-class PrivacyRequestBody(BaseModel):
-    scope: str = "all"
-
-
-class ObservationBatchBody(BaseModel):
-    observations: list[CanonicalObservation]
-
-
-class FeedbackBody(BaseModel):
-    useful: bool
-    completed: bool = False
-
-
-class CompanionMessageBody(BaseModel):
-    text: str = Field(min_length=1)
-
-
-class PreferencesPatchBody(BaseModel):
-    ui_locale: str | None = None
-    conversation_locale: str | None = None
-
-
-class TravelContextBody(BaseModel):
-    current_country: str = Field(min_length=2, max_length=2)
-    iana_timezone: str = Field(min_length=1)
-
-
-class QuotaReserveBody(BaseModel):
-    subject_id: str
-    feature_key: str
-    request_id: str
-    units: int = 1
-    quota_limit: int = 10
 
 
 def _problem(status_code: int, code: str, detail: str, request: Request, *, retryable: bool = False) -> JSONResponse:
@@ -194,7 +225,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         )
 
     # --- Consent & Privacy ---
-    @app.post("/v1/consents", response_model=None)
+    @app.post("/v1/consents", response_model=ConsentRecordResponse)
     def record_consent(
         body: ConsentWriteBody,
         request: Request,
@@ -234,7 +265,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         )
         return res
 
-    @app.post("/v1/privacy/export", response_model=None)
+    @app.post("/v1/privacy/export", response_model=PrivacyJobResponse)
     def privacy_export(
         body: PrivacyRequestBody,
         request: Request,
@@ -248,7 +279,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         t_id, _acc, s_id = auth
         return services.consent.request_privacy_job(t_id, s_id, "EXPORT", body.scope)
 
-    @app.post("/v1/privacy/delete", response_model=None)
+    @app.post("/v1/privacy/delete", response_model=PrivacyDeleteResponse)
     def privacy_delete(
         body: PrivacyRequestBody,
         request: Request,
@@ -265,21 +296,21 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         services.ai_gateway.clear_history(t_id, s_id)
         return {**job, **purge_res}
 
-    @app.get("/v1/jobs/{job_id}", response_model=None)
+    @app.get("/v1/jobs/{id}", response_model=PrivacyJobResponse)
     def get_job(
-        job_id: str,
+        id: str,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
     ) -> dict[str, Any] | JSONResponse:
         if not x_actor_tenant_id:
             return _problem(401, "UNAUTHENTICATED", "Tenant header required.", request)
-        job = services.consent.get_privacy_job(x_actor_tenant_id, job_id)
+        job = services.consent.get_privacy_job(x_actor_tenant_id, id)
         if job is None:
             return _problem(404, "JOB_NOT_FOUND", "Privacy job not found.", request)
         return job
 
     # --- Devices & Ingestion ---
-    @app.post("/v1/devices/discover", response_model=None)
+    @app.post("/v1/devices/discover", response_model=DeviceCapabilitiesResponse)
     def discover_device(
         ctx: DeviceContext,
         request: Request,
@@ -295,9 +326,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         tc = _get_ctx(t_id, s_id)
         return services.device_platform.discover_and_register(ctx, tc.current_country, capability)
 
-    @app.get("/v1/devices/{device_id}/capabilities", response_model=None)
+    @app.get("/v1/devices/{id}/capabilities", response_model=DeviceCapabilitiesResponse)
     def device_capabilities(
-        device_id: str,
+        id: str,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
         x_actor_account_id: str | None = Header(default=None),
@@ -307,9 +338,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         if isinstance(auth, JSONResponse):
             return auth
         _t_id, _acc, s_id = auth
-        return services.device_platform.get_capabilities_manifest(s_id, device_id)
+        return services.device_platform.get_capabilities_manifest(s_id, id)
 
-    @app.post("/v1/observations/batch", response_model=None)
+    @app.post("/v1/observations/batch", response_model=ObservationIngestResponse)
     def ingest_observations_batch(
         body: ObservationBatchBody,
         request: Request,
@@ -332,7 +363,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             observations=body.observations,
         )
 
-    @app.get("/v1/observations", response_model=None)
+    @app.get("/v1/observations", response_model=ObservationListResponse)
     def list_observations(
         request: Request,
         metric: str | None = Query(default=None),
@@ -348,7 +379,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         return {"count": len(obs), "observations": [o.model_dump(mode="json") for o in obs]}
 
     # --- Intelligence, PHIM, Forecasts, Actions & Companion ---
-    @app.get("/v1/baselines/{metric}", response_model=None)
+    @app.get("/v1/baselines/{metric}", response_model=BaselineResponse)
     def get_baseline(
         metric: str,
         request: Request,
@@ -371,7 +402,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             cutoff=datetime.now(timezone.utc),
         )
 
-    @app.get("/v1/state", response_model=None)
+    @app.get("/v1/state", response_model=PhimStateResponse)
     def get_phim_state(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -395,7 +426,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             travel_context={"current_country": tc.current_country, "iana_timezone": tc.iana_timezone},
         )
 
-    @app.get("/v1/insights/today", response_model=None)
+    @app.get("/v1/insights/today", response_model=DailyInsightResponse)
     def get_today_insight(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -411,7 +442,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return _problem(403, "CONSENT_REQUIRED", "Explicit analysis consent required.", request)
         return services.intelligence.get_today_insight(t_id, s_id, datetime.now(timezone.utc))
 
-    @app.get("/v1/forecasts", response_model=None)
+    @app.get("/v1/forecasts", response_model=ForecastBundleResponse)
     def get_forecasts(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -430,7 +461,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             gate_g4_passed=g4_ok,
         )
 
-    @app.get("/v1/actions/today", response_model=None)
+    @app.get("/v1/actions/today", response_model=ActionsTodayResponse)
     def get_actions(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -446,9 +477,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         )
         return {"actions": actions}
 
-    @app.post("/v1/actions/{action_id}/feedback", response_model=None)
+    @app.post("/v1/actions/{id}/feedback", response_model=ActionFeedbackResponse)
     def post_action_feedback(
-        action_id: str,
+        id: str,
         body: FeedbackBody,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -462,13 +493,13 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         return services.intelligence.record_action_feedback(
             tenant_id=t_id,
             subject_id=s_id,
-            action_id=action_id,
+            action_id=id,
             useful=body.useful,
             completed=body.completed,
             cutoff=datetime.now(timezone.utc),
         )
 
-    @app.post("/v1/companion/messages", response_model=None)
+    @app.post("/v1/companion/messages", response_model=CompanionResponse)
     def companion_message(
         body: CompanionMessageBody,
         request: Request,
@@ -495,7 +526,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             cutoff=datetime.now(timezone.utc),
         )
 
-    @app.delete("/v1/companion/history", response_model=None)
+    @app.delete("/v1/companion/history", response_model=CompanionHistoryClearResponse)
     def delete_companion_history(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -509,11 +540,11 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         return services.ai_gateway.clear_history(t_id, s_id)
 
     # --- Commercial ---
-    @app.get("/v1/plans")
+    @app.get("/v1/plans", response_model=PlanCatalogResponse)
     def list_plans(market_code: str = Query(default="IN")) -> dict[str, Any]:
         return services.commercial.list_plans(market_code.upper())
 
-    @app.get("/v1/me/subscription", response_model=None)
+    @app.get("/v1/me/subscription", response_model=SubscriptionResponse)
     def my_subscription(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -523,7 +554,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return _problem(401, "UNAUTHENTICATED", "Tenant and account headers required.", request)
         return services.commercial.get_subscription(x_actor_tenant_id, x_actor_account_id)
 
-    @app.get("/v1/me/capabilities", response_model=None)
+    @app.get("/v1/me/capabilities", response_model=CapabilitiesManifestResponse)
     def my_capabilities(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -566,9 +597,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             decisions[fkey] = dec.model_dump(mode="json")
         return {"revision": 1, "entitlement_revision": 1, "features": decisions}
 
-    @app.post("/v1/billing/verify", response_model=None)
+    @app.post("/v1/billing/verify", response_model=SubscriptionResponse)
     def verify_billing(
-        payload: dict[str, Any],
+        payload: BillingVerifyBody,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
         x_actor_account_id: str | None = Header(default=None),
@@ -579,15 +610,15 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return auth
         t_id, acc_id, s_id = auth
         try:
-            return services.commercial.verify_purchase(t_id, acc_id, s_id, payload)
+            return services.commercial.verify_purchase(t_id, acc_id, s_id, payload.model_dump())
         except PermissionError as exc:
             return _problem(403, "BILLING_CONFLICT", str(exc), request)
         except ValueError as exc:
             return _problem(422, "INVALID_PRODUCT", str(exc), request)
 
-    @app.post("/v1/billing/restore", response_model=None)
+    @app.post("/v1/billing/restore", response_model=BillingRestoreResponse)
     def restore_billing(
-        payload: dict[str, Any],
+        payload: BillingRestoreBody,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
         x_actor_account_id: str | None = Header(default=None),
@@ -598,12 +629,12 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return auth
         t_id, acc_id, s_id = auth
         try:
-            return services.commercial.restore_purchases(t_id, acc_id, s_id, payload)
+            return services.commercial.restore_purchases(t_id, acc_id, s_id, payload.model_dump())
         except PermissionError as exc:
             return _problem(403, "RESTORE_OWNERSHIP_CONFLICT", str(exc), request)
 
     # --- Global Context, Localization & Interoperability ---
-    @app.get("/v1/me/global-context", response_model=None)
+    @app.get("/v1/me/global-context", response_model=TrustedContext)
     def get_global_context(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -616,7 +647,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         t_id, _acc, s_id = auth
         return _get_ctx(t_id, s_id).model_dump(mode="json")
 
-    @app.patch("/v1/me/preferences", response_model=None)
+    @app.patch("/v1/me/preferences", response_model=TrustedContext)
     def patch_preferences(
         body: PreferencesPatchBody,
         request: Request,
@@ -636,7 +667,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         contexts[(t_id, s_id)] = updated
         return updated.model_dump(mode="json")
 
-    @app.post("/v1/me/travel-context", response_model=None)
+    @app.post("/v1/me/travel-context", response_model=TrustedContext)
     def update_travel_context(
         body: TravelContextBody,
         request: Request,
@@ -659,25 +690,25 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         contexts[(t_id, s_id)] = updated
         return updated.model_dump(mode="json")
 
-    @app.get("/v1/locales")
+    @app.get("/v1/locales", response_model=LocaleListResponse)
     def list_locales() -> dict[str, Any]:
         packs_dir = services.repo_root / "localization" / "locale-packs"
         tags = sorted(p.stem for p in packs_dir.glob("*.json"))
         return {"locales": tags}
 
-    @app.get("/v1/localization/manifest", response_model=None)
+    @app.get("/v1/localization/manifest", response_model=LocalizationManifestResponse)
     def localization_manifest(locale: str = Query(default="en-IN"), request: Request = None) -> dict[str, Any] | JSONResponse:  # type: ignore[assignment]
         pack_path = services.repo_root / "localization" / "locale-packs" / f"{locale}.json"
         if not pack_path.is_file():
             return _problem(404, "LOCALE_PACK_NOT_FOUND", f"No pack for locale {locale}.", request)
         return json.loads(pack_path.read_text(encoding="utf-8"))
 
-    @app.get("/v1/emergency-resources")
+    @app.get("/v1/emergency-resources", response_model=EmergencyResourcesResponse)
     def emergency_resources(market_code: str = Query(default="IN")) -> dict[str, Any]:
         m = _load_market(market_code)
         return {"market_code": market_code.upper(), "resources": [m.get("emergency_resource", {})]}
 
-    @app.post("/v1/health-summary/export", response_model=None)
+    @app.post("/v1/health-summary/export", response_model=FhirIpsBundleResponse)
     def export_health_summary(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -701,9 +732,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         )
 
     # --- Clinical Workstreams (ALL GATED / DENIED BY DEFAULT) ---
-    @app.post("/v1/clinical/ecg", response_model=None)
+    @app.post("/v1/clinical/ecg", response_model=ClinicalWorkstreamResponse)
     def clinical_ecg(
-        payload: dict[str, Any],
+        payload: ClinicalEcgRequestBody,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
         x_actor_account_id: str | None = Header(default=None),
@@ -714,14 +745,14 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return auth
         t_id, _acc, s_id = auth
         approved = services.gate_registry.evaluate("G-CL-ECG").allowed
-        res = services.clinical.submit_ecg(t_id, s_id, payload, approved)
+        res = services.clinical.submit_ecg(t_id, s_id, payload.model_dump(), approved)
         if res.get("status") == "NOT_APPROVED":
             return _problem(403, "CLINICAL_GATE_NOT_PASSED", str(res.get("reason_code")), request)
         return res
 
-    @app.post("/v1/clinical/medications", response_model=None)
+    @app.post("/v1/clinical/medications", response_model=ClinicalWorkstreamResponse)
     def clinical_medications(
-        payload: dict[str, Any],
+        payload: ClinicalMedicationRequestBody,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
         x_actor_account_id: str | None = Header(default=None),
@@ -732,14 +763,14 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return auth
         t_id, _acc, s_id = auth
         approved = services.gate_registry.evaluate("G-CL-M").allowed
-        res = services.clinical.record_medication(t_id, s_id, payload, approved)
+        res = services.clinical.record_medication(t_id, s_id, payload.model_dump(), approved)
         if res.get("status") == "NOT_APPROVED":
             return _problem(403, "CLINICAL_GATE_NOT_PASSED", str(res.get("reason_code")), request)
         return res
 
-    @app.post("/v1/clinical/monitoring/sessions", response_model=None)
+    @app.post("/v1/clinical/monitoring/sessions", response_model=ClinicalWorkstreamResponse)
     def clinical_monitoring(
-        payload: dict[str, Any],
+        payload: ClinicalMonitoringSessionBody,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
         x_actor_account_id: str | None = Header(default=None),
@@ -750,12 +781,12 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return auth
         t_id, _acc, s_id = auth
         approved = services.gate_registry.evaluate("G-CL-E").allowed
-        res = services.clinical.manage_monitoring_session(t_id, s_id, payload, approved)
+        res = services.clinical.manage_monitoring_session(t_id, s_id, payload.model_dump(), approved)
         if res.get("status") == "NOT_APPROVED":
             return _problem(403, "CLINICAL_GATE_NOT_PASSED", str(res.get("reason_code")), request)
         return res
 
-    @app.get("/v1/clinical/risk/{target}", response_model=None)
+    @app.get("/v1/clinical/risk/{target}", response_model=ClinicalWorkstreamResponse)
     def clinical_risk(
         target: str,
         request: Request,
@@ -774,7 +805,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         return res
 
     # --- Connections, Sync Jobs, Relationships, Evidence & Market Capabilities ---
-    @app.get("/v1/connections", response_model=None)
+    @app.get("/v1/connections", response_model=ConnectionListResponse)
     def list_connections(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -787,9 +818,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         t_id, _acc, s_id = auth
         return {"connections": services.device_platform.list_connections(t_id, s_id)}
 
-    @app.post("/v1/connections", response_model=None)
+    @app.post("/v1/connections", response_model=ConnectionResponse)
     def create_connection(
-        payload: dict[str, Any],
+        payload: ConnectionCreateBody,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
         x_actor_account_id: str | None = Header(default=None),
@@ -802,10 +833,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         consented, _ = services.consent.is_consented(t_id, s_id, "sync")
         if not consented:
             return _problem(403, "CONSENT_REQUIRED", "Explicit sync consent required to connect a source.", request)
-        provider = str(payload.get("provider", "synthetic-adapter-A"))
-        return services.device_platform.create_connection(t_id, s_id, provider)
+        return services.device_platform.create_connection(t_id, s_id, payload.provider)
 
-    @app.delete("/v1/connections/{id}", response_model=None)
+    @app.delete("/v1/connections/{id}", response_model=ConnectionDisconnectResponse)
     def delete_connection(
         id: str,
         request: Request,
@@ -819,9 +849,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         t_id, _acc, s_id = auth
         return services.device_platform.disconnect_connection(t_id, s_id, id)
 
-    @app.post("/v1/sync/jobs", response_model=None)
+    @app.post("/v1/sync/jobs", response_model=SyncJobResponse)
     def run_sync_job(
-        payload: dict[str, Any],
+        payload: SyncJobCreateBody,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
         x_actor_account_id: str | None = Header(default=None),
@@ -834,17 +864,16 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         consented, epoch = services.consent.is_consented(t_id, s_id, "sync")
         if not consented:
             return _problem(403, "CONSENT_REQUIRED", "Explicit sync consent required.", request)
-        conn_id = str(payload.get("connection_id", "default-conn"))
         return services.device_platform.run_sync_job(
             tenant_id=t_id,
             subject_id=s_id,
-            connection_id=conn_id,
+            connection_id=payload.connection_id,
             consent_granted=consented,
             consent_epoch=epoch,
             cutoff=datetime.now(timezone.utc),
         )
 
-    @app.get("/v1/relationships", response_model=None)
+    @app.get("/v1/relationships", response_model=RelationshipsResponse)
     def get_relationships(
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
@@ -860,7 +889,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return _problem(403, "CONSENT_REQUIRED", "Explicit analysis consent required.", request)
         return services.intelligence.get_relationships(t_id, s_id, datetime.now(timezone.utc))
 
-    @app.get("/v1/insights/{id}/evidence", response_model=None)
+    @app.get("/v1/insights/{id}/evidence", response_model=InsightEvidenceResponse)
     def get_insight_evidence(
         id: str,
         request: Request,
@@ -874,7 +903,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         t_id, _acc, s_id = auth
         return services.intelligence.get_insight_evidence(t_id, s_id, id, datetime.now(timezone.utc))
 
-    @app.get("/v1/markets/{code}/capabilities", response_model=None)
+    @app.get("/v1/markets/{code}/capabilities", response_model=MarketCapabilitiesResponse)
     def market_capabilities(code: str) -> dict[str, Any]:
         m = _load_market(code)
         approved = str(m.get("status", "DRAFT")) in {"APPROVED", "APPROVED_SCOPE", "STAGED", "ACTIVE"}
@@ -886,7 +915,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             "supported_locales": m.get("supported_locales", []),
         }
 
-    @app.get("/v1/clinical/knowledge", response_model=None)
+    @app.get("/v1/clinical/knowledge", response_model=ClinicalKnowledgeResponse)
     def clinical_knowledge(market_code: str = Query(default="IN")) -> dict[str, Any]:
         m = _load_market(market_code)
         return {
@@ -896,7 +925,16 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         }
 
     # --- Signed Provider Webhooks ---
-    @app.post("/v1/webhooks/apple", response_model=None)
+    @app.post(
+        "/v1/webhooks/apple",
+        response_model=WebhookReceiptResponse,
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ProviderWebhookBody"}}},
+            }
+        },
+    )
     async def webhook_apple(
         request: Request,
         x_provider_signature: str | None = Header(default=None),
@@ -913,7 +951,16 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return {"status": "DUPLICATE_IGNORED", "event_id": event_id}
         return services.commercial.handle_provider_webhook("apple", payload)
 
-    @app.post("/v1/webhooks/google", response_model=None)
+    @app.post(
+        "/v1/webhooks/google",
+        response_model=WebhookReceiptResponse,
+        openapi_extra={
+            "requestBody": {
+                "required": True,
+                "content": {"application/json": {"schema": {"$ref": "#/components/schemas/ProviderWebhookBody"}}},
+            }
+        },
+    )
     async def webhook_google(
         request: Request,
         x_provider_signature: str | None = Header(default=None),
@@ -931,10 +978,10 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         return services.commercial.handle_provider_webhook("google", payload)
 
     # --- Admin Control Plane (MFA + Scoped RBAC Enforced) ---
-    @app.post("/v1/admin/features/{key}/kill", response_model=None)
+    @app.post("/v1/admin/features/{key}/kill", response_model=FeatureKillResponse)
     def admin_kill_feature(
         key: str,
-        payload: dict[str, Any],
+        payload: FeatureKillBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -946,14 +993,14 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         )
         if not ok:
             return _problem(code, reason, "Admin MFA and authorized role required.", request)
-        active = bool(payload.get("killed", True))
+        active = payload.killed
         if active:
             killed_features.add(key)
         else:
             killed_features.discard(key)
         return {"feature_key": key, "killed": active, "killed_features": sorted(killed_features)}
 
-    @app.get("/v1/admin/compatibility", response_model=None)
+    @app.get("/v1/admin/compatibility", response_model=CompatibilityProfilesResponse)
     def admin_compatibility(
         request: Request,
         x_admin_role: str | None = Header(default=None),
@@ -968,10 +1015,10 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return _problem(code, reason, "Admin MFA and authorized role required.", request)
         return {"profiles": services.device_platform.list_compatibility_profiles()}
 
-    @app.post("/v1/admin/cohorts/{id}/promote", response_model=None)
+    @app.post("/v1/admin/cohorts/{id}/promote", response_model=CohortPointerResponse)
     def admin_promote_cohort(
         id: str,
-        payload: dict[str, Any],
+        payload: CohortPromoteBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -986,13 +1033,13 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         try:
             return services.device_platform.promote_cohort(
                 id,
-                int(payload.get("expected_generation", 0)),
-                str(payload.get("artifact_digest", "")),
+                payload.expected_generation,
+                payload.artifact_digest,
             )
         except Exception as exc:
             return _problem(409, "STALE_GENERATION_CONFLICT", str(exc), request)
 
-    @app.post("/v1/admin/cohorts/{id}/rollback", response_model=None)
+    @app.post("/v1/admin/cohorts/{id}/rollback", response_model=CohortPointerResponse)
     def admin_rollback_cohort(
         id: str,
         request: Request,
@@ -1008,9 +1055,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return _problem(code, reason, "Admin MFA and authorized role required.", request)
         return services.device_platform.rollback_cohort(id)
 
-    @app.post("/v1/admin/plans", response_model=None)
+    @app.post("/v1/admin/plans", response_model=PlanPublishResponse)
     def admin_create_plan(
-        payload: dict[str, Any],
+        payload: AdminPlanCreateBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1023,14 +1070,14 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         if not ok:
             return _problem(code, reason, "Admin MFA and product_admin role required.", request)
         try:
-            return services.commercial.create_or_publish_plan(payload)
+            return services.commercial.create_or_publish_plan(payload.model_dump())
         except Exception as exc:
             return _problem(409, "STALE_PLAN_REVISION", str(exc), request)
 
-    @app.post("/v1/admin/plans/{plan_id}/publish", response_model=None)
+    @app.post("/v1/admin/plans/{plan_id}/publish", response_model=PlanPublishResponse)
     def admin_publish_plan(
         plan_id: str,
-        payload: dict[str, Any],
+        payload: AdminPlanPublishBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1043,12 +1090,12 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         if not ok:
             return _problem(code, reason, "Admin MFA and product_admin role required.", request)
         try:
-            return services.commercial.create_or_publish_plan({**payload, "plan_id": plan_id})
+            return services.commercial.create_or_publish_plan({**payload.model_dump(), "plan_id": plan_id})
         except Exception as exc:
             return _problem(409, "STALE_PLAN_REVISION", str(exc), request)
 
     # --- Remaining 14 OpenAPI Operations (65/65 Complete Coverage) ---
-    @app.get("/v1/forecasts/{id}/evidence", response_model=None)
+    @app.get("/v1/forecasts/{id}/evidence", response_model=ForecastEvidenceResponse)
     def get_forecast_evidence(
         id: str,
         request: Request,
@@ -1069,9 +1116,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             gate_g4_passed=g4_ok,
         )
 
-    @app.post("/v1/feedback", response_model=None)
+    @app.post("/v1/feedback", response_model=InsightFeedbackResponse)
     def post_insight_feedback(
-        payload: dict[str, Any],
+        payload: InsightFeedbackBody,
         request: Request,
         x_actor_tenant_id: str | None = Header(default=None),
         x_actor_account_id: str | None = Header(default=None),
@@ -1084,15 +1131,15 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         return services.intelligence.record_insight_feedback(
             tenant_id=t_id,
             subject_id=s_id,
-            insight_id=str(payload.get("insight_id", "")),
-            useful=bool(payload.get("useful", True)),
-            action_status=str(payload.get("action_status", "acknowledged")),
+            insight_id=payload.insight_id,
+            useful=payload.useful,
+            action_status=payload.action_status,
             cutoff=datetime.now(timezone.utc),
         )
 
-    @app.post("/internal/kill-switch", response_model=None)
+    @app.post("/internal/kill-switch", response_model=GlobalKillSwitchResponse)
     def internal_kill_switch(
-        payload: dict[str, Any],
+        payload: GlobalKillSwitchBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1104,25 +1151,23 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         )
         if not ok:
             return _problem(code, reason, "Admin MFA and authorized role required.", request)
-        target_key = str(payload.get("target_key", ""))
-        killed = bool(payload.get("killed", True))
         try:
             res = services.release_control.toggle_global_kill_switch(
-                target_key=target_key,
-                killed=killed,
-                reason=str(payload.get("reason", "operational_safety")),
+                target_key=payload.target_key,
+                killed=payload.killed,
+                reason=payload.reason,
             )
-            if killed:
-                killed_features.add(target_key)
+            if payload.killed:
+                killed_features.add(payload.target_key)
             else:
-                killed_features.discard(target_key)
+                killed_features.discard(payload.target_key)
             return res
         except PermissionError as exc:
             return _problem(403, "SAFETY_EXEMPT_FEATURE", str(exc), request)
 
-    @app.post("/internal/model-approvals", response_model=None)
+    @app.post("/internal/model-approvals", response_model=ModelApprovalResponse)
     def internal_model_approvals(
-        payload: dict[str, Any],
+        payload: ModelApprovalBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1135,21 +1180,21 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         )
         if not ok:
             return _problem(code, reason, "Admin MFA and ML/Clinical reviewer role required.", request)
-        reviewer = x_admin_actor or str(payload.get("reviewer_id", ""))
+        reviewer = x_admin_actor or (payload.reviewer_id or "")
         try:
             return services.release_control.submit_model_approval(
-                model_digest=str(payload["model_digest"]),
-                target=str(payload["target"]),
-                author_id=str(payload["author_id"]),
+                model_digest=payload.model_digest,
+                target=payload.target,
+                author_id=payload.author_id,
                 reviewer_id=reviewer,
             )
         except PermissionError as exc:
             return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
 
-    @app.post("/v1/admin/approvals/{id}/revoke", response_model=None)
+    @app.post("/v1/admin/approvals/{id}/revoke", response_model=ModelApprovalResponse)
     def admin_revoke_approval(
         id: str,
-        payload: dict[str, Any],
+        payload: ApprovalRevokeBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1166,15 +1211,15 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return services.release_control.revoke_approval(
                 approval_id=id,
                 actor_id=x_admin_actor or "admin-actor",
-                reason=str(payload.get("reason", "safety_revocation")),
+                reason=payload.reason,
             )
         except KeyError as exc:
             return _problem(404, "APPROVAL_NOT_FOUND", str(exc), request)
 
-    @app.patch("/v1/admin/features/{key}", response_model=None)
+    @app.patch("/v1/admin/features/{key}", response_model=FeaturePolicyResponse)
     def admin_draft_feature_policy(
         key: str,
-        payload: dict[str, Any],
+        payload: FeaturePolicyDraftBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1189,12 +1234,12 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return _problem(code, reason, "Admin MFA and authorized role required.", request)
         return services.release_control.draft_feature_policy(
             feature_key=key,
-            author_id=x_admin_actor or str(payload.get("author_id", "author-1")),
-            rollout_pct=int(payload.get("rollout_pct", 10)),
-            market_scope=list(payload.get("market_scope", ["IN"])),
+            author_id=x_admin_actor or payload.author_id,
+            rollout_pct=payload.rollout_pct,
+            market_scope=payload.market_scope,
         )
 
-    @app.post("/v1/admin/policies/{id}/approve", response_model=None)
+    @app.post("/v1/admin/policies/{id}/approve", response_model=FeaturePolicyResponse)
     def admin_approve_policy(
         id: str,
         request: Request,
@@ -1216,7 +1261,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         except PermissionError as exc:
             return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
 
-    @app.post("/v1/admin/policies/{id}/rollback", response_model=None)
+    @app.post("/v1/admin/policies/{id}/rollback", response_model=FeaturePolicyResponse)
     def admin_rollback_policy(
         id: str,
         request: Request,
@@ -1236,9 +1281,9 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         except KeyError as exc:
             return _problem(404, "POLICY_NOT_FOUND", str(exc), request)
 
-    @app.post("/v1/admin/releases", response_model=None)
+    @app.post("/v1/admin/releases", response_model=ReleaseRecordResponse)
     def admin_register_release(
-        payload: dict[str, Any],
+        payload: ReleaseRegisterBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1252,12 +1297,12 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         if not ok:
             return _problem(code, reason, "Admin MFA and release_operator role required.", request)
         return services.release_control.register_release(
-            component=str(payload["component"]),
-            artifact_digest=str(payload["artifact_digest"]),
-            author_id=x_admin_actor or str(payload.get("author_id", "release-author")),
+            component=payload.component,
+            artifact_digest=payload.artifact_digest,
+            author_id=x_admin_actor or payload.author_id,
         )
 
-    @app.post("/v1/admin/releases/{id}/approve", response_model=None)
+    @app.post("/v1/admin/releases/{id}/approve", response_model=ReleaseRecordResponse)
     def admin_approve_release(
         id: str,
         request: Request,
@@ -1279,10 +1324,10 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         except PermissionError as exc:
             return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
 
-    @app.post("/v1/admin/locales/{tag}/publish", response_model=None)
+    @app.post("/v1/admin/locales/{tag}/publish", response_model=LocalePublishResponse)
     def admin_publish_locale(
         tag: str,
-        payload: dict[str, Any],
+        payload: LocalePublishBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1298,17 +1343,17 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         try:
             return services.release_control.publish_locale_pack(
                 locale_tag=tag,
-                pack_version=str(payload.get("pack_version", "0.1.0-synthetic")),
-                content_sha256=str(payload.get("content_sha256", "")),
-                author_id=str(payload.get("author_id", "translator-1")),
+                pack_version=payload.pack_version,
+                content_sha256=payload.content_sha256,
+                author_id=payload.author_id,
                 reviewer_id=x_admin_actor or "linguist-reviewer",
             )
         except PermissionError as exc:
             return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
 
-    @app.post("/v1/admin/markets", response_model=None)
+    @app.post("/v1/admin/markets", response_model=MarketLifecycleResponse)
     def admin_draft_market(
-        payload: dict[str, Any],
+        payload: MarketDraftBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1322,12 +1367,12 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         if not ok:
             return _problem(code, reason, "Admin MFA and regulatory/release role required.", request)
         return services.release_control.draft_market(
-            market_code=str(payload["market_code"]),
-            author_id=x_admin_actor or str(payload.get("author_id", "market-author")),
-            default_cell=str(payload.get("default_cell", "cell-in-synthetic")),
+            market_code=payload.market_code,
+            author_id=x_admin_actor or payload.author_id,
+            default_cell=payload.default_cell,
         )
 
-    @app.post("/v1/admin/markets/{code}/publish", response_model=None)
+    @app.post("/v1/admin/markets/{code}/publish", response_model=MarketLifecycleResponse)
     def admin_publish_market(
         code: str,
         request: Request,
@@ -1351,10 +1396,10 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         except PermissionError as exc:
             return _problem(403, "SELF_APPROVAL_PROHIBITED", str(exc), request)
 
-    @app.post("/v1/admin/markets/{code}/suspend", response_model=None)
+    @app.post("/v1/admin/markets/{code}/suspend", response_model=MarketLifecycleResponse)
     def admin_suspend_market(
         code: str,
-        payload: dict[str, Any],
+        payload: MarketSuspendBody,
         request: Request,
         x_admin_role: str | None = Header(default=None),
         x_admin_mfa: str | None = Header(default=None),
@@ -1370,7 +1415,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
         return services.release_control.suspend_market(
             market_code=code,
             actor_id=x_admin_actor or "safety-lead",
-            reason=str(payload.get("reason", "regulatory_suspension")),
+            reason=payload.reason,
         )
 
     ui_dir = services.repo_root / "apps" / "mobile" / "web-preview"
