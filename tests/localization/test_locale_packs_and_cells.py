@@ -5,10 +5,18 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import sys
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "checks"))
+from _paths import REPO_ROOT, ensure_paths
+
+ensure_paths()
+
+from tz_engine.temporal import DstStatus, TemporalEngine
+
 PLACEHOLDER_RE = re.compile(r"\{([a-zA-Z0-9_]+)\}")
 
 
@@ -51,6 +59,22 @@ class TestLocalePacksAndCells(unittest.TestCase):
             self.assertFalse(cell["cross_region_failover_allowed"])
             self.assertFalse(cell["cross_region_replication_allowed"])
         self.assertNotEqual(in_cell["kms_key_alias"], eu_cell["kms_key_alias"])
+
+    def test_temporal_engine_dst_23h_25h_fold_gap_and_dateline(self) -> None:
+        te = TemporalEngine()
+        # Spring forward 2026-03-08 in America/New_York -> 23h local day and 02:30 gap
+        spring = te.resolve_local_day(datetime(2026, 3, 8, 12, 0, tzinfo=timezone.utc), "America/New_York")
+        self.assertEqual(spring["day_length_hours"], 23.0)
+        self.assertEqual(te.classify_wall_time(datetime(2026, 3, 8, 2, 30), "America/New_York"), DstStatus.NONEXISTENT_GAP)
+
+        # Fall back 2026-11-01 in America/New_York -> 25h local day and 01:30 fold
+        fall = te.resolve_local_day(datetime(2026, 11, 1, 12, 0, tzinfo=timezone.utc), "America/New_York")
+        self.assertEqual(fall["day_length_hours"], 25.0)
+        self.assertEqual(te.classify_wall_time(datetime(2026, 11, 1, 1, 30), "America/New_York"), DstStatus.AMBIGUOUS_FOLD)
+
+        # Sleep wake-day assignment across UTC midnight
+        wake_day = te.resolve_sleep_wake_day(datetime(2026, 12, 17, 22, 0, tzinfo=timezone.utc), "Asia/Kolkata")
+        self.assertEqual(wake_day.isoformat(), "2026-12-18")
 
 
 if __name__ == "__main__":

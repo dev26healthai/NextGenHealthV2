@@ -6,6 +6,7 @@ import sys
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
@@ -14,8 +15,12 @@ from _paths import REPO_ROOT, ensure_paths
 
 ensure_paths()
 
+from consent_service.service import ConsentService
 from entitlement_contracts.models import FeatureGrant, PolicyRequest
+from event_bus.bus import EventBus
+from event_contracts.envelope import EventEnvelope
 from global_context.context import TrustedContext, with_locale_preference, with_travel_context
+from identity_service.service import IdentityService, UnderageOnboardingError
 from policy_engine.api import create_app
 from policy_engine.evaluator import PolicyEvaluator
 
@@ -189,6 +194,80 @@ class TestPolicyAndRLS(unittest.TestCase):
         self.assertIn("FORCE ROW LEVEL SECURITY", schema_sql)
         self.assertIn("ENABLE ROW LEVEL SECURITY", global_sql)
         self.assertIn("FORCE ROW LEVEL SECURITY", global_sql)
+
+    def test_identity_underage_rejection_and_payer_subject_separation(self) -> None:
+        ident = IdentityService()
+        with self.assertRaises(UnderageOnboardingError):
+            ident.register_adult_account(
+                tenant_id="t1", account_id="acc-u18", subject_id="subj-u18", age_years=17
+            )
+        self.assertIsNone(ident.get_subject("t1", "subj-u18"))
+
+        # Payer A funds Subject B (linked to Account B), cannot read B without explicit delegation (TMTS10)
+        ident.register_adult_account(
+            tenant_id="t1", account_id="acc-B", subject_id="subj-B", age_years=30, billing_customer_id="payer-A"
+        )
+        self.assertTrue(ident.can_access_subject_health("t1", "acc-B", "subj-B"))
+        self.assertFalse(ident.can_access_subject_health("t1", "acc-A", "subj-B"))
+        ident.grant_delegated_access("t1", "subj-B", "acc-A")
+        self.assertTrue(ident.can_access_subject_health("t1", "acc-A", "subj-B"))
+        ident.revoke_delegated_access("t1", "subj-B", "acc-A")
+        self.assertFalse(ident.can_access_subject_health("t1", "acc-A", "subj-B"))
+
+    def test_consent_epoch_revocation_and_event_bus_priority_dedup_dlq(self) -> None:
+        cs = ConsentService()
+        g1 = cs.grant_consent("t1", "s1", "sync", ["rhr"], "v1.6")
+        self.assertEqual(g1["epoch"], 1)
+        self.assertTrue(cs.is_consented("t1", "s1", "sync")[0])
+        rev = cs.revoke_consent("t1", "s1", "sync")
+        self.assertEqual(rev["epoch"], 2)
+        self.assertFalse(cs.is_consented("t1", "s1", "sync")[0])
+        job = cs.request_privacy_job("t1", "s1", "DELETE", "all")
+        self.assertTrue(cs.is_deleted("t1", "s1"))
+        self.assertEqual(cs.get_privacy_job("t1", str(job["job_id"]))["state"], "SUCCEEDED")  # type: ignore[index]
+
+        bus = EventBus()
+        now = datetime(2026, 12, 17, 12, 0, tzinfo=timezone.utc)
+
+        def make_env(eid: str, rev: int, etype: str = "ObservationUpserted") -> EventEnvelope:
+            return EventEnvelope(
+                event_id=eid,
+                event_type=etype,
+                schema_version=1,
+                tenant_ref="t1",
+                subject_ref="s1",
+                aggregate_id="agg-1",
+                aggregate_revision=rev,
+                occurred_at=now,
+                available_at=now,
+                trace_id="tr-1",
+                causation_id=None,
+                purpose="sync",
+                consent_epoch=1,
+                region="ap-south-1-synthetic",
+                payload_ref=f"ref://{eid}",
+            )
+
+        # Reject raw PHI in broker payload
+        with self.assertRaises(ValueError):
+            bus.publish(make_env("e-bad", 1), {"value_number": 65})
+
+        self.assertTrue(bus.publish(make_env("e-norm", 2), {"summary_count": 1}, priority="normal"))
+        self.assertTrue(bus.publish(make_env("e-rev", 3, "ConsentRevoked"), {}, priority="revocation"))
+        # Duplicate & stale revision rejected
+        self.assertFalse(bus.publish(make_env("e-rev", 3)))
+        self.assertFalse(bus.publish(make_env("e-stale", 1)))
+
+        # Revocation lane preempts normal lane
+        first, _ = bus.consume_next("worker-1")  # type: ignore[misc]
+        self.assertEqual(first.event_id, "e-rev")
+        bus.ack("worker-1", "e-rev")
+
+        second, _ = bus.consume_next("worker-1")  # type: ignore[misc]
+        self.assertEqual(second.event_id, "e-norm")
+        dlq_res = bus.nack("worker-1", "e-norm", reason="poison_payload", retryable=False)
+        self.assertEqual(dlq_res, "DLQ")
+        self.assertEqual(len(bus.dlq_items), 1)
 
 
 if __name__ == "__main__":

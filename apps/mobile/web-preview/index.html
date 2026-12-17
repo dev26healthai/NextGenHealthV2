@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Intelligence Platform — Synthetic Preview (v1.6)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-banner" role="banner">
+    <div class="banner-inner">
+      <div>
+        <span class="badge-synthetic" id="synthetic-badge">SYNTHETIC MODE ONLY</span>
+        <h1>Health Intelligence</h1>
+      </div>
+      <div class="header-controls">
+        <label for="locale-select" class="sr-only">Language</label>
+        <select id="locale-select" aria-label="Language selector">
+          <option value="en-IN">en-IN (LTR)</option>
+          <option value="hi-IN">hi-IN (LTR)</option>
+          <option value="ar-AE">ar-AE (RTL)</option>
+          <option value="ja-JP">ja-JP (LTR)</option>
+          <option value="de-DE">de-DE (LTR)</option>
+        </select>
+      </div>
+    </div>
+    <p class="disclaimer" id="status-notice">
+      Synthetic development environment only. All 21 release gates are NOT PASSED. Not for medical diagnosis or emergency monitoring.
+    </p>
+  </header>
+
+  <nav class="tab-bar" role="tablist" aria-label="Primary Sections">
+    <button role="tab" aria-selected="true" data-tab="today" class="tab active">Today</button>
+    <button role="tab" aria-selected="false" data-tab="outlook" class="tab">Outlook</button>
+    <button role="tab" aria-selected="false" data-tab="history" class="tab">History</button>
+    <button role="tab" aria-selected="false" data-tab="companion" class="tab">Ask AI</button>
+    <button role="tab" aria-selected="false" data-tab="plans" class="tab">Plans</button>
+    <button role="tab" aria-selected="false" data-tab="privacy" class="tab">Profile &amp; Privacy</button>
+    <button role="tab" aria-selected="false" data-tab="gates" class="tab">Gates (21)</button>
+  </nav>
+
+  <main id="main-content" class="container" role="main">
+    <section id="tab-today" class="panel active" aria-labelledby="today-heading">
+      <h2 id="today-heading">Today — Evidence-Backed Briefing</h2>
+      <div class="card">
+        <h3>Signal Summary (No Composite Health Score)</h3>
+        <div id="today-insight" aria-live="polite">Loading synthetic baseline...</div>
+      </div>
+      <div class="card">
+        <h3>Approved Low-Risk Actions</h3>
+        <div id="today-actions"></div>
+      </div>
+    </section>
+
+    <section id="tab-outlook" class="panel" hidden aria-labelledby="outlook-heading">
+      <h2 id="outlook-heading">Outlook — F01 / F02 Forecasts</h2>
+      <div class="card" id="outlook-content"></div>
+    </section>
+
+    <section id="tab-history" class="panel" hidden aria-labelledby="history-heading">
+      <h2 id="history-heading">Health Timeline &amp; Baselines</h2>
+      <div class="card" id="history-content"></div>
+    </section>
+
+    <section id="tab-companion" class="panel" hidden aria-labelledby="companion-heading">
+      <h2 id="companion-heading">Ask AI — Grounded Companion</h2>
+      <form id="companion-form" class="card">
+        <label for="companion-input">Ask about your observations, baseline, or actions:</label>
+        <textarea id="companion-input" rows="3" placeholder="e.g., Why did my resting heart rate shift?"></textarea>
+        <div class="btn-row">
+          <button type="submit" class="btn-primary">Send</button>
+          <button type="button" id="urgent-test-btn" class="btn-amber">Test Urgent Red-Flag Bypass</button>
+        </div>
+      </form>
+      <div class="card" id="companion-output" aria-live="polite"></div>
+    </section>
+
+    <section id="tab-plans" class="panel" hidden aria-labelledby="plans-heading">
+      <h2 id="plans-heading">Multi-Tier Catalog &amp; Capabilities</h2>
+      <div class="card" id="plans-content"></div>
+    </section>
+
+    <section id="tab-privacy" class="panel" hidden aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Profile, Global Context &amp; Data Rights</h2>
+      <div class="card">
+        <div id="context-summary"></div>
+        <div class="btn-row">
+          <button type="button" id="export-ips-btn" class="btn-primary">Export FHIR IPS Bundle</button>
+          <button type="button" id="revoke-btn" class="btn-amber">Revoke Companion Consent</button>
+        </div>
+        <pre id="privacy-output" class="code-box" aria-live="polite"></pre>
+      </div>
+    </section>
+
+    <section id="tab-gates" class="panel" hidden aria-labelledby="gates-heading">
+      <h2 id="gates-heading">Canonical Release Gates (All NOT_PASSED)</h2>
+      <div class="card" id="gates-content"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

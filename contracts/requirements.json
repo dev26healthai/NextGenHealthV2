@@ -18,7 +18,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:subject,consent_event"
+      "sprint_0_symbol": "platform/identity/identity_service/service.py:IdentityService"
     },
     {
       "id": "PR-02",
@@ -35,7 +35,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "packages/connector-contracts:Connector"
+      "sprint_0_symbol": "connectors/sdk/connector_sdk/synthetic_adapters.py:SyntheticAdapterA,SyntheticAdapterB"
     },
     {
       "id": "PR-03",
@@ -53,7 +53,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "packages/connector-contracts:PinnedSyncRequest"
+      "sprint_0_symbol": "health-data/ingestion/ingest_service/pipeline.py:HealthDataPipeline"
     },
     {
       "id": "PR-04",
@@ -70,7 +70,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "packages/health-contracts:CanonicalObservation"
+      "sprint_0_symbol": "health-data/ingestion/ingest_service/pipeline.py:HealthDataPipeline._normalize_and_validate"
     },
     {
       "id": "PR-05",
@@ -86,7 +86,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:baseline"
+      "sprint_0_symbol": "intelligence/biological-baseline/baseline_engine/model.py:BiologicalBaselineModel"
     },
     {
       "id": "PR-06",
@@ -103,7 +103,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_2"
+      "sprint_0_symbol": "intelligence/evidence-engine/evidence_engine/graph.py:EvidenceGraph"
     },
     {
       "id": "PR-07",
@@ -120,7 +120,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_3"
+      "sprint_0_symbol": "intelligence/evidence-engine/evidence_engine/graph.py:EvidenceGraph.build_daily_insight"
     },
     {
       "id": "PR-08",
@@ -136,7 +136,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_3"
+      "sprint_0_symbol": "intelligence/recommendation-engine/action_ranker/ranker.py:ActionRanker"
     },
     {
       "id": "PR-09",
@@ -152,7 +152,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+      "sprint_0_symbol": "clinical/independent-safety/safety_guard/guard.py:ClinicalSafetyGuard"
     },
     {
       "id": "PR-10",
@@ -168,7 +168,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+      "sprint_0_symbol": "platform/consent/consent_service/service.py:ConsentService"
     },
     {
       "id": "PR-11",
@@ -185,7 +185,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:RLS"
+      "sprint_0_symbol": "contracts/schema.sql:RLS;platform/regional-routing/regional_api/app.py:_auth_context"
     },
     {
       "id": "PR-12",
@@ -202,7 +202,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_2"
+      "sprint_0_symbol": "health-data/ingestion/ingest_service/pipeline.py:HealthDataPipeline.query_observations"
     },
     {
       "id": "PR-13",
@@ -218,7 +218,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "apps/mobile/web-preview/index.html"
     },
     {
       "id": "PR-14",
@@ -236,7 +236,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+      "sprint_0_symbol": "platform/policy-engine/policy_engine/evaluator.py:PolicyEvaluator;release-platform/cohort-routing/cohort_controller/controller.py"
     },
     {
       "id": "PR-15",
@@ -255,7 +255,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "docs/EVIDENCE_REGISTER.md:F01/F02"
+      "sprint_0_symbol": "intelligence/forecasting/forecast_engine/model.py:ConformalForecastModel"
     },
     {
       "id": "PR-16",
@@ -271,7 +271,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "ai-platform/llm-orchestration/companion/orchestrator.py:GroundedCompanion"
     },
     {
       "id": "PR-17",
@@ -288,7 +288,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "intelligence/recommendation-engine/action_ranker/ranker.py:ActionRanker.record_feedback"
     },
     {
       "id": "PR-18",
@@ -320,7 +320,7 @@
         "G-GHP"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/global_v16.sql:interoperability_consent"
+      "sprint_0_symbol": "interoperability/fhir-gateway/fhir_service/exporter.py:FhirIpsExporter"
     },
     {
       "id": "PR-20",
@@ -370,7 +370,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:phim_state"
+      "sprint_0_symbol": "intelligence/phim/phim_engine/state.py:PhimStateStore"
     },
     {
       "id": "AI-02",
@@ -386,7 +386,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:baseline"
+      "sprint_0_symbol": "intelligence/biological-baseline/baseline_engine/model.py:BiologicalBaselineModel"
     },
     {
       "id": "AI-03",
@@ -403,7 +403,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_3"
+      "sprint_0_symbol": "intelligence/multivariate-analysis/multivariate_engine/model.py:MultivariatePatternModel"
     },
     {
       "id": "AI-04",
@@ -420,7 +420,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_3"
+      "sprint_0_symbol": "intelligence/forecasting/forecast_engine/model.py:ConformalForecastModel"
     },
     {
       "id": "AI-05",
@@ -438,7 +438,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "intelligence/evidence-engine/evidence_engine/graph.py:EvidenceGraph"
     },
     {
       "id": "AI-06",
@@ -455,7 +455,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "intelligence/recommendation-engine/action_ranker/ranker.py:ActionRanker"
     },
     {
       "id": "AI-07",
@@ -473,7 +473,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "ai-platform/llm-orchestration/companion/orchestrator.py:GroundedCompanion"
     },
     {
       "id": "AI-08",
@@ -490,7 +490,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "intelligence/recommendation-engine/action_ranker/ranker.py:ActionRanker.record_feedback"
     },
     {
       "id": "AI-09",
@@ -507,7 +507,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:model_registry"
+      "sprint_0_symbol": "ai-platform/model-gateway/model_gateway/gateway.py:ModelApprovalRecord"
     },
     {
       "id": "AI-10",
@@ -523,7 +523,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "apps/mobile/web-preview/index.html"
     },
     {
       "id": "AI-11",
@@ -540,7 +540,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "ai-platform/model-gateway/model_gateway/gateway.py:ModelGateway"
     },
     {
       "id": "AI-12",
@@ -557,7 +557,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+      "sprint_0_symbol": "clinical/independent-safety/safety_guard/guard.py:ClinicalSafetyGuard"
     },
     {
       "id": "CL-ECG01",
@@ -573,7 +573,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/ecg/ecg_service/service.py:EcgService"
     },
     {
       "id": "CL-ECG02",
@@ -589,7 +589,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/ecg/ecg_service/service.py:EcgService.evaluate_recording"
     },
     {
       "id": "CL-ECG03",
@@ -605,7 +605,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/ecg/ecg_service/service.py:EcgService.evaluate_recording"
     },
     {
       "id": "CL-ECG04",
@@ -621,7 +621,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/ecg/ecg_service/service.py:EcgService.evaluate_recording"
     },
     {
       "id": "CL-E01",
@@ -637,7 +637,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/emergency-surveillance/surveillance/state_machine.py:EmergencySurveillanceService"
     },
     {
       "id": "CL-E02",
@@ -653,7 +653,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/emergency-surveillance/surveillance/state_machine.py:EmergencySurveillanceService"
     },
     {
       "id": "CL-E03",
@@ -669,7 +669,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/emergency-surveillance/surveillance/state_machine.py:EmergencySurveillanceService"
     },
     {
       "id": "CL-E04",
@@ -685,7 +685,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/emergency-surveillance/surveillance/state_machine.py:EmergencySurveillanceService"
     },
     {
       "id": "CL-M01",
@@ -701,7 +701,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/medication/medication_service/service.py:MedicationService"
     },
     {
       "id": "CL-M02",
@@ -717,7 +717,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/medication/medication_service/service.py:MedicationService"
     },
     {
       "id": "CL-M03",
@@ -733,7 +733,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/medication/medication_service/service.py:MedicationService"
     },
     {
       "id": "CL-M04",
@@ -749,7 +749,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/medication/medication_service/service.py:MedicationService"
     },
     {
       "id": "CL-D01",
@@ -765,7 +765,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/disease-prediction/risk_service/service.py:DiseaseRiskService"
     },
     {
       "id": "CL-D02",
@@ -781,7 +781,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/disease-prediction/risk_service/service.py:DiseaseRiskService"
     },
     {
       "id": "CL-D03",
@@ -797,7 +797,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/disease-prediction/risk_service/service.py:DiseaseRiskService"
     },
     {
       "id": "CL-D04",
@@ -813,7 +813,7 @@
         "G-DCR"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator(default-deny)"
+      "sprint_0_symbol": "clinical/disease-prediction/risk_service/service.py:DiseaseRiskService"
     },
     {
       "id": "DCR-01",
@@ -885,7 +885,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:compatibility_profile"
+      "sprint_0_symbol": "device-platform/compatibility/compatibility_engine/registry.py:CompatibilityRegistry"
     },
     {
       "id": "DCR-04",
@@ -909,7 +909,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_1"
+      "sprint_0_symbol": "connectors/sdk/connector_sdk/synthetic_adapters.py:SyntheticAdapterA"
     },
     {
       "id": "DCR-05",
@@ -981,7 +981,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:release_artifact"
+      "sprint_0_symbol": "release-platform/cohort-routing/cohort_controller/controller.py:CohortReleaseController"
     },
     {
       "id": "DCR-08",
@@ -1101,7 +1101,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_2"
+      "sprint_0_symbol": "device-platform/source-epochs/source_epochs/tracker.py:SourceEpochTracker"
     },
     {
       "id": "DCR-13",
@@ -1149,7 +1149,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:cohort_pointer"
+      "sprint_0_symbol": "release-platform/cohort-routing/cohort_controller/controller.py:CohortReleaseController.promote"
     },
     {
       "id": "DCR-15",
@@ -1173,7 +1173,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "platform/policy-engine:PolicyEvaluator"
+      "sprint_0_symbol": "release-platform/cohort-routing/cohort_controller/controller.py:CohortReleaseController.rollback"
     },
     {
       "id": "DCR-16",
@@ -1269,7 +1269,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "packages/connector-contracts:ObservedVersion"
+      "sprint_0_symbol": "device-platform/compatibility/compatibility_engine/registry.py:CompatibilityRegistry.evaluate"
     },
     {
       "id": "DCR-20",
@@ -1373,7 +1373,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:subscription_contract"
+      "sprint_0_symbol": "commercial/billing/billing_service/lifecycle.py:BillingLifecycleService.verify_purchase"
     },
     {
       "id": "FSE-06",
@@ -1389,7 +1389,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:subscription_contract"
+      "sprint_0_symbol": "commercial/billing/billing_service/lifecycle.py:BillingLifecycleService"
     },
     {
       "id": "FSE-07",
@@ -1405,7 +1405,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:billing_event"
+      "sprint_0_symbol": "commercial/billing/billing_service/lifecycle.py:BillingLifecycleService.process_provider_event"
     },
     {
       "id": "FSE-08",
@@ -1501,7 +1501,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:usage_counter,usage_ledger"
+      "sprint_0_symbol": "commercial/quota-management/quota_service/limiter.py:QuotaService"
     },
     {
       "id": "FSE-14",
@@ -1567,7 +1567,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:subscription_plan"
+      "sprint_0_symbol": "commercial/plan-management/plan_service/catalog.py:CommercialCatalogService"
     },
     {
       "id": "MTS-02",
@@ -1585,7 +1585,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:plan_version"
+      "sprint_0_symbol": "commercial/plan-management/plan_service/catalog.py:CommercialCatalogService.create_or_publish_plan"
     },
     {
       "id": "MTS-03",
@@ -1639,7 +1639,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:subscription_contract"
+      "sprint_0_symbol": "commercial/billing/billing_service/lifecycle.py:BillingLifecycleService.process_provider_event"
     },
     {
       "id": "MTS-06",
@@ -1657,7 +1657,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:subscription_transition"
+      "sprint_0_symbol": "commercial/billing/billing_service/lifecycle.py:BillingLifecycleService.process_provider_event"
     },
     {
       "id": "MTS-07",
@@ -1693,7 +1693,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:plan_version"
+      "sprint_0_symbol": "commercial/plan-management/plan_service/catalog.py:CommercialCatalogService.retire_plan"
     },
     {
       "id": "MTS-09",
@@ -1711,7 +1711,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:billing_event"
+      "sprint_0_symbol": "commercial/billing/billing_service/lifecycle.py:BillingLifecycleService"
     },
     {
       "id": "MTS-10",
@@ -1729,7 +1729,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:account_ref,health_subject_ref"
+      "sprint_0_symbol": "platform/identity/identity_service/service.py:IdentityService"
     },
     {
       "id": "MTS-11",
@@ -1747,7 +1747,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:usage_counter,usage_ledger"
+      "sprint_0_symbol": "commercial/quota-management/quota_service/limiter.py:QuotaService.reserve"
     },
     {
       "id": "MTS-12",
@@ -1819,7 +1819,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "commercial/billing/billing_service/lifecycle.py:BillingLifecycleService.reconcile_settlement_totals"
     },
     {
       "id": "ARC-01",
@@ -1859,7 +1859,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "checks/verify_blueprint.py"
+      "sprint_0_symbol": "platform/regional-routing/regional_api/app.py;infrastructure/environments/runtime_wiring/bootstrap.py"
     },
     {
       "id": "ARC-03",
@@ -1919,7 +1919,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_2"
+      "sprint_0_symbol": "health-data/ingestion/ingest_service/pipeline.py:HealthDataPipeline.purge_subject"
     },
     {
       "id": "ARC-06",
@@ -1939,7 +1939,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:phim_state"
+      "sprint_0_symbol": "intelligence/phim/phim_engine/state.py:PhimStateStore"
     },
     {
       "id": "ARC-07",
@@ -1979,7 +1979,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "ai-platform/model-gateway/model_gateway/gateway.py:ModelGateway"
     },
     {
       "id": "ARC-09",
@@ -1999,7 +1999,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "ai-platform/ai-finops/finops_meter/meter.py:FinOpsMeter"
     },
     {
       "id": "ARC-10",
@@ -2079,7 +2079,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "packages/event-contracts:EventEnvelope"
+      "sprint_0_symbol": "platform/event-platform/event_bus/bus.py:EventBus"
     },
     {
       "id": "ARC-14",
@@ -2360,7 +2360,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "clinical/independent-safety/safety_guard/guard.py:ClinicalSafetyGuard"
     },
     {
       "id": "I18N-09",
@@ -2608,7 +2608,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/global_v16.sql:currency_rate_snapshot"
+      "sprint_0_symbol": "commercial/billing/billing_service/lifecycle.py:BillingLifecycleService"
     },
     {
       "id": "GCO-03",
@@ -2857,7 +2857,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_2"
+      "sprint_0_symbol": "globalization/timezone-engine/tz_engine/temporal.py:TemporalEngine"
     },
     {
       "id": "GOP-07",
@@ -2946,7 +2946,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/global_v16.sql:interoperability_consent"
+      "sprint_0_symbol": "interoperability/fhir-gateway/fhir_service/exporter.py:FhirIpsExporter"
     },
     {
       "id": "GHP-02",
@@ -2963,7 +2963,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/global_v16.sql:terminology_mapping"
+      "sprint_0_symbol": "interoperability/fhir-gateway/fhir_service/exporter.py:LOINC_CODES"
     },
     {
       "id": "GHP-03",
@@ -2980,7 +2980,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "interoperability/fhir-gateway/fhir_service/exporter.py:FhirIpsExporter.export_ips_bundle"
     },
     {
       "id": "GHP-04",
@@ -3031,7 +3031,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_2"
+      "sprint_0_symbol": "platform/identity/identity_service/service.py:IdentityService.register_adult_account"
     },
     {
       "id": "GHP-07",
