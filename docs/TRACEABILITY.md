@@ -1,8 +1,8 @@
 # Requirement-to-Component-to-Test Traceability (TRACEABILITY.md)
 
-> **Blueprint v1.6** | **Total Requirements:** 170 | **All Gates:** `NOT_PASSED` | **Mode:** Synthetic End-to-End Implementation
+> **Blueprint v1.6** | **Total Requirements:** 170 (170/170 mapped) | **All Gates:** `NOT_PASSED` | **Mode:** Synthetic End-to-End Implementation
 
-| ID | Priority | Component | Test ID | Gates | Evidence Status | Implemented / Scaffold Symbol |
+| ID | Priority | Component | Test ID | Gates | Evidence Status | Implemented Symbol / Test |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | PR-01 | P0 | `platform/consent` | `T01` | G2, G5 | `PENDING` | `platform/identity/identity_service/service.py:IdentityService` |
 | PR-02 | P0 | `connectors/sdk` | `T02` | G2, G5 | `PENDING` | `connectors/sdk/connector_sdk/synthetic_adapters.py:SyntheticAdapterA,SyntheticAdapterB` |
@@ -24,7 +24,7 @@
 | PR-18 | P1 | `connectors/sdk` | `T18` | G-DCR, G5 | `PENDING` | `platform/regional-routing/regional_api/app.py:create_connection,run_sync_job` |
 | PR-19 | P2 | `interoperability/fhir-gateway` | `T19` | G-GHP | `PENDING` | `interoperability/fhir-gateway/fhir_service/exporter.py:FhirIpsExporter` |
 | PR-20 | P2 | `intelligence/relationship-discovery` | `T20` | G-AI | `PENDING` | `intelligence/relationship-discovery/relationship_engine/model.py:RelationshipDiscoveryModel` |
-| PR-21 | P3 | `ai-platform/training` | `T21` | G-AI | `PENDING` | `PENDING_FUTURE` |
+| PR-21 | P3 | `ai-platform/training` | `T21` | G-AI | `PENDING` | `ai-platform/training/research_guard/flags.py:ResearchFlagGuard` |
 | AI-01 | P0-AI | `intelligence/phim` | `TA01` | G-AI, G5 | `PENDING` | `intelligence/phim/phim_engine/state.py:PhimStateStore` |
 | AI-02 | P0-AI | `intelligence/biological-baseline` | `TA02` | G-AI, G5 | `PENDING` | `intelligence/biological-baseline/baseline_engine/model.py:BiologicalBaselineModel` |
 | AI-03 | P0-AI | `intelligence/multivariate-analysis` | `TA03` | G-AI, G5 | `PENDING` | `intelligence/multivariate-analysis/multivariate_engine/model.py:MultivariatePatternModel` |
@@ -63,16 +63,16 @@
 | DCR-08 | P0-DCR | `release-platform/deployment-manifests` | `TDCR08` | G-DCR, G5 | `PENDING` | `.github/workflows/ci.yml` |
 | DCR-09 | P0-DCR | `release-platform/feature-policy` | `TDCR09` | G-DCR, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
 | DCR-10 | P0-DCR | `apps/mobile` | `TDCR10` | G-DCR, G5 | `PENDING` | `apps/mobile/web-preview/index.html` |
-| DCR-11 | P0-DCR | `ai-platform/model-router` | `TDCR11` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_3` |
+| DCR-11 | P0-DCR | `ai-platform/model-router` | `TDCR11` | G-DCR, G5 | `PENDING` | `ai-platform/model-router/model_router/router.py:DeviceModelRouter` |
 | DCR-12 | P0-DCR | `device-platform/source-epochs` | `TDCR12` | G-DCR, G5 | `PENDING` | `device-platform/source-epochs/source_epochs/tracker.py:SourceEpochTracker` |
-| DCR-13 | P0-DCR | `tests/device-matrix` | `TDCR13` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| DCR-13 | P0-DCR | `tests/device-matrix` | `TDCR13` | G-DCR, G5 | `PENDING` | `tests/device-matrix/test_device_router_and_lifecycle.py` |
 | DCR-14 | P0-DCR | `release-platform/cohort-routing` | `TDCR14` | G-DCR, G5 | `PENDING` | `release-platform/cohort-routing/cohort_controller/controller.py:CohortReleaseController.promote` |
 | DCR-15 | P0-DCR | `release-platform/rollback` | `TDCR15` | G-DCR, G5 | `PENDING` | `release-platform/cohort-routing/cohort_controller/controller.py:CohortReleaseController.rollback` |
 | DCR-16 | P0-DCR | `health-data/provenance` | `TDCR16` | G-DCR, G5 | `PENDING` | `contracts/schema.sql:observation` |
 | DCR-17 | P0-DCR | `release-platform/clinical-approvals` | `TDCR17` | G-DCR, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
-| DCR-18 | P0-DCR | `infrastructure/monitoring` | `TDCR18` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| DCR-18 | P0-DCR | `infrastructure/monitoring` | `TDCR18` | G-DCR, G5 | `PENDING` | `infrastructure/monitoring/observability/telemetry.py:TelemetryRedactor` |
 | DCR-19 | P0-DCR | `device-platform/compatibility` | `TDCR19` | G-DCR, G5 | `PENDING` | `device-platform/compatibility/compatibility_engine/registry.py:CompatibilityRegistry.evaluate` |
-| DCR-20 | P0-DCR | `device-platform/registry` | `TDCR20` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| DCR-20 | P0-DCR | `device-platform/registry` | `TDCR20` | G-DCR, G5 | `PENDING` | `device-platform/registry/device_lifecycle/lifecycle.py:DeviceLifecycleRegistry` |
 | FSE-01 | P0-FSE | `release-platform/feature-policy` | `TFSE01` | G-FSE, G5 | `PENDING` | `contracts/schema.sql:product_feature` |
 | FSE-02 | P0-FSE | `apps/admin-portal` | `TFSE02` | G-FSE, G5 | `PENDING` | `apps/admin-portal/web-preview/index.html;platform/regional-routing/regional_api/app.py:admin_*` |
 | FSE-03 | P0-FSE | `platform/policy-engine` | `TFSE03` | G-FSE, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
@@ -82,13 +82,13 @@
 | FSE-07 | P0-FSE | `commercial/billing` | `TFSE07` | G-FSE, G5 | `PENDING` | `platform/security/security_controls/controls.py:WebhookSignatureVerifier` |
 | FSE-08 | P0-FSE | `commercial/entitlements` | `TFSE08` | G-FSE, G5 | `PENDING` | `contracts/schema.sql:entitlement_grant` |
 | FSE-09 | P0-FSE | `platform/policy-engine` | `TFSE09` | G-FSE, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
-| FSE-10 | P0-FSE | `apps/mobile` | `TFSE10` | G-FSE, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| FSE-10 | P0-FSE | `apps/mobile` | `TFSE10` | G-FSE, G5 | `PENDING` | `apps/mobile/web-preview/app.js` |
 | FSE-11 | P0-FSE | `release-platform/feature-policy` | `TFSE11` | G-FSE, G5 | `PENDING` | `contracts/schema.sql:policy_revision` |
 | FSE-12 | P0-FSE | `platform/security` | `TFSE12` | G-FSE, G5 | `PENDING` | `platform/security/security_controls/controls.py:verify_admin_headers` |
 | FSE-13 | P0-FSE | `commercial/quota-management` | `TFSE13` | G-FSE, G5 | `PENDING` | `commercial/quota-management/quota_service/limiter.py:QuotaService` |
 | FSE-14 | P0-FSE | `platform/policy-engine` | `TFSE14` | G-FSE, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
-| FSE-15 | P0-FSE | `apps/mobile` | `TFSE15` | G-FSE, G5 | `PENDING` | `PENDING_SPRINT_4` |
-| FSE-16 | P0-FSE | `infrastructure/monitoring` | `TFSE16` | G-FSE, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| FSE-15 | P0-FSE | `apps/mobile` | `TFSE15` | G-FSE, G5 | `PENDING` | `apps/mobile/web-preview/index.html#tab-plans` |
+| FSE-16 | P0-FSE | `infrastructure/monitoring` | `TFSE16` | G-FSE, G5 | `PENDING` | `infrastructure/monitoring/observability/telemetry.py:SloTracker` |
 | MTS-01 | P0-MTS | `commercial/product-catalog` | `TMTS01` | G-MTS, G5 | `PENDING` | `commercial/plan-management/plan_service/catalog.py:CommercialCatalogService` |
 | MTS-02 | P0-MTS | `commercial/plan-management` | `TMTS02` | G-MTS, G5 | `PENDING` | `commercial/plan-management/plan_service/catalog.py:CommercialCatalogService.create_or_publish_plan` |
 | MTS-03 | P0-MTS | `commercial/entitlements` | `TMTS03` | G-MTS, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
@@ -101,7 +101,7 @@
 | MTS-10 | P0-MTS | `platform/identity` | `TMTS10` | G-MTS, G5 | `PENDING` | `platform/identity/identity_service/service.py:IdentityService` |
 | MTS-11 | P0-MTS | `commercial/quota-management` | `TMTS11` | G-MTS, G5 | `PENDING` | `commercial/quota-management/quota_service/limiter.py:QuotaService.reserve` |
 | MTS-12 | P0-MTS | `commercial/memberships` | `TMTS12` | G-MTS, G5 | `PENDING` | `contracts/schema.sql:membership_seat` |
-| MTS-13 | P0-MTS | `apps/mobile` | `TMTS13` | G-MTS, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| MTS-13 | P0-MTS | `apps/mobile` | `TMTS13` | G-MTS, G5 | `PENDING` | `apps/mobile/web-preview/app.js#plans-content` |
 | MTS-14 | P0-MTS | `release-platform/feature-policy` | `TMTS14` | G-MTS, G5 | `PENDING` | `contracts/schema.sql:policy_revision` |
 | MTS-15 | P0-MTS | `commercial/billing` | `TMTS15` | G-MTS, G5 | `PENDING` | `commercial/billing/billing_service/lifecycle.py:BillingLifecycleService.reconcile_settlement_totals` |
 | ARC-01 | P0-ARC | `platform/security` | `TARC01` | G-ARC, G5 | `PENDING` | `checks/check_dependencies.py` |
@@ -114,11 +114,11 @@
 | ARC-08 | P0-ARC | `ai-platform/model-gateway` | `TARC08` | G-ARC, G5 | `PENDING` | `ai-platform/model-gateway/model_gateway/gateway.py:ModelGateway` |
 | ARC-09 | P0-ARC | `ai-platform/ai-finops` | `TARC09` | G-ARC, G5 | `PENDING` | `ai-platform/ai-finops/finops_meter/meter.py:FinOpsMeter` |
 | ARC-10 | P0-ARC | `clinical/emergency-surveillance` | `TARC10` | G-ARC, G5 | `PENDING` | `checks/check_dependencies.py` |
-| ARC-11 | P0-ARC | `infrastructure/monitoring` | `TARC11` | G-ARC, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| ARC-11 | P0-ARC | `infrastructure/monitoring` | `TARC11` | G-ARC, G5 | `PENDING` | `infrastructure/monitoring/observability/telemetry.py:SloTracker` |
 | ARC-12 | P0-ARC | `infrastructure/disaster-recovery` | `TARC12` | G-ARC, G5 | `PENDING` | `infrastructure/disaster-recovery/dr_verifier/drill.py:DisasterRecoveryDrill` |
 | ARC-13 | P0-ARC | `platform/event-platform` | `TARC13` | G-ARC, G5 | `PENDING` | `platform/event-platform/event_bus/bus.py:EventBus` |
 | ARC-14 | P0-ARC | `platform/security` | `TARC14` | G-ARC, G5 | `PENDING` | `platform/security/security_controls/controls.py:CircuitBreaker` |
-| ARC-15 | P0-ARC | `infrastructure/monitoring` | `TARC15` | G-ARC, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| ARC-15 | P0-ARC | `infrastructure/monitoring` | `TARC15` | G-ARC, G5 | `PENDING` | `infrastructure/monitoring/observability/telemetry.py:TelemetryRedactor` |
 | ARC-16 | P0-ARC | `infrastructure/environments` | `TARC16` | G-ARC, G5 | `PENDING` | `infrastructure/regional-cells` |
 | ARC-17 | P0-ARC | `platform/security` | `TARC17` | G-ARC, G5 | `PENDING` | `pyproject.toml,.github/workflows/ci.yml` |
 | ARC-18 | P0-ARC | `tests/load` | `TARC18` | G-ARC, G5 | `PENDING` | `tests/load/test_synthetic_load_slo.py` |
@@ -129,48 +129,48 @@
 | I18N-03 | P0 | `localization/translation-validation` | `TI18N03` | G-I18N, G5 | `PENDING` | `localization/source-messages/base_messages.json` |
 | I18N-04 | P0 | `release-platform/language-manifests` | `TI18N04` | G-I18N, G5 | `PENDING` | `localization/locale-packs/*.json` |
 | I18N-05 | P0 | `apps/mobile` | `TI18N05` | G-I18N, G5 | `PENDING` | `localization/locale-packs/ar-AE.json` |
-| I18N-06 | P0 | `globalization/terminology` | `TI18N06` | G-I18N, G5 | `PENDING` | `PENDING_SPRINT_2` |
-| I18N-07 | P0 | `ai-platform/multilingual-orchestrator` | `TI18N07` | G-I18N, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| I18N-06 | P0 | `globalization/terminology` | `TI18N06` | G-I18N, G5 | `PENDING` | `globalization/terminology/locale_format/formatter.py:LocaleFormatter` |
+| I18N-07 | P0 | `ai-platform/multilingual-orchestrator` | `TI18N07` | G-I18N, G5 | `PENDING` | `ai-platform/model-router/model_router/router.py:DeviceModelRouter` |
 | I18N-08 | P0 | `ai-platform/multilingual-evaluation` | `TI18N08` | G-I18N, G5 | `PENDING` | `clinical/independent-safety/safety_guard/guard.py:ClinicalSafetyGuard` |
 | I18N-09 | P0 | `clinical/clinical-terminology` | `TI18N09` | G-I18N, G5 | `PENDING` | `contracts/global_v16.sql:terminology_mapping` |
-| I18N-10 | P0 | `localization/clinical-content` | `TI18N10` | G-I18N, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| I18N-10 | P0 | `localization/clinical-content` | `TI18N10` | G-I18N, G5 | `PENDING` | `platform/notifications/notification_service/service.py:NotificationService` |
 | REG-01 | P0 | `globalization/global-context` | `TREG01` | G-REG, G5 | `PENDING` | `globalization/global-context:TrustedContext` |
 | REG-02 | P0 | `globalization/market-registry` | `TREG02` | G-REG, G5 | `PENDING` | `markets/*/manifest.json` |
 | REG-03 | P0 | `globalization/jurisdiction-policy` | `TREG03` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:jurisdiction_requirement` |
 | REG-04 | P0 | `platform/policy-engine` | `TREG04` | G-REG, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
 | REG-05 | P0 | `clinical/regional-knowledge` | `TREG05` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:clinical_knowledge_revision` |
 | REG-06 | P0 | `ai-platform/evaluation` | `TREG06` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:model_population_approval` |
-| REG-07 | P0 | `platform/consent` | `TREG07` | G-REG, G5 | `PENDING` | `PENDING_SPRINT_2` |
+| REG-07 | P0 | `platform/consent` | `TREG07` | G-REG, G5 | `PENDING` | `health-data/time-series/pg_repo/repository.py:PostgresRlsRepository.insert_consent_event` |
 | REG-08 | P0 | `globalization/regional-emergency-resources` | `TREG08` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:regional_emergency_resource` |
 | REG-09 | P0 | `globalization/travel-intelligence` | `TREG09` | G-REG, G5 | `PENDING` | `contracts/global_v16.sql:travel_context_event` |
 | REG-10 | P0 | `release-platform/market-manifests` | `TREG10` | G-REG, G5 | `PENDING` | `markets/*/manifest.json` |
 | GCO-01 | P0 | `commercial/regional-catalog` | `TGCO01` | G-GCO, G5 | `PENDING` | `contracts/global_v16.sql:regional_plan_version` |
 | GCO-02 | P0 | `commercial/currency` | `TGCO02` | G-GCO, G5 | `PENDING` | `commercial/billing/billing_service/lifecycle.py:BillingLifecycleService` |
-| GCO-03 | P0 | `commercial/billing` | `TGCO03` | G-GCO, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| GCO-03 | P0 | `commercial/billing` | `TGCO03` | G-GCO, G5 | `PENDING` | `commercial/offers/offers_service/service.py:OffersAndDisclosuresService.validate_checkout` |
 | GCO-04 | P0 | `commercial/taxes` | `TGCO04` | G-GCO, G5 | `PENDING` | `contracts/global_v16.sql:tax_policy_revision` |
-| GCO-05 | P0 | `commercial/plan-management` | `TGCO05` | G-GCO, G5 | `PENDING` | `PENDING_SPRINT_4` |
-| GCO-06 | P0 | `commercial/offers` | `TGCO06` | G-GCO, G5 | `PENDING` | `PENDING_SPRINT_4` |
-| GCO-07 | P0 | `commercial/subscription-lifecycle` | `TGCO07` | G-GCO, G5 | `PENDING` | `PENDING_SPRINT_4` |
-| GCO-08 | P0 | `commercial/settlement` | `TGCO08` | G-GCO, G5 | `PENDING` | `PENDING_SPRINT_5` |
-| GCO-09 | P0 | `ai-platform/ai-finops` | `TGCO09` | G-GCO, G5 | `PENDING` | `PENDING_SPRINT_5` |
-| GCO-10 | P0 | `release-platform/feature-policy` | `TGCO10` | G-GCO, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| GCO-05 | P0 | `commercial/plan-management` | `TGCO05` | G-GCO, G5 | `PENDING` | `commercial/offers/offers_service/service.py:OffersAndDisclosuresService.register_disclosure` |
+| GCO-06 | P0 | `commercial/offers` | `TGCO06` | G-GCO, G5 | `PENDING` | `commercial/offers/offers_service/service.py:OffersAndDisclosuresService` |
+| GCO-07 | P0 | `commercial/subscription-lifecycle` | `TGCO07` | G-GCO, G5 | `PENDING` | `commercial/offers/offers_service/service.py:OffersAndDisclosuresService.migrate_residence_subscription` |
+| GCO-08 | P0 | `commercial/settlement` | `TGCO08` | G-GCO, G5 | `PENDING` | `commercial/settlement/settlement_service/service.py:SettlementAndUnitEconomicsService.record_settlement` |
+| GCO-09 | P0 | `ai-platform/ai-finops` | `TGCO09` | G-GCO, G5 | `PENDING` | `commercial/settlement/settlement_service/service.py:SettlementAndUnitEconomicsService.simulate_regional_unit_economics` |
+| GCO-10 | P0 | `release-platform/feature-policy` | `TGCO10` | G-GCO, G5 | `PENDING` | `commercial/offers/offers_service/service.py:OffersAndDisclosuresService.publish_commercial_config` |
 | GOP-01 | P0 | `infrastructure/regional-cells` | `TGOP01` | G-GOP, G5 | `PENDING` | `infrastructure/regional-cells/cell-*-synthetic/cell.json` |
 | GOP-02 | P0 | `platform/regional-routing` | `TGOP02` | G-GOP, G5 | `PENDING` | `contracts/global_v16.sql:data_home_assignment` |
 | GOP-03 | P0 | `infrastructure/data-residency` | `TGOP03` | G-GOP, G5 | `PENDING` | `contracts/global_v16.sql:data_transfer_approval` |
-| GOP-04 | P0 | `ai-platform/regional-model-routing` | `TGOP04` | G-GOP, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| GOP-04 | P0 | `ai-platform/regional-model-routing` | `TGOP04` | G-GOP, G5 | `PENDING` | `ai-platform/model-router/model_router/router.py:DeviceModelRouter` |
 | GOP-05 | P0 | `release-platform/market-manifests` | `TGOP05` | G-GOP, G5 | `PENDING` | `markets/*/manifest.json` |
 | GOP-06 | P0 | `globalization/timezone-engine` | `TGOP06` | G-GOP, G5 | `PENDING` | `globalization/timezone-engine/tz_engine/temporal.py:TemporalEngine` |
 | GOP-07 | P0 | `infrastructure/disaster-recovery` | `TGOP07` | G-GOP, G5 | `PENDING` | `infrastructure/disaster-recovery/dr_verifier/drill.py:DisasterRecoveryDrill` |
-| GOP-08 | P0 | `infrastructure/monitoring` | `TGOP08` | G-GOP, G5 | `PENDING` | `PENDING_SPRINT_5` |
-| GOP-09 | P0 | `platform/notifications` | `TGOP09` | G-GOP, G5 | `PENDING` | `PENDING_SPRINT_5` |
-| GOP-10 | P0 | `tests/load` | `TGOP10` | G-GOP, G5 | `PENDING` | `PENDING_SPRINT_6` |
+| GOP-08 | P0 | `infrastructure/monitoring` | `TGOP08` | G-GOP, G5 | `PENDING` | `infrastructure/monitoring/observability/telemetry.py:TelemetryRedactor` |
+| GOP-09 | P0 | `platform/notifications` | `TGOP09` | G-GOP, G5 | `PENDING` | `platform/notifications/notification_service/service.py:NotificationService.file_support_ticket` |
+| GOP-10 | P0 | `tests/load` | `TGOP10` | G-GOP, G5 | `PENDING` | `tests/load/test_synthetic_load_slo.py` |
 | GHP-01 | P0 | `interoperability/fhir-gateway` | `TGHP01` | G-GHP, G5 | `PENDING` | `interoperability/fhir-gateway/fhir_service/exporter.py:FhirIpsExporter` |
 | GHP-02 | P0 | `clinical/clinical-terminology` | `TGHP02` | G-GHP, G5 | `PENDING` | `interoperability/fhir-gateway/fhir_service/exporter.py:LOINC_CODES` |
 | GHP-03 | P0 | `interoperability/patient-summary` | `TGHP03` | G-GHP, G5 | `PENDING` | `interoperability/fhir-gateway/fhir_service/exporter.py:FhirIpsExporter.export_ips_bundle` |
-| GHP-04 | P0 | `apps/mobile` | `TGHP04` | G-GHP, G5 | `PENDING` | `PENDING_SPRINT_4` |
-| GHP-05 | P0 | `apps/mobile` | `TGHP05` | G-GHP, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| GHP-04 | P0 | `apps/mobile` | `TGHP04` | G-GHP, G5 | `PENDING` | `apps/mobile/web-preview/styles.css` |
+| GHP-05 | P0 | `apps/mobile` | `TGHP05` | G-GHP, G5 | `PENDING` | `apps/mobile/web-preview/app.js` |
 | GHP-06 | P0 | `platform/identity` | `TGHP06` | G-GHP, G5 | `PENDING` | `platform/identity/identity_service/service.py:IdentityService.register_adult_account` |
-| GHP-07 | P0 | `intelligence/phim` | `TGHP07` | G-GHP, G5 | `PENDING` | `PENDING_SPRINT_3` |
-| GHP-08 | P0 | `ai-platform/speech` | `TGHP08` | G-GHP, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| GHP-07 | P0 | `intelligence/phim` | `TGHP07` | G-GHP, G5 | `PENDING` | `intelligence/phim/phim_engine/state.py:PhimStateStore` |
+| GHP-08 | P0 | `ai-platform/speech` | `TGHP08` | G-GHP, G5 | `PENDING` | `ai-platform/speech/voice_service/service.py:VoiceFoundationService` |
 | GHP-09 | P0 | `quality-management/design-history` | `TGHP09` | G-GHP, G5 | `PENDING` | `quality-management/design-history/dhf_index.md` |
 | GHP-10 | P0 | `quality-management/capa` | `TGHP10` | G-GHP, G5 | `PENDING` | `quality-management/capa/capa_template.md` |

@@ -352,7 +352,7 @@
         "G-AI"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_FUTURE"
+      "sprint_0_symbol": "ai-platform/training/research_guard/flags.py:ResearchFlagGuard"
     },
     {
       "id": "AI-01",
@@ -1077,7 +1077,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_3"
+      "sprint_0_symbol": "ai-platform/model-router/model_router/router.py:DeviceModelRouter"
     },
     {
       "id": "DCR-12",
@@ -1125,7 +1125,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "tests/device-matrix/test_device_router_and_lifecycle.py"
     },
     {
       "id": "DCR-14",
@@ -1245,7 +1245,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "infrastructure/monitoring/observability/telemetry.py:TelemetryRedactor"
     },
     {
       "id": "DCR-19",
@@ -1293,7 +1293,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "device-platform/registry/device_lifecycle/lifecycle.py:DeviceLifecycleRegistry"
     },
     {
       "id": "FSE-01",
@@ -1453,7 +1453,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "apps/mobile/web-preview/app.js"
     },
     {
       "id": "FSE-11",
@@ -1533,7 +1533,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "apps/mobile/web-preview/index.html#tab-plans"
     },
     {
       "id": "FSE-16",
@@ -1549,7 +1549,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "infrastructure/monitoring/observability/telemetry.py:SloTracker"
     },
     {
       "id": "MTS-01",
@@ -1783,7 +1783,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "apps/mobile/web-preview/app.js#plans-content"
     },
     {
       "id": "MTS-14",
@@ -2039,7 +2039,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "infrastructure/monitoring/observability/telemetry.py:SloTracker"
     },
     {
       "id": "ARC-12",
@@ -2119,7 +2119,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "infrastructure/monitoring/observability/telemetry.py:TelemetryRedactor"
     },
     {
       "id": "ARC-16",
@@ -2325,7 +2325,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_2"
+      "sprint_0_symbol": "globalization/terminology/locale_format/formatter.py:LocaleFormatter"
     },
     {
       "id": "I18N-07",
@@ -2342,7 +2342,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "ai-platform/model-router/model_router/router.py:DeviceModelRouter"
     },
     {
       "id": "I18N-08",
@@ -2397,7 +2397,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "platform/notifications/notification_service/service.py:NotificationService"
     },
     {
       "id": "REG-01",
@@ -2521,7 +2521,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_2"
+      "sprint_0_symbol": "health-data/time-series/pg_repo/repository.py:PostgresRlsRepository.insert_consent_event"
     },
     {
       "id": "REG-08",
@@ -2625,7 +2625,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "commercial/offers/offers_service/service.py:OffersAndDisclosuresService.validate_checkout"
     },
     {
       "id": "GCO-04",
@@ -2660,7 +2660,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "commercial/offers/offers_service/service.py:OffersAndDisclosuresService.register_disclosure"
     },
     {
       "id": "GCO-06",
@@ -2678,7 +2678,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "commercial/offers/offers_service/service.py:OffersAndDisclosuresService"
     },
     {
       "id": "GCO-07",
@@ -2696,7 +2696,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "commercial/offers/offers_service/service.py:OffersAndDisclosuresService.migrate_residence_subscription"
     },
     {
       "id": "GCO-08",
@@ -2713,7 +2713,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "commercial/settlement/settlement_service/service.py:SettlementAndUnitEconomicsService.record_settlement"
     },
     {
       "id": "GCO-09",
@@ -2732,7 +2732,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "commercial/settlement/settlement_service/service.py:SettlementAndUnitEconomicsService.simulate_regional_unit_economics"
     },
     {
       "id": "GCO-10",
@@ -2750,7 +2750,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "commercial/offers/offers_service/service.py:OffersAndDisclosuresService.publish_commercial_config"
     },
     {
       "id": "GOP-01",
@@ -2821,7 +2821,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "ai-platform/model-router/model_router/router.py:DeviceModelRouter"
     },
     {
       "id": "GOP-05",
@@ -2892,7 +2892,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "infrastructure/monitoring/observability/telemetry.py:TelemetryRedactor"
     },
     {
       "id": "GOP-09",
@@ -2911,7 +2911,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "platform/notifications/notification_service/service.py:NotificationService.file_support_ticket"
     },
     {
       "id": "GOP-10",
@@ -2929,7 +2929,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_6"
+      "sprint_0_symbol": "tests/load/test_synthetic_load_slo.py"
     },
     {
       "id": "GHP-01",
@@ -2997,7 +2997,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "apps/mobile/web-preview/styles.css"
     },
     {
       "id": "GHP-05",
@@ -3014,7 +3014,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "apps/mobile/web-preview/app.js"
     },
     {
       "id": "GHP-06",
@@ -3048,7 +3048,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_3"
+      "sprint_0_symbol": "intelligence/phim/phim_engine/state.py:PhimStateStore"
     },
     {
       "id": "GHP-08",
@@ -3066,7 +3066,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "ai-platform/speech/voice_service/service.py:VoiceFoundationService"
     },
     {
       "id": "GHP-09",
