@@ -17,6 +17,7 @@ ensure_paths()
 
 from connector_contracts.sdk import DeviceContext, ObservedVersion, VersionOrigin
 from connector_sdk.synthetic_adapters import generate_synthetic_history
+from runtime_wiring import serve
 from runtime_wiring.bootstrap import build_synthetic_runtime
 
 
@@ -216,19 +217,75 @@ class TestE2EVerticalSliceApi(unittest.TestCase):
         )
         self.assertEqual(idor.status_code, 403)
 
-        # 5. Privacy Delete purges observations & returns job status
+        # 6. Connections, Sync Jobs, Relationships, Evidence Drawer, Market Capabilities, Admin & UIs
+        conn = self.client.post("/v1/connections", json={"provider": "synthetic-adapter-A"}, headers=self.headers)
+        self.assertEqual(conn.status_code, 200)
+        conn_id = conn.json()["connection_id"]
+        self.assertEqual(len(self.client.get("/v1/connections", headers=self.headers).json()["connections"]), 1)
+        sync_job = self.client.post("/v1/sync/jobs", json={"connection_id": conn_id}, headers=self.headers)
+        self.assertEqual(sync_job.status_code, 200)
+        self.assertEqual(sync_job.json()["status"], "SUCCEEDED")
+        self.assertEqual(
+            self.client.delete(f"/v1/connections/{conn_id}", headers=self.headers).json()["status"],
+            "REVOKED",
+        )
+
+        rels = self.client.get("/v1/relationships", headers=self.headers)
+        self.assertEqual(rels.status_code, 200)
+        self.assertTrue(rels.json()["observational_only"])
+        ev_drawer = self.client.get("/v1/insights/ins-e2e/evidence", headers=self.headers)
+        self.assertEqual(ev_drawer.status_code, 200)
+        self.assertIn("limitations", ev_drawer.json())
+
+        self.assertEqual(self.client.get("/v1/markets/IN/capabilities").json()["status"], "DRAFT")
+        self.assertEqual(self.client.get("/v1/clinical/knowledge?market_code=IN").json()["status"], "DRAFT_UNAPPROVED")
+
+        admin_h = {"x-admin-role": "release_operator", "x-admin-mfa": "verified"}
+        self.assertEqual(len(self.client.get("/v1/admin/compatibility", headers=admin_h).json()["profiles"]), 1)
+        prom = self.client.post(
+            "/v1/admin/cohorts/cohort-A/promote",
+            json={"expected_generation": 1, "artifact_digest": "sha256:a2"},
+            headers=admin_h,
+        )
+        self.assertEqual(prom.status_code, 200)
+        self.assertEqual(prom.json()["generation"], 2)
+        rb = self.client.post("/v1/admin/cohorts/cohort-A/rollback", headers=admin_h)
+        self.assertEqual(rb.status_code, 200)
+        self.assertEqual(rb.json()["artifact_digest"], "sha256:a1")
+
+        plan_admin_h = {"x-admin-role": "product_admin", "x-admin-mfa": "verified"}
+        created_plan = self.client.post(
+            "/v1/admin/plans",
+            json={"plan_id": "custom_synth", "expected_latest_revision": 0, "grants": [{"feature_key": "companion.ask", "quota": 25}], "market_code": "IN"},
+            headers=plan_admin_h,
+        )
+        self.assertEqual(created_plan.status_code, 200)
+        pub_plan = self.client.post(
+            "/v1/admin/plans/custom_synth/publish",
+            json={"expected_latest_revision": 1, "grants": [{"feature_key": "companion.ask", "quota": 40}], "market_code": "IN"},
+            headers=plan_admin_h,
+        )
+        self.assertEqual(pub_plan.status_code, 200)
+        self.assertEqual(pub_plan.json()["revision"], 2)
+
+        # UI static assets & accessibility markers + Admin UI + serve --check
+        ui_html = self.client.get("/ui/index.html")
+        self.assertEqual(ui_html.status_code, 200)
+        self.assertIn("SYNTHETIC MODE ONLY", ui_html.text)
+        self.assertIn('role="tablist"', ui_html.text)
+
+        admin_html = self.client.get("/admin/index.html")
+        self.assertEqual(admin_html.status_code, 200)
+        self.assertIn("ADMIN CONTROL PLANE", admin_html.text)
+        self.assertEqual(serve.main(["--check"]), 0)
+
+        # 7. Privacy Delete purges observations & returns job status (runs last so earlier read checks stay populated)
         del_resp = self.client.post("/v1/privacy/delete", json={"scope": "all"}, headers=self.headers)
         self.assertEqual(del_resp.status_code, 200)
         self.assertGreater(del_resp.json()["observations_removed"], 0)
         job = self.client.get(f"/v1/jobs/{del_resp.json()['job_id']}", headers={"x-actor-tenant-id": self.tenant_id})
         self.assertEqual(job.status_code, 200)
         self.assertEqual(job.json()["state"], "SUCCEEDED")
-
-        # 6. UI static assets & accessibility markers served cleanly
-        ui_html = self.client.get("/ui/index.html")
-        self.assertEqual(ui_html.status_code, 200)
-        self.assertIn("SYNTHETIC MODE ONLY", ui_html.text)
-        self.assertIn('role="tablist"', ui_html.text)
 
 
 if __name__ == "__main__":

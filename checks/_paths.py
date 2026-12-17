@@ -17,6 +17,7 @@ PACKAGE_PARENT_DIRS = [
     REPO_ROOT / "platform" / "consent",
     REPO_ROOT / "platform" / "event-platform",
     REPO_ROOT / "platform" / "policy-engine",
+    REPO_ROOT / "platform" / "security",
     REPO_ROOT / "platform" / "regional-routing",
     REPO_ROOT / "device-platform" / "compatibility",
     REPO_ROOT / "device-platform" / "source-epochs",
@@ -28,6 +29,7 @@ PACKAGE_PARENT_DIRS = [
     REPO_ROOT / "intelligence" / "phim",
     REPO_ROOT / "intelligence" / "evidence-engine",
     REPO_ROOT / "intelligence" / "recommendation-engine",
+    REPO_ROOT / "intelligence" / "relationship-discovery",
     REPO_ROOT / "ai-platform" / "model-gateway",
     REPO_ROOT / "ai-platform" / "llm-orchestration",
     REPO_ROOT / "ai-platform" / "ai-finops",
@@ -44,6 +46,7 @@ PACKAGE_PARENT_DIRS = [
     REPO_ROOT / "release-platform" / "cohort-routing",
     REPO_ROOT / "globalization" / "global-context",
     REPO_ROOT / "globalization" / "timezone-engine",
+    REPO_ROOT / "infrastructure" / "disaster-recovery",
     REPO_ROOT / "infrastructure" / "environments",
     REPO_ROOT / "checks",
 ]

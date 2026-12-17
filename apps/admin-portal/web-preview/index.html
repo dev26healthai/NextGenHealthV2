@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Control Plane — Health Intelligence Platform (Zero PHI)</title>
+  <link rel="stylesheet" href="/ui/styles.css" />
+</head>
+<body>
+  <header class="top-banner" role="banner">
+    <div class="banner-inner">
+      <div>
+        <span class="badge-synthetic">ADMIN CONTROL PLANE • ZERO PHI • MFA REQUIRED</span>
+        <h1>Release, Policy &amp; Compatibility Console</h1>
+      </div>
+      <a href="/ui/" class="admin-link">Back to User Preview</a>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <div class="card">
+      <h2>Feature Kill Switch (FSE-02 / PR-14)</h2>
+      <div class="btn-row">
+        <button type="button" id="kill-forecast-btn" class="btn-amber">Kill forecast.basic</button>
+        <button type="button" id="restore-forecast-btn" class="btn-primary">Restore forecast.basic</button>
+      </div>
+      <pre id="kill-output" class="code-box"></pre>
+    </div>
+
+    <div class="card">
+      <h2>Cohort Rollout &amp; Parallel Rollback (DCR-07 / DCR-15)</h2>
+      <div class="btn-row">
+        <button type="button" id="promote-a-btn" class="btn-primary">Promote cohort-A (gen 1 → 2)</button>
+        <button type="button" id="rollback-a-btn" class="btn-amber">Rollback cohort-A</button>
+      </div>
+      <pre id="cohort-output" class="code-box"></pre>
+    </div>
+
+    <div class="card">
+      <h2>Registered Device Compatibility Profiles</h2>
+      <pre id="compat-output" class="code-box"></pre>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

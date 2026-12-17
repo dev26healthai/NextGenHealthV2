@@ -43,6 +43,9 @@ class CompatibilityRegistry:
     def register(self, profile: CompatibilityProfile) -> None:
         self._profiles.append(profile)
 
+    def list_profiles(self) -> list[CompatibilityProfile]:
+        return list(self._profiles)
+
     def evaluate(
         self,
         ctx: DeviceContext,

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import uuid
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -33,6 +33,7 @@ from gate_registry.dag import GateRegistry, GateStatusResult
 from global_context.context import TrustedContext, with_locale_preference, with_travel_context
 from health_contracts.observation import CanonicalObservation
 from policy_engine.evaluator import PolicyEvaluator
+from security_controls.controls import WebhookSignatureVerifier, verify_admin_headers
 
 
 @dataclass
@@ -50,6 +51,7 @@ class RegionalServices:
     clinical: ClinicalPort
     commercial: CommercialPort
     interoperability: InteroperabilityPort
+    webhook_verifier: WebhookSignatureVerifier = field(default_factory=WebhookSignatureVerifier)
 
 
 class ConsentWriteBody(BaseModel):
@@ -119,6 +121,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
     app = FastAPI(title="Health Intelligence Platform (Synthetic v1.6)", version="0.1.0-synthetic")
 
     contexts: dict[tuple[str, str], TrustedContext] = {}
+    killed_features: set[str] = set()
 
     def _get_ctx(tenant_id: str, subject_id: str) -> TrustedContext:
         key = (tenant_id, subject_id)
@@ -546,6 +549,7 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
                     expected_consent_epoch=epoch,
                     actual_consent_epoch=epoch,
                     consent_granted=consented,
+                    kill_switched=(fkey in killed_features),
                     clinical_module=(fkey == "ecg.interpretation"),
                     clinical_gate_approved=services.gate_registry.evaluate("G-CL-ECG").allowed,
                     market_code=tc.current_country,
@@ -767,8 +771,286 @@ def create_regional_app(services: RegionalServices) -> FastAPI:
             return _problem(403, "CLINICAL_GATE_NOT_PASSED", str(res.get("reason_code")), request)
         return res
 
+    # --- Connections, Sync Jobs, Relationships, Evidence & Market Capabilities ---
+    @app.get("/v1/connections", response_model=None)
+    def list_connections(
+        request: Request,
+        x_actor_tenant_id: str | None = Header(default=None),
+        x_actor_account_id: str | None = Header(default=None),
+        x_subject_id: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        auth = _auth_context(request, services, x_actor_tenant_id, x_actor_account_id, x_subject_id)
+        if isinstance(auth, JSONResponse):
+            return auth
+        t_id, _acc, s_id = auth
+        return {"connections": services.device_platform.list_connections(t_id, s_id)}
+
+    @app.post("/v1/connections", response_model=None)
+    def create_connection(
+        payload: dict[str, Any],
+        request: Request,
+        x_actor_tenant_id: str | None = Header(default=None),
+        x_actor_account_id: str | None = Header(default=None),
+        x_subject_id: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        auth = _auth_context(request, services, x_actor_tenant_id, x_actor_account_id, x_subject_id)
+        if isinstance(auth, JSONResponse):
+            return auth
+        t_id, _acc, s_id = auth
+        consented, _ = services.consent.is_consented(t_id, s_id, "sync")
+        if not consented:
+            return _problem(403, "CONSENT_REQUIRED", "Explicit sync consent required to connect a source.", request)
+        provider = str(payload.get("provider", "synthetic-adapter-A"))
+        return services.device_platform.create_connection(t_id, s_id, provider)
+
+    @app.delete("/v1/connections/{id}", response_model=None)
+    def delete_connection(
+        id: str,
+        request: Request,
+        x_actor_tenant_id: str | None = Header(default=None),
+        x_actor_account_id: str | None = Header(default=None),
+        x_subject_id: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        auth = _auth_context(request, services, x_actor_tenant_id, x_actor_account_id, x_subject_id)
+        if isinstance(auth, JSONResponse):
+            return auth
+        t_id, _acc, s_id = auth
+        return services.device_platform.disconnect_connection(t_id, s_id, id)
+
+    @app.post("/v1/sync/jobs", response_model=None)
+    def run_sync_job(
+        payload: dict[str, Any],
+        request: Request,
+        x_actor_tenant_id: str | None = Header(default=None),
+        x_actor_account_id: str | None = Header(default=None),
+        x_subject_id: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        auth = _auth_context(request, services, x_actor_tenant_id, x_actor_account_id, x_subject_id)
+        if isinstance(auth, JSONResponse):
+            return auth
+        t_id, _acc, s_id = auth
+        consented, epoch = services.consent.is_consented(t_id, s_id, "sync")
+        if not consented:
+            return _problem(403, "CONSENT_REQUIRED", "Explicit sync consent required.", request)
+        conn_id = str(payload.get("connection_id", "default-conn"))
+        return services.device_platform.run_sync_job(
+            tenant_id=t_id,
+            subject_id=s_id,
+            connection_id=conn_id,
+            consent_granted=consented,
+            consent_epoch=epoch,
+            cutoff=datetime.now(timezone.utc),
+        )
+
+    @app.get("/v1/relationships", response_model=None)
+    def get_relationships(
+        request: Request,
+        x_actor_tenant_id: str | None = Header(default=None),
+        x_actor_account_id: str | None = Header(default=None),
+        x_subject_id: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        auth = _auth_context(request, services, x_actor_tenant_id, x_actor_account_id, x_subject_id)
+        if isinstance(auth, JSONResponse):
+            return auth
+        t_id, _acc, s_id = auth
+        consented, _ = services.consent.is_consented(t_id, s_id, "analysis")
+        if not consented:
+            return _problem(403, "CONSENT_REQUIRED", "Explicit analysis consent required.", request)
+        return services.intelligence.get_relationships(t_id, s_id, datetime.now(timezone.utc))
+
+    @app.get("/v1/insights/{id}/evidence", response_model=None)
+    def get_insight_evidence(
+        id: str,
+        request: Request,
+        x_actor_tenant_id: str | None = Header(default=None),
+        x_actor_account_id: str | None = Header(default=None),
+        x_subject_id: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        auth = _auth_context(request, services, x_actor_tenant_id, x_actor_account_id, x_subject_id)
+        if isinstance(auth, JSONResponse):
+            return auth
+        t_id, _acc, s_id = auth
+        return services.intelligence.get_insight_evidence(t_id, s_id, id, datetime.now(timezone.utc))
+
+    @app.get("/v1/markets/{code}/capabilities", response_model=None)
+    def market_capabilities(code: str) -> dict[str, Any]:
+        m = _load_market(code)
+        approved = str(m.get("status", "DRAFT")) in {"APPROVED", "APPROVED_SCOPE", "STAGED", "ACTIVE"}
+        return {
+            "market_code": code.upper(),
+            "status": m.get("status", "DRAFT"),
+            "clinical_enabled": bool(m.get("clinical_enabled", False)) and approved,
+            "commercial_enabled": bool(m.get("commercial_enabled", False)) and approved,
+            "supported_locales": m.get("supported_locales", []),
+        }
+
+    @app.get("/v1/clinical/knowledge", response_model=None)
+    def clinical_knowledge(market_code: str = Query(default="IN")) -> dict[str, Any]:
+        m = _load_market(market_code)
+        return {
+            "market_code": market_code.upper(),
+            "revision": 1,
+            "status": "DRAFT_UNAPPROVED" if m.get("status", "DRAFT") == "DRAFT" else "APPROVED",
+        }
+
+    # --- Signed Provider Webhooks ---
+    @app.post("/v1/webhooks/apple", response_model=None)
+    async def webhook_apple(
+        request: Request,
+        x_provider_signature: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        raw = await request.body()
+        payload = json.loads(raw.decode("utf-8")) if raw else {}
+        event_id = str(payload.get("event_id", ""))
+        ok, reason = services.webhook_verifier.verify(
+            provider="apple", payload_bytes=raw, signature_hex=x_provider_signature, event_id=event_id
+        )
+        if not ok:
+            return _problem(401, "INVALID_WEBHOOK_SIGNATURE", reason, request)
+        if reason == "REPLAY_DUPLICATE":
+            return {"status": "DUPLICATE_IGNORED", "event_id": event_id}
+        return services.commercial.handle_provider_webhook("apple", payload)
+
+    @app.post("/v1/webhooks/google", response_model=None)
+    async def webhook_google(
+        request: Request,
+        x_provider_signature: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        raw = await request.body()
+        payload = json.loads(raw.decode("utf-8")) if raw else {}
+        event_id = str(payload.get("event_id", ""))
+        ok, reason = services.webhook_verifier.verify(
+            provider="google", payload_bytes=raw, signature_hex=x_provider_signature, event_id=event_id
+        )
+        if not ok:
+            return _problem(401, "INVALID_WEBHOOK_SIGNATURE", reason, request)
+        if reason == "REPLAY_DUPLICATE":
+            return {"status": "DUPLICATE_IGNORED", "event_id": event_id}
+        return services.commercial.handle_provider_webhook("google", payload)
+
+    # --- Admin Control Plane (MFA + Scoped RBAC Enforced) ---
+    @app.post("/v1/admin/features/{key}/kill", response_model=None)
+    def admin_kill_feature(
+        key: str,
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"release_operator", "safety_lead", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and authorized role required.", request)
+        active = bool(payload.get("killed", True))
+        if active:
+            killed_features.add(key)
+        else:
+            killed_features.discard(key)
+        return {"feature_key": key, "killed": active, "killed_features": sorted(killed_features)}
+
+    @app.get("/v1/admin/compatibility", response_model=None)
+    def admin_compatibility(
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"release_operator", "safety_lead", "sre_admin", "release_reader"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and authorized role required.", request)
+        return {"profiles": services.device_platform.list_compatibility_profiles()}
+
+    @app.post("/v1/admin/cohorts/{id}/promote", response_model=None)
+    def admin_promote_cohort(
+        id: str,
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"release_operator", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and release_operator role required.", request)
+        try:
+            return services.device_platform.promote_cohort(
+                id,
+                int(payload.get("expected_generation", 0)),
+                str(payload.get("artifact_digest", "")),
+            )
+        except Exception as exc:
+            return _problem(409, "STALE_GENERATION_CONFLICT", str(exc), request)
+
+    @app.post("/v1/admin/cohorts/{id}/rollback", response_model=None)
+    def admin_rollback_cohort(
+        id: str,
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"release_operator", "safety_lead", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and authorized role required.", request)
+        return services.device_platform.rollback_cohort(id)
+
+    @app.post("/v1/admin/plans", response_model=None)
+    def admin_create_plan(
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"product_admin", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and product_admin role required.", request)
+        try:
+            return services.commercial.create_or_publish_plan(payload)
+        except Exception as exc:
+            return _problem(409, "STALE_PLAN_REVISION", str(exc), request)
+
+    @app.post("/v1/admin/plans/{plan_id}/publish", response_model=None)
+    def admin_publish_plan(
+        plan_id: str,
+        payload: dict[str, Any],
+        request: Request,
+        x_admin_role: str | None = Header(default=None),
+        x_admin_mfa: str | None = Header(default=None),
+    ) -> dict[str, Any] | JSONResponse:
+        ok, code, reason = verify_admin_headers(
+            admin_role=x_admin_role,
+            mfa_status=x_admin_mfa,
+            allowed_roles={"product_admin", "sre_admin"},
+        )
+        if not ok:
+            return _problem(code, reason, "Admin MFA and product_admin role required.", request)
+        try:
+            return services.commercial.create_or_publish_plan({**payload, "plan_id": plan_id})
+        except Exception as exc:
+            return _problem(409, "STALE_PLAN_REVISION", str(exc), request)
+
     ui_dir = services.repo_root / "apps" / "mobile" / "web-preview"
     if ui_dir.is_dir():
         app.mount("/ui", StaticFiles(directory=str(ui_dir), html=True), name="mobile_web_preview")
+
+    admin_dir = services.repo_root / "apps" / "admin-portal" / "web-preview"
+    if admin_dir.is_dir():
+        app.mount("/admin", StaticFiles(directory=str(admin_dir), html=True), name="admin_portal_preview")
 
     return app

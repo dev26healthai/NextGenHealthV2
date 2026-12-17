@@ -304,7 +304,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "platform/regional-routing/regional_api/app.py:create_connection,run_sync_job"
     },
     {
       "id": "PR-19",
@@ -335,7 +335,7 @@
         "G-AI"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_6"
+      "sprint_0_symbol": "intelligence/relationship-discovery/relationship_engine/model.py:RelationshipDiscoveryModel"
     },
     {
       "id": "PR-21",
@@ -933,7 +933,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_1"
+      "sprint_0_symbol": "platform/regional-routing/regional_api/app.py:run_sync_job"
     },
     {
       "id": "DCR-06",
@@ -957,7 +957,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/openapi.json"
+      "sprint_0_symbol": "tests/contract/test_openapi_route_alignment.py"
     },
     {
       "id": "DCR-07",
@@ -1053,7 +1053,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "apps/mobile/web-preview/index.html"
     },
     {
       "id": "DCR-11",
@@ -1325,7 +1325,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_4"
+      "sprint_0_symbol": "apps/admin-portal/web-preview/index.html;platform/regional-routing/regional_api/app.py:admin_*"
     },
     {
       "id": "FSE-03",
@@ -1405,7 +1405,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "commercial/billing/billing_service/lifecycle.py:BillingLifecycleService.process_provider_event"
+      "sprint_0_symbol": "platform/security/security_controls/controls.py:WebhookSignatureVerifier"
     },
     {
       "id": "FSE-08",
@@ -1485,7 +1485,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/schema.sql:account_ref,health_subject_ref"
+      "sprint_0_symbol": "platform/security/security_controls/controls.py:verify_admin_headers"
     },
     {
       "id": "FSE-13",
@@ -1899,7 +1899,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "tests/load/test_synthetic_load_slo.py"
     },
     {
       "id": "ARC-05",
@@ -2059,7 +2059,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "infrastructure/disaster-recovery/dr_verifier/drill.py:DisasterRecoveryDrill"
     },
     {
       "id": "ARC-13",
@@ -2099,7 +2099,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "platform/security/security_controls/controls.py:CircuitBreaker"
     },
     {
       "id": "ARC-15",
@@ -2179,7 +2179,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_6"
+      "sprint_0_symbol": "tests/load/test_synthetic_load_slo.py"
     },
     {
       "id": "ARC-19",
@@ -2199,7 +2199,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "contracts/openapi.json"
+      "sprint_0_symbol": "tests/contract/test_openapi_route_alignment.py"
     },
     {
       "id": "ARC-20",
@@ -2874,7 +2874,7 @@
         "G5"
       ],
       "evidence_status": "PENDING",
-      "sprint_0_symbol": "PENDING_SPRINT_5"
+      "sprint_0_symbol": "infrastructure/disaster-recovery/dr_verifier/drill.py:DisasterRecoveryDrill"
     },
     {
       "id": "GOP-08",

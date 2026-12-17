@@ -21,9 +21,9 @@
 | PR-15 | P0-AI | `intelligence/forecasting` | `T15` | G4, G-AI, G-DCR, G5 | `PENDING` | `intelligence/forecasting/forecast_engine/model.py:ConformalForecastModel` |
 | PR-16 | P0-AI | `ai-platform/llm-orchestration` | `T16` | G-AI, G5 | `PENDING` | `ai-platform/llm-orchestration/companion/orchestrator.py:GroundedCompanion` |
 | PR-17 | P0 | `intelligence/continuous-learning` | `T17` | G-AI, G5 | `PENDING` | `intelligence/recommendation-engine/action_ranker/ranker.py:ActionRanker.record_feedback` |
-| PR-18 | P1 | `connectors/sdk` | `T18` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| PR-18 | P1 | `connectors/sdk` | `T18` | G-DCR, G5 | `PENDING` | `platform/regional-routing/regional_api/app.py:create_connection,run_sync_job` |
 | PR-19 | P2 | `interoperability/fhir-gateway` | `T19` | G-GHP | `PENDING` | `interoperability/fhir-gateway/fhir_service/exporter.py:FhirIpsExporter` |
-| PR-20 | P2 | `intelligence/relationship-discovery` | `T20` | G-AI | `PENDING` | `PENDING_SPRINT_6` |
+| PR-20 | P2 | `intelligence/relationship-discovery` | `T20` | G-AI | `PENDING` | `intelligence/relationship-discovery/relationship_engine/model.py:RelationshipDiscoveryModel` |
 | PR-21 | P3 | `ai-platform/training` | `T21` | G-AI | `PENDING` | `PENDING_FUTURE` |
 | AI-01 | P0-AI | `intelligence/phim` | `TA01` | G-AI, G5 | `PENDING` | `intelligence/phim/phim_engine/state.py:PhimStateStore` |
 | AI-02 | P0-AI | `intelligence/biological-baseline` | `TA02` | G-AI, G5 | `PENDING` | `intelligence/biological-baseline/baseline_engine/model.py:BiologicalBaselineModel` |
@@ -57,12 +57,12 @@
 | DCR-02 | P0-DCR | `device-platform/registry` | `TDCR02` | G-DCR, G5 | `PENDING` | `packages/connector-contracts:DeviceContext` |
 | DCR-03 | P0-DCR | `device-platform/compatibility` | `TDCR03` | G-DCR, G5 | `PENDING` | `device-platform/compatibility/compatibility_engine/registry.py:CompatibilityRegistry` |
 | DCR-04 | P0-DCR | `connectors/sdk` | `TDCR04` | G-DCR, G5 | `PENDING` | `connectors/sdk/connector_sdk/synthetic_adapters.py:SyntheticAdapterA` |
-| DCR-05 | P0-DCR | `device-platform/connector-routing` | `TDCR05` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_1` |
-| DCR-06 | P0-DCR | `packages/api-contracts` | `TDCR06` | G-DCR, G5 | `PENDING` | `contracts/openapi.json` |
+| DCR-05 | P0-DCR | `device-platform/connector-routing` | `TDCR05` | G-DCR, G5 | `PENDING` | `platform/regional-routing/regional_api/app.py:run_sync_job` |
+| DCR-06 | P0-DCR | `packages/api-contracts` | `TDCR06` | G-DCR, G5 | `PENDING` | `tests/contract/test_openapi_route_alignment.py` |
 | DCR-07 | P0-DCR | `release-platform/deployment-manifests` | `TDCR07` | G-DCR, G5 | `PENDING` | `release-platform/cohort-routing/cohort_controller/controller.py:CohortReleaseController` |
 | DCR-08 | P0-DCR | `release-platform/deployment-manifests` | `TDCR08` | G-DCR, G5 | `PENDING` | `.github/workflows/ci.yml` |
 | DCR-09 | P0-DCR | `release-platform/feature-policy` | `TDCR09` | G-DCR, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
-| DCR-10 | P0-DCR | `apps/mobile` | `TDCR10` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| DCR-10 | P0-DCR | `apps/mobile` | `TDCR10` | G-DCR, G5 | `PENDING` | `apps/mobile/web-preview/index.html` |
 | DCR-11 | P0-DCR | `ai-platform/model-router` | `TDCR11` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_3` |
 | DCR-12 | P0-DCR | `device-platform/source-epochs` | `TDCR12` | G-DCR, G5 | `PENDING` | `device-platform/source-epochs/source_epochs/tracker.py:SourceEpochTracker` |
 | DCR-13 | P0-DCR | `tests/device-matrix` | `TDCR13` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_5` |
@@ -74,17 +74,17 @@
 | DCR-19 | P0-DCR | `device-platform/compatibility` | `TDCR19` | G-DCR, G5 | `PENDING` | `device-platform/compatibility/compatibility_engine/registry.py:CompatibilityRegistry.evaluate` |
 | DCR-20 | P0-DCR | `device-platform/registry` | `TDCR20` | G-DCR, G5 | `PENDING` | `PENDING_SPRINT_5` |
 | FSE-01 | P0-FSE | `release-platform/feature-policy` | `TFSE01` | G-FSE, G5 | `PENDING` | `contracts/schema.sql:product_feature` |
-| FSE-02 | P0-FSE | `apps/admin-portal` | `TFSE02` | G-FSE, G5 | `PENDING` | `PENDING_SPRINT_4` |
+| FSE-02 | P0-FSE | `apps/admin-portal` | `TFSE02` | G-FSE, G5 | `PENDING` | `apps/admin-portal/web-preview/index.html;platform/regional-routing/regional_api/app.py:admin_*` |
 | FSE-03 | P0-FSE | `platform/policy-engine` | `TFSE03` | G-FSE, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
 | FSE-04 | P0-FSE | `commercial/plan-management` | `TFSE04` | G-FSE, G5 | `PENDING` | `contracts/schema.sql:plan_version` |
 | FSE-05 | P0-FSE | `commercial/billing` | `TFSE05` | G-FSE, G5 | `PENDING` | `commercial/billing/billing_service/lifecycle.py:BillingLifecycleService.verify_purchase` |
 | FSE-06 | P0-FSE | `commercial/subscription-lifecycle` | `TFSE06` | G-FSE, G5 | `PENDING` | `commercial/billing/billing_service/lifecycle.py:BillingLifecycleService` |
-| FSE-07 | P0-FSE | `commercial/billing` | `TFSE07` | G-FSE, G5 | `PENDING` | `commercial/billing/billing_service/lifecycle.py:BillingLifecycleService.process_provider_event` |
+| FSE-07 | P0-FSE | `commercial/billing` | `TFSE07` | G-FSE, G5 | `PENDING` | `platform/security/security_controls/controls.py:WebhookSignatureVerifier` |
 | FSE-08 | P0-FSE | `commercial/entitlements` | `TFSE08` | G-FSE, G5 | `PENDING` | `contracts/schema.sql:entitlement_grant` |
 | FSE-09 | P0-FSE | `platform/policy-engine` | `TFSE09` | G-FSE, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
 | FSE-10 | P0-FSE | `apps/mobile` | `TFSE10` | G-FSE, G5 | `PENDING` | `PENDING_SPRINT_4` |
 | FSE-11 | P0-FSE | `release-platform/feature-policy` | `TFSE11` | G-FSE, G5 | `PENDING` | `contracts/schema.sql:policy_revision` |
-| FSE-12 | P0-FSE | `platform/security` | `TFSE12` | G-FSE, G5 | `PENDING` | `contracts/schema.sql:account_ref,health_subject_ref` |
+| FSE-12 | P0-FSE | `platform/security` | `TFSE12` | G-FSE, G5 | `PENDING` | `platform/security/security_controls/controls.py:verify_admin_headers` |
 | FSE-13 | P0-FSE | `commercial/quota-management` | `TFSE13` | G-FSE, G5 | `PENDING` | `commercial/quota-management/quota_service/limiter.py:QuotaService` |
 | FSE-14 | P0-FSE | `platform/policy-engine` | `TFSE14` | G-FSE, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
 | FSE-15 | P0-FSE | `apps/mobile` | `TFSE15` | G-FSE, G5 | `PENDING` | `PENDING_SPRINT_4` |
@@ -107,7 +107,7 @@
 | ARC-01 | P0-ARC | `platform/security` | `TARC01` | G-ARC, G5 | `PENDING` | `checks/check_dependencies.py` |
 | ARC-02 | P0-ARC | `platform/security` | `TARC02` | G-ARC, G5 | `PENDING` | `platform/regional-routing/regional_api/app.py;infrastructure/environments/runtime_wiring/bootstrap.py` |
 | ARC-03 | P0-ARC | `platform/policy-engine` | `TARC03` | G-ARC, G5 | `PENDING` | `platform/policy-engine:PolicyEvaluator` |
-| ARC-04 | P0-ARC | `health-data/ingestion` | `TARC04` | G-ARC, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| ARC-04 | P0-ARC | `health-data/ingestion` | `TARC04` | G-ARC, G5 | `PENDING` | `tests/load/test_synthetic_load_slo.py` |
 | ARC-05 | P0-ARC | `health-data/time-series` | `TARC05` | G-ARC, G5 | `PENDING` | `health-data/ingestion/ingest_service/pipeline.py:HealthDataPipeline.purge_subject` |
 | ARC-06 | P0-ARC | `intelligence/phim` | `TARC06` | G-ARC, G5 | `PENDING` | `intelligence/phim/phim_engine/state.py:PhimStateStore` |
 | ARC-07 | P0-ARC | `intelligence/continuous-learning` | `TARC07` | G-ARC, G5 | `PENDING` | `contracts/global_events.json` |
@@ -115,14 +115,14 @@
 | ARC-09 | P0-ARC | `ai-platform/ai-finops` | `TARC09` | G-ARC, G5 | `PENDING` | `ai-platform/ai-finops/finops_meter/meter.py:FinOpsMeter` |
 | ARC-10 | P0-ARC | `clinical/emergency-surveillance` | `TARC10` | G-ARC, G5 | `PENDING` | `checks/check_dependencies.py` |
 | ARC-11 | P0-ARC | `infrastructure/monitoring` | `TARC11` | G-ARC, G5 | `PENDING` | `PENDING_SPRINT_5` |
-| ARC-12 | P0-ARC | `infrastructure/disaster-recovery` | `TARC12` | G-ARC, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| ARC-12 | P0-ARC | `infrastructure/disaster-recovery` | `TARC12` | G-ARC, G5 | `PENDING` | `infrastructure/disaster-recovery/dr_verifier/drill.py:DisasterRecoveryDrill` |
 | ARC-13 | P0-ARC | `platform/event-platform` | `TARC13` | G-ARC, G5 | `PENDING` | `platform/event-platform/event_bus/bus.py:EventBus` |
-| ARC-14 | P0-ARC | `platform/security` | `TARC14` | G-ARC, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| ARC-14 | P0-ARC | `platform/security` | `TARC14` | G-ARC, G5 | `PENDING` | `platform/security/security_controls/controls.py:CircuitBreaker` |
 | ARC-15 | P0-ARC | `infrastructure/monitoring` | `TARC15` | G-ARC, G5 | `PENDING` | `PENDING_SPRINT_5` |
 | ARC-16 | P0-ARC | `infrastructure/environments` | `TARC16` | G-ARC, G5 | `PENDING` | `infrastructure/regional-cells` |
 | ARC-17 | P0-ARC | `platform/security` | `TARC17` | G-ARC, G5 | `PENDING` | `pyproject.toml,.github/workflows/ci.yml` |
-| ARC-18 | P0-ARC | `tests/load` | `TARC18` | G-ARC, G5 | `PENDING` | `PENDING_SPRINT_6` |
-| ARC-19 | P0-ARC | `packages/api-contracts` | `TARC19` | G-ARC, G5 | `PENDING` | `contracts/openapi.json` |
+| ARC-18 | P0-ARC | `tests/load` | `TARC18` | G-ARC, G5 | `PENDING` | `tests/load/test_synthetic_load_slo.py` |
+| ARC-19 | P0-ARC | `packages/api-contracts` | `TARC19` | G-ARC, G5 | `PENDING` | `tests/contract/test_openapi_route_alignment.py` |
 | ARC-20 | P0-ARC | `release-platform/deployment-manifests` | `TARC20` | G-ARC, G5 | `PENDING` | `release-platform/deployment-manifests:GateRegistry` |
 | I18N-01 | P0 | `localization/source-messages` | `TI18N01` | G-I18N, G5 | `PENDING` | `localization/source-messages/base_messages.json` |
 | I18N-02 | P0 | `globalization/locale-registry` | `TI18N02` | G-I18N, G5 | `PENDING` | `globalization/global-context:TrustedContext` |
@@ -160,7 +160,7 @@
 | GOP-04 | P0 | `ai-platform/regional-model-routing` | `TGOP04` | G-GOP, G5 | `PENDING` | `PENDING_SPRINT_4` |
 | GOP-05 | P0 | `release-platform/market-manifests` | `TGOP05` | G-GOP, G5 | `PENDING` | `markets/*/manifest.json` |
 | GOP-06 | P0 | `globalization/timezone-engine` | `TGOP06` | G-GOP, G5 | `PENDING` | `globalization/timezone-engine/tz_engine/temporal.py:TemporalEngine` |
-| GOP-07 | P0 | `infrastructure/disaster-recovery` | `TGOP07` | G-GOP, G5 | `PENDING` | `PENDING_SPRINT_5` |
+| GOP-07 | P0 | `infrastructure/disaster-recovery` | `TGOP07` | G-GOP, G5 | `PENDING` | `infrastructure/disaster-recovery/dr_verifier/drill.py:DisasterRecoveryDrill` |
 | GOP-08 | P0 | `infrastructure/monitoring` | `TGOP08` | G-GOP, G5 | `PENDING` | `PENDING_SPRINT_5` |
 | GOP-09 | P0 | `platform/notifications` | `TGOP09` | G-GOP, G5 | `PENDING` | `PENDING_SPRINT_5` |
 | GOP-10 | P0 | `tests/load` | `TGOP10` | G-GOP, G5 | `PENDING` | `PENDING_SPRINT_6` |

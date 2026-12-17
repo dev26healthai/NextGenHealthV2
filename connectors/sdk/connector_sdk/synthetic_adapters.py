@@ -122,7 +122,10 @@ class _BaseSyntheticAdapter:
             raise RuntimeError(f"Synthetic adapter {self.adapter_name} unavailable (simulated outage)")
         if req.source_id in self._revoked or req.subject_id in self._revoked:
             raise PermissionError("Source or subject revoked")
-        subj_uuid = uuid5(UUID("00000000-0000-0000-0000-000000000001"), req.subject_id)
+        try:
+            subj_uuid = UUID(req.subject_id)
+        except ValueError:
+            subj_uuid = uuid5(UUID("00000000-0000-0000-0000-000000000001"), req.subject_id)
         conn_uuid = uuid5(UUID("00000000-0000-0000-0000-000000000002"), f"{req.source_id}:{self.adapter_version}")
         obs = generate_synthetic_history(
             subject_id=subj_uuid,

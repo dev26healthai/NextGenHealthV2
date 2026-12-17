@@ -25,6 +25,7 @@ from ingest_service.pipeline import HealthDataPipeline
 from model_gateway.gateway import ModelApprovalRecord, ModelGateway, SyntheticProviderAlpha, SyntheticProviderBeta
 from multivariate_engine.model import MultivariatePatternModel
 from phim_engine.state import PhimStateStore
+from relationship_engine.model import RelationshipDiscoveryModel
 from safety_guard.guard import ClinicalSafetyGuard
 
 
@@ -386,6 +387,25 @@ class TestPhimBaselineForecastAndCompanion(unittest.TestCase):
         )
         self.assertFalse(finops.can_run_workload(self.tenant_id, "companion.ask")[0])
         self.assertTrue(finops.can_run_workload(self.tenant_id, "urgent.guidance")[0])
+
+    def test_m05_relationship_discovery_fdr_and_non_causal_contract(self) -> None:
+        m05 = RelationshipDiscoveryModel()
+        strong_pairs = [(float(i), 70.0 - 0.5 * i + ((i % 3) * 0.2)) for i in range(45)]
+        sparse_pairs = [(1.0, 2.0), (2.0, 3.0)]
+        flat_pairs = [(float(i), 50.0 if i % 2 == 0 else 50.0) for i in range(35)]
+        edges = m05.discover(
+            candidate_pairs=[
+                ("sleep_duration", "next_day_rhr", 1, strong_pairs),
+                ("steps", "sleep_duration", 0, sparse_pairs),
+                ("constant_x", "constant_y", 0, flat_pairs),
+            ]
+        )
+        self.assertEqual(edges[0].status, "SUPPORTED_OBSERVATIONAL")
+        self.assertFalse(edges[0].causal_claim_allowed)
+        self.assertLess(edges[0].effect_slope or 0.0, 0.0)
+        self.assertEqual(edges[1].status, "INSUFFICIENT_PAIRS")
+        self.assertIsNone(edges[1].effect_slope)
+        self.assertEqual(edges[2].status, "CONTRADICTORY_OR_NULL")
 
 
 if __name__ == "__main__":

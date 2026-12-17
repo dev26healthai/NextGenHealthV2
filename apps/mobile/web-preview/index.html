@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Health Intelligence Platform — Synthetic Preview (v1.6)</title>
+  <title>Health Intelligence Platform — Interactive Synthetic Preview (v1.6)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -14,6 +14,7 @@
         <h1>Health Intelligence</h1>
       </div>
       <div class="header-controls">
+        <a href="/admin/" class="admin-link">Admin Control Plane</a>
         <label for="locale-select" class="sr-only">Language</label>
         <select id="locale-select" aria-label="Language selector">
           <option value="en-IN">en-IN (LTR)</option>
@@ -45,6 +46,10 @@
       <div class="card">
         <h3>Signal Summary (No Composite Health Score)</h3>
         <div id="today-insight" aria-live="polite">Loading synthetic baseline...</div>
+        <div class="btn-row">
+          <button type="button" id="toggle-evidence-btn" class="btn-secondary">Inspect Evidence Drawer</button>
+        </div>
+        <pre id="evidence-drawer" class="code-box" hidden></pre>
       </div>
       <div class="card">
         <h3>Approved Low-Risk Actions</h3>
@@ -53,13 +58,24 @@
     </section>
 
     <section id="tab-outlook" class="panel" hidden aria-labelledby="outlook-heading">
-      <h2 id="outlook-heading">Outlook — F01 / F02 Forecasts</h2>
-      <div class="card" id="outlook-content"></div>
+      <h2 id="outlook-heading">Outlook — F01 / F02 Forecasts &amp; Observational Edges</h2>
+      <div class="card">
+        <h3>Next-Day Forecasts (Gated by G4)</h3>
+        <pre id="outlook-content" class="code-box"></pre>
+      </div>
+      <div class="card">
+        <h3>Observational Relationships (M05 — Non-Causal)</h3>
+        <pre id="relationships-content" class="code-box"></pre>
+      </div>
     </section>
 
     <section id="tab-history" class="panel" hidden aria-labelledby="history-heading">
-      <h2 id="history-heading">Health Timeline &amp; Baselines</h2>
-      <div class="card" id="history-content"></div>
+      <h2 id="history-heading">Health Timeline &amp; Personal Range</h2>
+      <div class="card">
+        <h3>Resting Heart Rate (90-Day Synthetic Series &amp; q10–q90 Range)</h3>
+        <div id="history-chart" role="img" aria-label="Resting heart rate trend chart"></div>
+        <pre id="history-content" class="code-box"></pre>
+      </div>
     </section>
 
     <section id="tab-companion" class="panel" hidden aria-labelledby="companion-heading">
@@ -72,19 +88,26 @@
           <button type="button" id="urgent-test-btn" class="btn-amber">Test Urgent Red-Flag Bypass</button>
         </div>
       </form>
-      <div class="card" id="companion-output" aria-live="polite"></div>
+      <pre class="code-box" id="companion-output" aria-live="polite"></pre>
     </section>
 
     <section id="tab-plans" class="panel" hidden aria-labelledby="plans-heading">
       <h2 id="plans-heading">Multi-Tier Catalog &amp; Capabilities</h2>
-      <div class="card" id="plans-content"></div>
+      <div class="card">
+        <div class="btn-row">
+          <button type="button" id="upgrade-plus-btn" class="btn-primary">Simulate Sandbox Upgrade (Plus)</button>
+        </div>
+        <pre id="plans-content" class="code-box"></pre>
+        <pre id="capabilities-content" class="code-box"></pre>
+      </div>
     </section>
 
     <section id="tab-privacy" class="panel" hidden aria-labelledby="privacy-heading">
       <h2 id="privacy-heading">Profile, Global Context &amp; Data Rights</h2>
       <div class="card">
-        <div id="context-summary"></div>
+        <pre id="context-summary" class="code-box"></pre>
         <div class="btn-row">
+          <button type="button" id="travel-de-btn" class="btn-secondary">Simulate Travel to DE (Europe/Berlin)</button>
           <button type="button" id="export-ips-btn" class="btn-primary">Export FHIR IPS Bundle</button>
           <button type="button" id="revoke-btn" class="btn-amber">Revoke Companion Consent</button>
         </div>
@@ -93,8 +116,8 @@
     </section>
 
     <section id="tab-gates" class="panel" hidden aria-labelledby="gates-heading">
-      <h2 id="gates-heading">Canonical Release Gates (All NOT_PASSED)</h2>
-      <div class="card" id="gates-content"></div>
+      <h2 id="gates-heading">Canonical Release Gates (All 21 NOT_PASSED)</h2>
+      <pre class="card code-box" id="gates-content"></pre>
     </section>
   </main>
 

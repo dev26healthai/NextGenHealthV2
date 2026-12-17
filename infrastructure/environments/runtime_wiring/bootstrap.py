@@ -7,12 +7,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+from uuid import UUID, uuid4
+
 from action_ranker.ranker import ActionRanker
 from baseline_engine.model import BiologicalBaselineModel
 from billing_service.lifecycle import BillingLifecycleService
+from cohort_controller.controller import CohortReleaseController
 from compatibility_engine.registry import CompatibilityProfile, CompatibilityRegistry
 from connector_contracts.sdk import DeviceContext, PinnedSyncRequest, SyncPage
-from connector_sdk.synthetic_adapters import SyntheticAdapterA
+from connector_sdk.synthetic_adapters import SyntheticAdapterA, generate_synthetic_history
 from consent_service.service import ConsentService
 from ecg_service.service import EcgService
 from entitlement_contracts.models import FeatureGrant
@@ -22,6 +25,7 @@ from fhir_service.exporter import FhirIpsExporter
 from finops_meter.meter import FinOpsMeter
 from forecast_engine.model import ConformalForecastModel
 from gate_registry.dag import GateRegistry
+from health_contracts.observation import CanonicalObservation
 from ingest_service.pipeline import HealthDataPipeline
 from identity_service.service import IdentityService
 from medication_service.service import MedicationService
@@ -33,16 +37,27 @@ from plan_service.catalog import CommercialCatalogService
 from policy_engine.evaluator import PolicyEvaluator
 from quota_service.limiter import QuotaService
 from regional_api.app import RegionalServices, create_regional_app
+from relationship_engine.model import RelationshipDiscoveryModel
 from risk_service.service import DiseaseRiskService
 from safety_guard.guard import ClinicalSafetyGuard
+from security_controls.controls import WebhookSignatureVerifier
 from surveillance.state_machine import EmergencySurveillanceService
 
 
 class _DevicePlatformAdapter:
-    def __init__(self, compat: CompatibilityRegistry, adapter_a: SyntheticAdapterA) -> None:
+    def __init__(
+        self,
+        compat: CompatibilityRegistry,
+        adapter_a: SyntheticAdapterA,
+        cohorts: CohortReleaseController,
+        health_data: HealthDataPipeline,
+    ) -> None:
         self._compat = compat
         self._adapter = adapter_a
+        self._cohorts = cohorts
+        self._hd = health_data
         self._last_device: dict[str, dict[str, Any]] = {}
+        self._connections: dict[tuple[str, str], list[dict[str, Any]]] = {}
 
     def discover_and_register(self, ctx: DeviceContext, market_code: str, capability: str) -> dict[str, Any]:
         cap = self._adapter.discover(ctx)
@@ -67,6 +82,86 @@ class _DevicePlatformAdapter:
     def sync_synthetic_source(self, source_id: str, req: PinnedSyncRequest) -> SyncPage:
         return self._adapter.sync(req)
 
+    def list_connections(self, tenant_id: str, subject_id: str) -> list[dict[str, Any]]:
+        return list(self._connections.get((tenant_id, subject_id), []))
+
+    def create_connection(self, tenant_id: str, subject_id: str, provider: str) -> dict[str, Any]:
+        conn = {
+            "connection_id": str(uuid4()),
+            "provider": provider,
+            "status": "ACTIVE",
+            "source_epoch": 1,
+        }
+        self._connections.setdefault((tenant_id, subject_id), []).append(conn)
+        return conn
+
+    def disconnect_connection(self, tenant_id: str, subject_id: str, connection_id: str) -> dict[str, Any]:
+        conns = self._connections.get((tenant_id, subject_id), [])
+        for c in conns:
+            if c["connection_id"] == connection_id:
+                c["status"] = "REVOKED"
+                self._adapter.revoke(connection_id)
+                return {"connection_id": connection_id, "status": "REVOKED"}
+        return {"connection_id": connection_id, "status": "NOT_FOUND"}
+
+    def run_sync_job(
+        self,
+        *,
+        tenant_id: str,
+        subject_id: str,
+        connection_id: str,
+        consent_granted: bool,
+        consent_epoch: int,
+        cutoff: datetime,
+    ) -> dict[str, Any]:
+        req = PinnedSyncRequest(
+            subject_id=subject_id,
+            source_id=connection_id,
+            consent_epoch=consent_epoch,
+            release_digest="sha256:syn-release",
+            profile_revision=1,
+            as_of=cutoff,
+            request_id=str(uuid4()),
+            deadline_ms=5000,
+        )
+        page = self._adapter.sync(req)
+        obs_objs = [CanonicalObservation(**r) for r in page.records]
+        ingest_res = self._hd.ingest_observations(
+            tenant_id=tenant_id,
+            subject_id=subject_id,
+            consent_granted=consent_granted,
+            consent_epoch=consent_epoch,
+            observations=obs_objs,
+            now=cutoff,
+        )
+        return {"job_id": str(uuid4()), "status": "SUCCEEDED", "ingest": ingest_res}
+
+    def list_compatibility_profiles(self) -> list[dict[str, Any]]:
+        return [
+            {
+                "profile_id": p.profile_id,
+                "revision": p.revision,
+                "vendor": p.vendor,
+                "model": p.model,
+                "region": p.region,
+                "capability": p.capability,
+                "status": p.status,
+            }
+            for p in self._compat.list_profiles()
+        ]
+
+    def promote_cohort(self, cohort_id: str, expected_generation: int, artifact_digest: str) -> dict[str, Any]:
+        ptr = self._cohorts.promote(
+            cohort_id=cohort_id,
+            expected_generation=expected_generation,
+            new_artifact_digest=artifact_digest,
+        )
+        return ptr.__dict__
+
+    def rollback_cohort(self, cohort_id: str) -> dict[str, Any]:
+        ptr = self._cohorts.rollback(cohort_id)
+        return ptr.__dict__
+
 
 class _IntelligenceAdapter:
     def __init__(
@@ -79,6 +174,7 @@ class _IntelligenceAdapter:
         evidence: EvidenceGraph,
         claims: ClaimRegistry,
         actions: ActionRanker,
+        relationships: RelationshipDiscoveryModel,
     ) -> None:
         self._hd = health_data
         self._baseline = baseline
@@ -88,6 +184,7 @@ class _IntelligenceAdapter:
         self._evidence = evidence
         self._claims = claims
         self._actions = actions
+        self._relationships = relationships
 
     def compute_baseline(
         self,
@@ -156,6 +253,44 @@ class _IntelligenceAdapter:
             cutoff=cutoff,
         )
         return ins.__dict__
+
+    def get_insight_evidence(self, tenant_id: str, subject_id: str, insight_id: str, cutoff: datetime) -> dict[str, Any]:
+        ins = self.get_today_insight(tenant_id, subject_id, cutoff)
+        return {
+            "insight_id": insight_id,
+            "evidence_ids": ins.get("evidence_ids", []),
+            "claim_ids": ins.get("claim_ids", []),
+            "observations": ins.get("observations", []),
+            "limitations": ins.get("limitations", []),
+            "policy_version": ins.get("policy_version"),
+            "model_digest": ins.get("model_digest"),
+        }
+
+    def get_relationships(self, tenant_id: str, subject_id: str, cutoff: datetime) -> dict[str, Any]:
+        rhr = {
+            o.local_day: float(o.value_number)
+            for o in self._hd.query_observations(tenant_id=tenant_id, subject_id=subject_id, metric_code="rhr", cutoff=cutoff)
+            if o.value_number is not None
+        }
+        slp = {
+            o.local_day: float(o.value_number)
+            for o in self._hd.query_observations(tenant_id=tenant_id, subject_id=subject_id, metric_code="sleep_duration", cutoff=cutoff)
+            if o.value_number is not None
+        }
+        stp = {
+            o.local_day: float(o.value_number)
+            for o in self._hd.query_observations(tenant_id=tenant_id, subject_id=subject_id, metric_code="steps", cutoff=cutoff)
+            if o.value_number is not None
+        }
+        slp_rhr_pairs = [(slp[d], rhr[d + timedelta(days=1)]) for d in sorted(slp) if (d + timedelta(days=1)) in rhr]
+        stp_slp_pairs = [(stp[d], slp[d]) for d in sorted(stp) if d in slp]
+        edges = self._relationships.discover(
+            candidate_pairs=[
+                ("sleep_duration", "next_day_rhr", 1, slp_rhr_pairs),
+                ("steps", "sleep_duration", 0, stp_slp_pairs),
+            ]
+        )
+        return {"observational_only": True, "edges": [e.__dict__ for e in edges]}
 
     def get_forecasts(
         self,
@@ -360,6 +495,39 @@ class _CommercialAdapter:
             quota_limit=quota_limit,
         )
 
+    def create_or_publish_plan(self, payload: dict[str, Any]) -> dict[str, Any]:
+        now = datetime.now(timezone.utc)
+        grants = [
+            FeatureGrant(
+                feature_key=str(g["feature_key"]),
+                quota=g.get("quota"),
+                valid_from=now - timedelta(days=1),
+                valid_to=now + timedelta(days=365),
+            )
+            for g in payload.get("grants", [])
+        ]
+        pv = self._catalog.create_or_publish_plan(
+            plan_id=str(payload["plan_id"]),
+            expected_latest_revision=int(payload.get("expected_latest_revision", 0)),
+            feature_grants=grants,
+            market_code=str(payload.get("market_code", "IN")),
+            currency=str(payload.get("currency", "INR")),
+            minor_unit_exponent=int(payload.get("minor_unit_exponent", 2)),
+            price_minor_units=int(payload.get("price_minor_units", 0)),
+        )
+        return {"plan_id": pv.plan_id, "revision": pv.revision, "status": pv.status}
+
+    def handle_provider_webhook(self, provider: str, payload: dict[str, Any]) -> dict[str, Any]:
+        return self._billing.process_provider_event(
+            provider=provider,
+            environment=str(payload.get("environment", "sandbox")),
+            event_id=str(payload["event_id"]),
+            lineage_hash=str(payload["lineage_hash"]),
+            event_type=str(payload["event_type"]),
+            effective_at=datetime.now(timezone.utc),
+            next_plan_id=payload.get("next_plan_id"),
+        )
+
 
 class _InteroperabilityAdapter:
     def __init__(self, exporter: FhirIpsExporter, health_data: HealthDataPipeline) -> None:
@@ -423,10 +591,14 @@ def build_synthetic_runtime(repo_root: Path | None = None) -> RuntimeBundle:
             status="approved",
         )
     )
-    adapter_a = SyntheticAdapterA("1.0")
-    device_adapter = _DevicePlatformAdapter(compat, adapter_a)
+    cohorts = CohortReleaseController()
+    cohorts.register_cohort(cohort_id="cohort-A", artifact_digest="sha256:a1", profile_id="fixture-A-v1", profile_revision=1)
+    cohorts.register_cohort(cohort_id="cohort-B", artifact_digest="sha256:b1", profile_id="fixture-A-v1", profile_revision=1)
 
+    adapter_a = SyntheticAdapterA("1.0")
     health_data = HealthDataPipeline()
+    device_adapter = _DevicePlatformAdapter(compat, adapter_a, cohorts, health_data)
+
     baseline = BiologicalBaselineModel()
     multivariate = MultivariatePatternModel()
     forecast = ConformalForecastModel()
@@ -446,7 +618,10 @@ def build_synthetic_runtime(repo_root: Path | None = None) -> RuntimeBundle:
         )
     )
     actions = ActionRanker()
-    intel_adapter = _IntelligenceAdapter(health_data, baseline, multivariate, forecast, phim, evidence, claims, actions)
+    relationships = RelationshipDiscoveryModel()
+    intel_adapter = _IntelligenceAdapter(
+        health_data, baseline, multivariate, forecast, phim, evidence, claims, actions, relationships
+    )
 
     gateway = ModelGateway()
     approval_alpha = ModelApprovalRecord(
@@ -485,6 +660,7 @@ def build_synthetic_runtime(repo_root: Path | None = None) -> RuntimeBundle:
 
     interop_adapter = _InteroperabilityAdapter(FhirIpsExporter(), health_data)
 
+    webhook_verifier = WebhookSignatureVerifier()
     services = RegionalServices(
         repo_root=root,
         gate_registry=gate_registry,
@@ -499,6 +675,7 @@ def build_synthetic_runtime(repo_root: Path | None = None) -> RuntimeBundle:
         clinical=clinical_adapter,
         commercial=commercial_adapter,
         interoperability=interop_adapter,
+        webhook_verifier=webhook_verifier,
     )
     app = create_regional_app(services)
     return RuntimeBundle(
@@ -512,3 +689,47 @@ def build_synthetic_runtime(repo_root: Path | None = None) -> RuntimeBundle:
         model_gateway=gateway,
         finops=finops,
     )
+
+
+DEMO_TENANT_ID = "tenant-demo"
+DEMO_ACCOUNT_ID = "acc-demo"
+DEMO_SUBJECT_ID = "11111111-1111-4111-8111-111111111111"
+
+
+def seed_demo_subject(bundle: RuntimeBundle) -> None:
+    """Seed one synthetic adult demo user with 90 days of labeled multi-signal data for interactive /ui preview."""
+    svc = bundle.services
+    svc.identity.register_adult_account(
+        tenant_id=DEMO_TENANT_ID,
+        account_id=DEMO_ACCOUNT_ID,
+        subject_id=DEMO_SUBJECT_ID,
+        age_years=31,
+        billing_customer_id="cust-demo",
+    )
+    for purpose in ("sync", "analysis", "companion"):
+        svc.consent.grant_consent(DEMO_TENANT_ID, DEMO_SUBJECT_ID, purpose, ["rhr", "sleep_duration", "steps"], "v1.6")
+    _, epoch = svc.consent.is_consented(DEMO_TENANT_ID, DEMO_SUBJECT_ID, "sync")
+    now = datetime.now(timezone.utc)
+    hist = generate_synthetic_history(
+        subject_id=UUID(DEMO_SUBJECT_ID),
+        connection_id=UUID("22222222-2222-4222-8222-222222222222"),
+        end_day=now - timedelta(hours=1),
+        days=90,
+        consent_version=epoch,
+        spike_last_days=3,
+    )
+    svc.health_data.ingest_observations(
+        tenant_id=DEMO_TENANT_ID,
+        subject_id=DEMO_SUBJECT_ID,
+        consent_granted=True,
+        consent_epoch=epoch,
+        observations=hist,
+    )
+    svc.device_platform.create_connection(DEMO_TENANT_ID, DEMO_SUBJECT_ID, "synthetic-adapter-A")
+
+
+def create_asgi_app() -> Any:
+    """Factory returning a ready-to-serve synthetic FastAPI ASGI app with seeded demo data."""
+    bundle = build_synthetic_runtime()
+    seed_demo_subject(bundle)
+    return bundle.app
