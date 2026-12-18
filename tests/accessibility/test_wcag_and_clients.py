@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 import sys
 import unittest
@@ -52,6 +53,21 @@ class TestWcagAndNativeClients(unittest.TestCase):
         self.assertIn("data object Unknown", wear_models)
         self.assertIn("/v1/observations/batch", wear_client)
         self.assertIn("PaddingValues(start = 16.dp, end = 16.dp", wear_urgent)
+
+    def test_watchos_swift_sources_and_tests_pass_syntax_parse(self) -> None:
+        swiftc = shutil.which("swiftc")
+        if swiftc is None:
+            self.skipTest("swiftc not installed")
+        swift_files = sorted((REPO_ROOT / "apps" / "watchos-companion").rglob("*.swift"))
+        self.assertEqual(len(swift_files), 5)
+        proc = subprocess.run(
+            [swiftc, "-parse", *[str(p) for p in swift_files]],
+            cwd=str(REPO_ROOT),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, msg=f"swiftc -parse failed:\n{proc.stderr}")
 
 
 if __name__ == "__main__":

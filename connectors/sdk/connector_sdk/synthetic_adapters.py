@@ -32,7 +32,10 @@ def generate_synthetic_history(
 ) -> list[CanonicalObservation]:
     """Generate deterministic labeled SYNTHETIC multi-signal history (Blueprint p. 49)."""
     records: list[CanonicalObservation] = []
-    anchor = end_day.astimezone(timezone.utc).replace(hour=7, minute=0, second=0, microsecond=0)
+    end_utc = end_day.astimezone(timezone.utc)
+    anchor = end_utc.replace(hour=7, minute=0, second=0, microsecond=0)
+    if anchor > end_utc:
+        anchor -= timedelta(days=1)
 
     for offset in range(days - 1, -1, -1):
         obs_end = anchor - timedelta(days=offset)

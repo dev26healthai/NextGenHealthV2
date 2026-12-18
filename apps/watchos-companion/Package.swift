@@ -14,6 +14,11 @@ let package = Package(
         .target(
             name: "HealthCompanionWatch",
             path: "Sources/HealthCompanionWatch"
+        ),
+        .testTarget(
+            name: "HealthCompanionWatchTests",
+            dependencies: ["HealthCompanionWatch"],
+            path: "Tests/HealthCompanionWatchTests"
         )
     ]
 )
