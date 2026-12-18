@@ -6,7 +6,6 @@ import sys
 import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from uuid import uuid4
 
 from fastapi.testclient import TestClient
 

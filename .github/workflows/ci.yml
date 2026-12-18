@@ -47,6 +47,9 @@ jobs:
       - name: Run synthetic unit, contract, security, and localization suites
         run: python3 -m unittest discover -s tests -v
 
+      - name: Enforce bytecode-line coverage threshold
+        run: python3 checks/check_coverage.py
+
       - name: Run ruff lint check
         run: ruff check checks packages platform release-platform globalization tests
 
@@ -86,4 +89,42 @@ jobs:
             SELECT schemaname, tablename, rowsecurity FROM pg_tables
             WHERE schemaname IN ('public', 'commercial_v15', 'global_v16')
             ORDER BY schemaname, tablename;
+          "
+
+      - name: Prove live cross-tenant NOBYPASSRLS row isolation
+        env:
+          PGPASSWORD: synthetic_ci_password
+        run: |
+          psql -h localhost -U postgres -d health_intel_synthetic -v ON_ERROR_STOP=1 -c "
+            GRANT SELECT, INSERT ON public.subject TO app_runtime;
+            INSERT INTO public.subject (id, tenant_id, age_eligible, locale, timezone, status, consent_epoch)
+            VALUES ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '11111111-1111-4111-8111-111111111111', true, 'en-IN', 'Asia/Kolkata', 'ACTIVE', 1)
+            ON CONFLICT (id) DO NOTHING;
+            BEGIN;
+              SET LOCAL ROLE app_runtime;
+              DO \$\$
+              DECLARE
+                cnt_a int;
+                cnt_b int;
+                cnt_unset int;
+              BEGIN
+                PERFORM set_config('app.tenant_id', '11111111-1111-4111-8111-111111111111', true);
+                SELECT count(*) INTO cnt_a FROM public.subject;
+                IF cnt_a <> 1 THEN
+                  RAISE EXCEPTION 'Expected 1 row for tenant A, got %', cnt_a;
+                END IF;
+
+                PERFORM set_config('app.tenant_id', '22222222-2222-4222-8222-222222222222', true);
+                SELECT count(*) INTO cnt_b FROM public.subject;
+                IF cnt_b <> 0 THEN
+                  RAISE EXCEPTION 'Cross-tenant RLS leak for tenant B: %', cnt_b;
+                END IF;
+
+                PERFORM set_config('app.tenant_id', '', true);
+                SELECT count(*) INTO cnt_unset FROM public.subject;
+                IF cnt_unset <> 0 THEN
+                  RAISE EXCEPTION 'Unset tenant RLS leak: %', cnt_unset;
+                END IF;
+              END \$\$;
+            COMMIT;
           "

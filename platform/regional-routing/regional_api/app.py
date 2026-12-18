@@ -104,7 +104,6 @@ from entitlement_contracts.models import PolicyDecision, PolicyRequest, ProblemD
 from event_contracts.envelope import EventEnvelope
 from gate_registry.dag import GateRegistry, GateStatusResult
 from global_context.context import TrustedContext, with_locale_preference, with_travel_context
-from health_contracts.observation import CanonicalObservation
 from policy_control.service import ReleaseControlPlaneService
 from policy_engine.evaluator import PolicyEvaluator
 from security_controls.controls import WebhookSignatureVerifier, verify_admin_headers

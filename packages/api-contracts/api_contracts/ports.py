@@ -5,7 +5,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Protocol, runtime_checkable
 
-from connector_contracts.sdk import CapabilityReport, DeviceContext, PinnedSyncRequest, SyncPage
+from connector_contracts.sdk import DeviceContext, PinnedSyncRequest, SyncPage
 from entitlement_contracts.models import FeatureGrant, PolicyDecision
 from event_contracts.envelope import EventEnvelope
 from health_contracts.observation import CanonicalObservation
